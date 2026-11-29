@@ -37,6 +37,8 @@ export default function MobileWarehouseAssistant(props:Props) {
   const videoRef=useRef<HTMLVideoElement|null>(null);
   const streamRef=useRef<MediaStream|null>(null);
   const zxingRef=useRef<BrowserMultiFormatReader|null>(null);
+  const cameraSessionRef=useRef(0);
+  const cameraStartingRef=useRef(false);
   const [scanKey,setScanKey]=useState(0);
   const ar=lang==="ar", en=lang==="en";
   const t=ar
@@ -67,19 +69,21 @@ export default function MobileWarehouseAssistant(props:Props) {
   const [cameraStarting,setCameraStarting]=useState(false);
   const [cameraReady,setCameraReady]=useState(false);
   const activateCamera=async()=>{
-    if(cameraStarting||streamRef.current)return;
-    setCameraStarting(true);setScanError("");
+    if(cameraStartingRef.current||streamRef.current)return;
+    cameraStartingRef.current=true;
+    const session=++cameraSessionRef.current;
+    setCameraStarting(true);setScanError("");setCameraReady(false);
+    let pendingStream:MediaStream|null=null;
     try{
       if(!window.isSecureContext)throw new Error("https-required");
       if(!navigator.mediaDevices?.getUserMedia)throw new Error("camera-api-unavailable");
-      const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}});
-      if(!scanOpenRef.current){stream.getTracks().forEach(track=>track.stop());return;}
-      streamRef.current=stream;
+      pendingStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}});
+      if(session!==cameraSessionRef.current||!scanOpenRef.current){pendingStream.getTracks().forEach(track=>track.stop());return;}
       const video=videoRef.current;
-      if(!video)throw new Error("video-not-mounted");
+      if(!video){pendingStream.getTracks().forEach(track=>track.stop());throw new Error("video-not-mounted");}
+      streamRef.current=pendingStream;
       video.setAttribute("playsinline","true");video.setAttribute("webkit-playsinline","true");
-      video.muted=true;video.autoplay=true;video.srcObject=stream;
-      // Android Chrome/WebView needs a rendered video box before playback.
+      video.muted=true;video.autoplay=true;video.srcObject=pendingStream;
       await new Promise<void>((resolve,reject)=>{
         if(video.readyState>=1){resolve();return;}
         const cleanup=()=>{video.removeEventListener("loadedmetadata",onReady);video.removeEventListener("error",onError);};
@@ -89,40 +93,61 @@ export default function MobileWarehouseAssistant(props:Props) {
         video.addEventListener("error",onError,{once:true});
         window.setTimeout(()=>{cleanup();reject(new Error("video-metadata-timeout"));},8000);
       });
+      if(session!==cameraSessionRef.current||!scanOpenRef.current||videoRef.current!==video)return;
       await video.play();
+      if(session!==cameraSessionRef.current||!scanOpenRef.current)return;
       setCameraReady(true);
       const reader=new BrowserMultiFormatReader();zxingRef.current=reader;
-      reader.decodeFromVideoElement(video,(result)=>{if(!scanOpenRef.current||!result?.getText())return;selectScannedCode(result.getText().trim());});
+      reader.decodeFromVideoElement(video,(result)=>{
+        if(session!==cameraSessionRef.current||!scanOpenRef.current||!result?.getText())return;
+        selectScannedCode(result.getText().trim());
+      });
     }catch(error){
-      streamRef.current?.getTracks().forEach(track=>track.stop());streamRef.current=null;
-      setCameraReady(false);
-      const name=(error as any)?.name||"";
-      setScanError(name==="NotAllowedError"?"Autorisation caméra refusée. Autorisez la caméra pour ce site dans les paramètres du navigateur.":name==="NotFoundError"?"Aucune caméra détectée sur cet appareil.":name==="NotReadableError"?"La caméra est déjà utilisée par une autre application.":!window.isSecureContext?"La caméra nécessite une connexion HTTPS.":"Impossible d’ouvrir la caméra. Vérifiez les autorisations du navigateur.");
-      console.error("GSP camera activation failed",error);
-    }finally{setCameraStarting(false);}
+      if(session===cameraSessionRef.current){
+        const active=streamRef.current||pendingStream;
+        active?.getTracks().forEach(track=>track.stop());
+        streamRef.current=null;
+        setCameraReady(false);
+        const name=(error as any)?.name||"";
+        setScanError(name==="NotAllowedError"?"Autorisation caméra refusée. Autorisez la caméra pour ce site dans les paramètres du navigateur.":name==="NotFoundError"?"Aucune caméra détectée sur cet appareil.":name==="NotReadableError"?"La caméra est déjà utilisée par une autre application.":!window.isSecureContext?"La caméra nécessite une connexion HTTPS.":"Impossible d’ouvrir la caméra. Vérifiez les autorisations du navigateur.");
+        console.error("GSP camera activation failed",error);
+      }
+    }finally{
+      if(session===cameraSessionRef.current){cameraStartingRef.current=false;setCameraStarting(false);}
+    }
   };
   const scanTimerRef=useRef<number|undefined>(undefined);
-  // Open the camera automatically when the scanner dialog is mounted.
-  // Chrome remembers the site's permission; users should not need a second
-  // in-app activation tap on every scan.
+  // Every scan session gets a fresh video element and camera lifecycle. The
+  // session token prevents a late getUserMedia result from an old scan from
+  // hijacking the camera after the user has already pressed Scan again.
   useEffect(()=>{
     if(!scanOpen)return;
     scanOpenRef.current=true;
-    const timer=window.setTimeout(()=>{if(scanOpenRef.current&&!streamRef.current)void activateCamera();},120);
+    const timer=window.setTimeout(()=>{if(scanOpenRef.current&&!streamRef.current)void activateCamera();},180);
     return()=>{
       window.clearTimeout(timer);
       if(scanTimerRef.current)window.clearTimeout(scanTimerRef.current);
-      (zxingRef.current as any)?.reset();zxingRef.current=null;
-      streamRef.current?.getTracks().forEach(track=>track.stop());streamRef.current=null;
+      cameraSessionRef.current++;
+      cameraStartingRef.current=false;
+      try{(zxingRef.current as any)?.reset();}catch{}
+      zxingRef.current=null;
+      const video=videoRef.current;
+      const active=streamRef.current||(video?.srcObject instanceof MediaStream?video.srcObject:null);
+      active?.getTracks().forEach(track=>{try{track.stop();}catch{}});
+      streamRef.current=null;
+      if(video){try{video.pause();}catch{};video.srcObject=null;}
       setCameraReady(false);
+      setCameraStarting(false);
       scanOpenRef.current=false;
     };
-  },[scanOpen]);
-  useEffect(()=>()=>{(zxingRef.current as any)?.reset();streamRef.current?.getTracks().forEach(track=>track.stop());streamRef.current=null;},[]);
+  },[scanOpen,scanKey]);
+  useEffect(()=>()=>{cameraSessionRef.current++;cameraStartingRef.current=false;(zxingRef.current as any)?.reset();streamRef.current?.getTracks().forEach(track=>track.stop());streamRef.current=null;},[]);
   const stopScanner=()=>{
     setMobileView(current=>current==="scanner"?"home":current);
-    // Lock the dialog closed immediately so late camera/decoder callbacks cannot act.
+    // Invalidate any pending permission/playback promise immediately.
     scanOpenRef.current=false;
+    cameraSessionRef.current++;
+    cameraStartingRef.current=false;
     // Stop decoding first, then release every camera track before hiding the
     // dialog. This is important on Android, where hiding the preview alone
     // can leave the camera indicator active.
@@ -162,6 +187,8 @@ export default function MobileWarehouseAssistant(props:Props) {
     setScanValue("");
     setCameraReady(false);
     setCameraStarting(false);
+    cameraSessionRef.current++;
+    cameraStartingRef.current=false;
     try{(zxingRef.current as any)?.reset();}catch(error){console.warn("Scanner reset failed",error);}
     zxingRef.current=null;
     const video=videoRef.current;
@@ -191,7 +218,7 @@ export default function MobileWarehouseAssistant(props:Props) {
     <section className="mwa-equipment-summary"><div className="mwa-section-title"><Wrench size={18}/><h3>{ar?"المعدات":en?"Equipment":"Équipements"}</h3><span>{equipmentRows.length}</span></div>{equipmentLoading?<p className="mwa-muted">{ar?"جارٍ تحميل المعدات…":en?"Loading equipment…":"Chargement des équipements…"}</p>:equipmentLoadError?<p className="mwa-error">{equipmentLoadError}</p>:equipmentRows.length?<div className="mwa-equipment-list">{equipmentRows.slice(0,6).map((e:any)=><button type="button" className="mwa-equipment-card" key={e.id} onClick={()=>{setSelectedEquipmentId(e.id);setMobileView("equipment");}}><span className="mwa-equipment-icon"><Wrench size={18}/></span><span className="mwa-equipment-copy"><b>{e.name}</b><small className="mwa-equipment-tag">{e.equipment_tag||"—"}</small><small className="mwa-equipment-unit">{unitNames[e.unit_id]||"Unité non renseignée"}</small></span><ChevronRight size={17}/></button>)}{equipmentRows.length>6&&<small className="mwa-muted">{ar?"استخدم البحث للعثور على باقي المعدات":en?"Use search to find the remaining equipment":"Utilisez la recherche pour retrouver les autres équipements."}</small>}</div>:<p className="mwa-muted">{ar?"لا توجد معدات متاحة":en?"No equipment available":"Aucun équipement accessible."}</p>}</section>
     {mobileView==="equipment"&&selectedEquipmentId&&<ModalPortal><div className="mwa-equipment-detail-backdrop" onClick={closeEquipmentDetail}><section className="mwa-equipment-detail-modal" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}><div className="mwa-equipment-detail-head"><b>{ar?"ملف المعدة":en?"Equipment dossier":"Fiche équipement"}</b><div className="mwa-equipment-detail-actions"><button type="button" className="mwa-equipment-rescan" onClick={e=>{e.preventDefault();e.stopPropagation();rescan();}}><RotateCw size={16}/>{ar?"إعادة المسح":en?"Scan again":"Scanner à nouveau"}</button><button type="button" className="mwa-equipment-detail-close" onClick={closeEquipmentDetail} aria-label={t.close}><X size={20}/></button></div></div><EquipmentManagement companyId={props.companyId} lang={lang} myScopes={props.myScopes||[]} equipmentSeed={selectedEquipmentId} access={{isAdmin:!!access?.isAdmin}} onBackToList={closeEquipmentDetail} onRequestParts={id=>{setMobileView("home");setRequestEquipmentId(id);setSelectedEquipmentId(null);setScanKey(v=>v+1);}}/></section></div></ModalPortal>}
     {requestEquipmentId&&<div className="mwa-selected mwa-selected-equipment"><Wrench size={17}/>{ar?"طلب قطعة للمعدة":en?"Spare-part request for":"Demande de pièce pour"} {equipmentRows.find((e:any)=>e.id===requestEquipmentId)?.name||"—"}<button type="button" onClick={()=>setRequestEquipmentId(null)}><X size={16}/></button></div>}
-    {selectedProductId&&<div className="mwa-selected"><CheckCircle2 size={17}/>{t.selected}: {products.find((p:any)=>p.id===selectedProductId)?.name||"—"}<button type="button" onClick={()=>setSelectedProductId(null)}><X size={16}/></button></div>}
+    {selectedProductId&&<div className="mwa-selected"><CheckCircle2 size={17}/>{t.selected}: {products.find((p:any)=>p.id===selectedProductId)?.name||"—"}<button type="button" className="mwa-product-rescan" onClick={rescan}><RotateCw size={15}/>{ar?"إعادة المسح":en?"Scan again":"Scanner à nouveau"}</button><button type="button" aria-label={t.close} onClick={()=>setSelectedProductId(null)}><X size={16}/></button></div>}
     {mobileView==="scanner"&&scanOpen&&<ModalPortal><div className="mwa-scanner-backdrop" onClick={stopScanner}><section className="mwa-scanner" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}><header><b>{t.scan}</b><button type="button" className="icon-btn mwa-scanner-close" aria-label={t.close} title={t.close} onClick={e=>{e.preventDefault();e.stopPropagation();setMobileView("home");stopScanner();}}><X size={20}/></button></header><div className="mwa-video-stage"><video key={scanKey} ref={videoRef} playsInline muted autoPlay/><div className="mwa-camera-start" hidden={cameraReady}><Camera size={34}/><b>{cameraStarting?"Ouverture de la caméra…":"Activer la caméra"}</b><button type="button" disabled={cameraStarting} onClick={()=>void activateCamera()}>{cameraStarting?"Patientez…":"Autoriser et ouvrir la caméra"}</button></div></div><p role="status">{scanError|| (cameraReady?"Placez le code-barres ou QR devant la caméra.":"Appuyez sur le bouton pour autoriser l’accès à la caméra.")}</p><label><Search size={16}/><input value={scanValue} onChange={e=>setScanValue(e.target.value)} placeholder={t.searchPlaceholder}/><button type="button" onClick={()=>selectScannedCode(scanValue)}>{t.choose}</button></label><div className="mwa-scanner-actions"><button type="button" className="secondary-btn" onClick={e=>{e.preventDefault();e.stopPropagation();stopScanner();}}><X size={16}/>{t.close}</button></div></section></div></ModalPortal>}
     <section className="mwa-flow">
       <div className="mwa-section-title"><Activity size={17}/><h3>{t.flow}</h3></div>
