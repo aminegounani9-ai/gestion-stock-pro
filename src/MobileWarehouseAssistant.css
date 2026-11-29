@@ -143,17 +143,9 @@
 .mwa-assigned-parts-more{display:block;margin-top:8px;color:#78879b;font-size:10px}
 
 
-/* Rescan action inside the mobile scanner dialog */
-.mwa-scanner-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.mwa-scanner-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:12px;font-weight:800;cursor:pointer}
-.mwa-scanner-actions .mwa-rescan-btn{border:1px solid #2f69bb;background:linear-gradient(135deg,#4388e8 0%,#2457a6 100%);color:#fff;box-shadow:0 5px 14px rgba(36,87,166,.22)}
-.mwa-scanner-actions .mwa-rescan-btn:active{transform:translateY(1px)}
-@media(max-width:600px){.mwa-scanner-actions{display:grid;grid-template-columns:1fr 1fr}.mwa-scanner-actions>button{width:100%;min-width:0;padding:0 9px;font-size:12px}}
-
-
 /* Rescan from the scanned equipment dossier header */
 .mwa-equipment-detail-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mwa-equipment-detail-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.mwa-equipment-detail-actions .mwa-equipment-rescan{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 12px;border:1px solid #2f69bb;border-radius:10px;background:linear-gradient(135deg,#4388e8 0%,#2457a6 100%);color:#fff;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px rgba(36,87,166,.2)}
-.mwa-equipment-detail-actions .mwa-equipment-detail-close{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:1px solid #dce5f0;border-radius:10px;background:#f5f8fc;color:#30445f}
-@media(max-width:600px){.mwa-equipment-detail-head{gap:7px}.mwa-equipment-detail-actions{gap:6px}.mwa-equipment-detail-actions .mwa-equipment-rescan{min-height:34px;padding:0 9px;font-size:11px}}
+.mwa-equipment-detail-actions .mwa-equipment-rescan{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;width:auto!important;min-width:166px!important;min-height:46px!important;height:46px!important;padding:0 17px!important;border:1px solid #2f69bb!important;border-radius:12px!important;background:linear-gradient(135deg,#4388e8 0%,#2457a6 100%)!important;color:#fff!important;font-size:14px!important;font-weight:850!important;line-height:1!important;white-space:nowrap!important;box-shadow:0 5px 15px rgba(36,87,166,.25)!important;cursor:pointer!important;touch-action:manipulation!important}
+.mwa-equipment-detail-actions .mwa-equipment-detail-close{display:grid!important;place-items:center!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important;padding:0!important;border:1px solid #dce5f0!important;border-radius:11px!important;background:#f5f8fc!important;color:#30445f!important}
+@media(max-width:600px){.mwa-equipment-detail-head{gap:7px}.mwa-equipment-detail-actions{gap:7px}.mwa-equipment-detail-actions .mwa-equipment-rescan{min-width:150px!important;min-height:44px!important;height:44px!important;padding:0 13px!important;font-size:13px!important}.mwa-equipment-detail-actions .mwa-equipment-detail-close{flex-basis:40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important}}
