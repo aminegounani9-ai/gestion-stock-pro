@@ -36,8 +36,6 @@ export default function MobileWarehouseAssistant(props:Props) {
   const streamRef=useRef<MediaStream|null>(null);
   const zxingRef=useRef<BrowserMultiFormatReader|null>(null);
   const [scanKey,setScanKey]=useState(0);
-  const lastAcceptedScanRef=useRef("");
-  const blockedPreviousScanRef=useRef("");
   const ar=lang==="ar", en=lang==="en";
   const t=ar
     ? {eyebrow:"مساعد المخزن",title:"كل ما تحتاجه في يدك",sub:"ابحث عن قطعة، أرسل طلبك وتابع حالة التحضير والاستلام من الهاتف.",parts:"قطع الغيار",stores:"المخازن",access:"صلاحية الطلب",flow:"مسار بسيط",step1:"ابحث عن القطعة",step2:"أرسل الطلب",step3:"استلم بعد تأكيد المخزن",hint:"طلب القطعة لا يخصم من المخزون. الخصم يتم فقط عند تسجيل التسليم الفعلي من طرف أمين المخزن.",requests:"الطلبات والحجوزات",scan:"مسح القطعة",manual:"بحث يدوي",searchPlaceholder:"اكتب المرجع أو اسم القطعة",notFound:"لم يتم العثور على قطعة بهذا الرمز",cameraError:"تعذر تشغيل الكاميرا. تحقق من صلاحية الكاميرا أو استخدم البحث اليدوي.",choose:"اختيار",selected:"القطعة المختارة",close:"إغلاق"}
@@ -92,7 +90,7 @@ export default function MobileWarehouseAssistant(props:Props) {
       await video.play();
       setCameraReady(true);
       const reader=new BrowserMultiFormatReader();zxingRef.current=reader;
-      reader.decodeFromVideoElement(video,(result)=>{if(!scanOpenRef.current||!result?.getText())return;const detected=result.getText().trim();const blocked=blockedPreviousScanRef.current;if(blocked&&detected.toLowerCase()===blocked.toLowerCase())return;if(blocked)blockedPreviousScanRef.current="";selectScannedCode(detected);});
+      reader.decodeFromVideoElement(video,(result)=>{if(!scanOpenRef.current||!result?.getText())return;selectScannedCode(result.getText().trim());});
     }catch(error){
       streamRef.current?.getTracks().forEach(track=>track.stop());streamRef.current=null;
       setCameraReady(false);
@@ -144,10 +142,10 @@ export default function MobileWarehouseAssistant(props:Props) {
     document.addEventListener("keydown",closeOnEscape);
     return()=>document.removeEventListener("keydown",closeOnEscape);
   },[scanOpen]);
-  const selectScannedCode=(code:string)=>{const raw=code.trim();let candidates=[raw];try{const parsed=new URL(raw);candidates.push(parsed.searchParams.get("sku")||"",parsed.searchParams.get("id")||"",parsed.searchParams.get("equipment")||"",decodeURIComponent(parsed.pathname.split("/").filter(Boolean).pop()||""));}catch{}try{const parsed=JSON.parse(raw);candidates.push(parsed.sku||"",parsed.barcode||"",parsed.product_id||parsed.productId||parsed.equipment_tag||parsed.equipmentTag||parsed.id||"");}catch{}const normalized=candidates.map(v=>String(v||"").trim().toLowerCase()).filter(Boolean);const equipment=equipmentRows.find((e:any)=>[e.id,e.equipment_tag,e.serial_number].some((v:any)=>normalized.includes(String(v||"").trim().toLowerCase())));if(equipment){lastAcceptedScanRef.current=raw;setSelectedEquipmentId(equipment.id);setScanError("");stopScanner();return;}const match=products.find((p:any)=>[p.id,p.sku,p.barcode,p.part_number,p.manufacturer_reference].some((v:any)=>normalized.includes(String(v||"").trim().toLowerCase())));if(match){lastAcceptedScanRef.current=raw;setSelectedProductId(match.id);setScanError("");stopScanner();setScanKey(v=>v+1);}else setScanError(t.notFound);};
+  const selectScannedCode=(code:string)=>{const raw=code.trim();let candidates=[raw];try{const parsed=new URL(raw);candidates.push(parsed.searchParams.get("sku")||"",parsed.searchParams.get("id")||"",parsed.searchParams.get("equipment")||"",decodeURIComponent(parsed.pathname.split("/").filter(Boolean).pop()||""));}catch{}try{const parsed=JSON.parse(raw);candidates.push(parsed.sku||"",parsed.barcode||"",parsed.product_id||parsed.productId||parsed.equipment_tag||parsed.equipmentTag||parsed.id||"");}catch{}const normalized=candidates.map(v=>String(v||"").trim().toLowerCase()).filter(Boolean);const equipment=equipmentRows.find((e:any)=>[e.id,e.equipment_tag,e.serial_number].some((v:any)=>normalized.includes(String(v||"").trim().toLowerCase())));if(equipment){setSelectedEquipmentId(equipment.id);setScanError("");stopScanner();return;}const match=products.find((p:any)=>[p.id,p.sku,p.barcode,p.part_number,p.manufacturer_reference].some((v:any)=>normalized.includes(String(v||"").trim().toLowerCase())));if(match){setSelectedProductId(match.id);setScanError("");stopScanner();setScanKey(v=>v+1);}else setScanError(t.notFound);};
   const startScanner=()=>{if(scanOpenRef.current)return;props.onClearScanContext?.();scanOpenRef.current=true;setSelectedEquipmentId(null);setRequestEquipmentId(null);setSelectedProductId(null);setScanError("");setScanValue("");setCameraReady(false);setCameraStarting(false);setScanKey(v=>v+1);setScanOpen(true);};
   const closeEquipmentDetail=()=>{setSelectedEquipmentId(null);setRequestEquipmentId(null);props.onClearScanContext?.();};
-  const rescan=()=>{blockedPreviousScanRef.current=lastAcceptedScanRef.current;stopScanner();setSelectedEquipmentId(null);setRequestEquipmentId(null);setSelectedProductId(null);props.onClearScanContext?.();setScanError("");setScanValue("");setCameraReady(false);setCameraStarting(false);window.setTimeout(()=>{setScanKey(v=>v+1);setScanOpen(true);},180);};
+  const rescan=()=>{stopScanner();setSelectedEquipmentId(null);setRequestEquipmentId(null);setSelectedProductId(null);props.onClearScanContext?.();setScanError("");setScanValue("");setCameraReady(false);setCameraStarting(false);window.setTimeout(()=>{setScanKey(v=>v+1);setScanOpen(true);},180);};
   const matches=products.filter((p:any)=>!manualSearch||[p.sku,p.name,p.barcode,p.part_number].some((v:any)=>String(v||"").toLowerCase().includes(manualSearch.toLowerCase()))).slice(0,8);
   const equipmentMatches=equipmentRows.filter((e:any)=>!manualSearch||[e.equipment_tag,e.name,e.model,e.serial_number].some((v:any)=>String(v||"").toLowerCase().includes(manualSearch.toLowerCase()))).slice(0,8);
   const metrics=useMemo(()=>({parts:products.filter((p:any)=>p.is_active!==false).length,stores:warehouses.filter((w:any)=>w.is_active!==false).length}),[products,warehouses]);
