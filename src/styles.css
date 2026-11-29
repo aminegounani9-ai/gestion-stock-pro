@@ -6035,3 +6035,80 @@ body,.app-shell{color:var(--ui-text)}
  .app-shell .mobile-company-switch{height:34px!important;padding:0 8px!important;gap:5px!important}
  .app-shell .mobile-company-switch>select{font-size:9px!important;max-width:55vw!important}
 }
+
+
+/* FIX: notification panel must stay above the mobile header and remain tappable */
+@media(max-width:760px){
+  .app-shell .topbar,
+  .app-shell .top-actions,
+  .app-shell .top-actions>.notification-wrap{
+    overflow:visible!important;
+  }
+  .app-shell .top-actions>.notification-wrap .notification-dismiss{
+    position:fixed!important;
+    inset:0!important;
+    z-index:10080!important;
+    display:block!important;
+    background:transparent!important;
+    pointer-events:auto!important;
+  }
+  .app-shell .top-actions>.notification-wrap .notification-popover{
+    position:fixed!important;
+    top:116px!important;
+    left:10px!important;
+    right:10px!important;
+    bottom:auto!important;
+    width:auto!important;
+    max-width:none!important;
+    max-height:calc(100dvh - 136px)!important;
+    min-height:180px!important;
+    overflow:hidden!important;
+    display:flex!important;
+    flex-direction:column!important;
+    z-index:10090!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+    transform:none!important;
+    background:#fff!important;
+  }
+  .app-shell .top-actions>.notification-wrap .notification-popover-head{
+    position:relative!important;
+    z-index:2!important;
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:flex-start!important;
+    gap:9px!important;
+    flex:0 0 auto!important;
+    padding:12px!important;
+    background:#fff!important;
+  }
+  .app-shell .top-actions>.notification-wrap .notification-head-actions{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:6px!important;
+    width:100%!important;
+  }
+  .app-shell .top-actions>.notification-wrap .notification-head-actions button{
+    min-height:34px!important;
+    flex:1 1 auto!important;
+    justify-content:center!important;
+    padding:8px 7px!important;
+    font-size:9px!important;
+    touch-action:manipulation!important;
+  }
+  .app-shell .top-actions>.notification-wrap .notification-list{
+    display:block!important;
+    flex:1 1 auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior:contain!important;
+    touch-action:pan-y!important;
+  }
+  .app-shell .top-actions>.notification-wrap .notification-item{
+    min-height:66px!important;
+    touch-action:manipulation!important;
+  }
+}
