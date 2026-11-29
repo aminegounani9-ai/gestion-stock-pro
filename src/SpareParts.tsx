@@ -38,7 +38,7 @@ export default function SpareParts({companyId,warehouses,suppliers,categories,my
  const [loading,setLoading]=useState(true); const [loadError,setLoadError]=useState(""); const [saving,setSaving]=useState(false); const [search,setSearch]=useState(""); const [editing,setEditing]=useState<string|null>(null); const [categoryFilter,setCategoryFilter]=useState("all"); const [selectedQrIds,setSelectedQrIds]=useState<string[]>([]);
  const [showBulkCompatibility,setShowBulkCompatibility]=useState(false); const [bulkPartIds,setBulkPartIds]=useState<string[]>([]); const [bulkEquipmentIds,setBulkEquipmentIds]=useState<string[]>([]); const [bulkQuantity,setBulkQuantity]=useState("1"); const [bulkCritical,setBulkCritical]=useState(false); const [bulkSearch,setBulkSearch]=useState(""); const [bulkEquipmentSearch,setBulkEquipmentSearch]=useState(""); const [bulkEquipmentUnitFilter,setBulkEquipmentUnitFilter]=useState("all"); const [bulkSaving,setBulkSaving]=useState(false);
  const [form,setForm]=useState<Detail>({part_type:"consumable",criticality:"medium",safety_stock:"0",is_repairable:false});
- const [issue,setIssue]=useState<Detail>({}); const [reserve,setReserve]=useState<Detail>({}); const [requests,setRequests]=useState<any[]>([]); const [expandedRequestTimelines,setExpandedRequestTimelines]=useState<string[]>([]); const [requestForm,setRequestForm]=useState<Detail>({priority:"normal"}); const [requestLines,setRequestLines]=useState<Detail[]>([{product_id:"",warehouse_id:"",quantity:"1",notes:""}]); const [issueQuantities,setIssueQuantities]=useState<Record<string,string>>({}); const [requestSearch,setRequestSearch]=useState(""); const [mobilePartSearch,setMobilePartSearch]=useState(""); const [requestStatus,setRequestStatus]=useState("all"); const [currentUserId,setCurrentUserId]=useState(""); const [requestUsers,setRequestUsers]=useState<any[]>([]); const [requestScopes,setRequestScopes]=useState<any[]>([]); const [orgSites,setOrgSites]=useState<any[]>([]); const [orgUnits,setOrgUnits]=useState<any[]>([]); const [sparePartUnitAssignments,setSparePartUnitAssignments]=useState<any[]>([]); const [selectedUnitIds,setSelectedUnitIds]=useState<string[]>([]); const [orgServices,setOrgServices]=useState<any[]>([]);  const [orgEquipment,setOrgEquipment]=useState<any[]>([]); const [storageLocations,setStorageLocations]=useState<any[]>([]); const [warehouseServiceAssignments,setWarehouseServiceAssignments]=useState<any[]>([]); const [warehouseUnitAssignments,setWarehouseUnitAssignments]=useState<any[]>([]); const [warehouseUserAccess,setWarehouseUserAccess]=useState<any[]>([]);
+ const [issue,setIssue]=useState<Detail>({}); const [reserve,setReserve]=useState<Detail>({}); const [requests,setRequests]=useState<any[]>([]); const [expandedRequestTimelines,setExpandedRequestTimelines]=useState<string[]>([]); const [requestForm,setRequestForm]=useState<Detail>({priority:"normal"}); const [requestLines,setRequestLines]=useState<Detail[]>([{product_id:"",warehouse_id:"",quantity:"1",notes:""}]); const [issueQuantities,setIssueQuantities]=useState<Record<string,string>>({}); const [requestSearch,setRequestSearch]=useState(""); const [mobilePartSearch,setMobilePartSearch]=useState(""); const [mobilePartUnitFilter,setMobilePartUnitFilter]=useState("all"); const [mobilePartEquipmentFilter,setMobilePartEquipmentFilter]=useState("all"); const [requestStatus,setRequestStatus]=useState("all"); const [currentUserId,setCurrentUserId]=useState(""); const [requestUsers,setRequestUsers]=useState<any[]>([]); const [requestScopes,setRequestScopes]=useState<any[]>([]); const [orgSites,setOrgSites]=useState<any[]>([]); const [orgUnits,setOrgUnits]=useState<any[]>([]); const [sparePartUnitAssignments,setSparePartUnitAssignments]=useState<any[]>([]); const [selectedUnitIds,setSelectedUnitIds]=useState<string[]>([]); const [orgServices,setOrgServices]=useState<any[]>([]);  const [orgEquipment,setOrgEquipment]=useState<any[]>([]); const [storageLocations,setStorageLocations]=useState<any[]>([]); const [warehouseServiceAssignments,setWarehouseServiceAssignments]=useState<any[]>([]); const [warehouseUnitAssignments,setWarehouseUnitAssignments]=useState<any[]>([]); const [warehouseUserAccess,setWarehouseUserAccess]=useState<any[]>([]);
  useEffect(()=>{if(initialProductId){setRequestLines([{product_id:initialProductId,warehouse_id:"",quantity:"1",notes:""}]);setShowRequestForm(true);}},[initialProductId]);
  useEffect(()=>{
   if(!initialProductId||view!=="requests"||!showRequestForm)return;
@@ -157,7 +157,16 @@ export default function SpareParts({companyId,warehouses,suppliers,categories,my
   const scopedDetails=useMemo(()=>isAdmin?details:details.filter((d:any)=>sparePartUnitAssignments.some((a:any)=>a.product_id===d.product_id&&permittedUnitIds.includes(a.unit_id))),[isAdmin,details,sparePartUnitAssignments,permittedUnitIds]);
   const requestableDetails=useMemo(()=>isAdmin?scopedDetails:scopedDetails.filter((d:any)=>Boolean(requestForm.unit_id)&&sparePartUnitAssignments.some((a:any)=>a.product_id===d.product_id&&a.unit_id===requestForm.unit_id)),[isAdmin,scopedDetails,sparePartUnitAssignments,requestForm.unit_id]);
   const mobileWarehouseParts=useMemo(()=>isAdmin?scopedDetails:scopedDetails.filter((d:any)=>sparePartUnitAssignments.some((a:any)=>a.product_id===d.product_id&&permittedUnitIds.includes(a.unit_id))),[isAdmin,scopedDetails,sparePartUnitAssignments,permittedUnitIds]);
-  const filteredMobileWarehouseParts=mobileWarehouseParts.filter((d:any)=>[d.products?.sku,d.products?.name,d.part_number,d.manufacturer_reference].some((v:any)=>String(v||"").toLowerCase().includes(mobilePartSearch.toLowerCase())));
+  const filteredMobileWarehouseParts=mobileWarehouseParts.filter((d:any)=>{
+   const assignments=sparePartUnitAssignments.filter((a:any)=>a.product_id===d.product_id&&permittedUnitIds.includes(a.unit_id));
+   const unitIds=assignments.map((a:any)=>a.unit_id);
+   const equipmentTags=compat.filter((x:any)=>x.product_id===d.product_id).map((x:any)=>x.equipment_tag).filter(Boolean);
+   const term=mobilePartSearch.trim().toLowerCase();
+   const haystack=[d.products?.sku,d.products?.name,d.part_number,d.manufacturer_reference,d.manufacturer,d.part_type,d.criticality,...equipmentTags].join(" ").toLowerCase();
+   return (mobilePartUnitFilter==="all"||unitIds.includes(mobilePartUnitFilter))&&
+    (mobilePartEquipmentFilter==="all"||equipmentTags.includes(mobilePartEquipmentFilter))&&
+    (!term||haystack.includes(term));
+  });
   const openMobilePartRequest=(d:any)=>{
    const assignedUnits=sparePartUnitAssignments.filter((a:any)=>a.product_id===d.product_id&&permittedUnitIds.includes(a.unit_id)).map((a:any)=>a.unit_id);
    const unitId=(requestForm.unit_id&&assignedUnits.includes(requestForm.unit_id)?requestForm.unit_id:assignedUnits[0])||requestForm.unit_id||"";
@@ -431,10 +440,51 @@ export default function SpareParts({companyId,warehouses,suppliers,categories,my
     </div>
    </section>}
    <section className="mwa-assigned-parts-panel">
-    <div className="mwa-assigned-parts-head"><div><h3>Pièces de rechange affectées</h3><small>{'Catalogue filtré selon vos unités autorisées'}</small></div><span>{filteredMobileWarehouseParts.length}</span></div>
-    <label className="mwa-assigned-parts-search"><Search size={15}/><input value={mobilePartSearch} onChange={e=>setMobilePartSearch(e.target.value)} placeholder={lang==="ar"?"ابحث عن القطعة أو المرجع":lang==="en"?"Search spare part or reference":"Rechercher une pièce ou référence..."}/></label>
-    {filteredMobileWarehouseParts.length?<div className="mwa-assigned-parts-list">{filteredMobileWarehouseParts.slice(0,30).map((d:any)=>{const assignment=sparePartUnitAssignments.find((a:any)=>a.product_id===d.product_id&&permittedUnitIds.includes(a.unit_id));const unit=orgUnits.find((u:any)=>u.id===assignment?.unit_id);return <article className="mwa-assigned-part" key={d.product_id}><div className="mwa-assigned-part-copy"><b>{d.products?.name||"—"}</b><small>{d.products?.sku||"—"} · {unit?.code||unit?.name||"Unité affectée"}</small><span>Disponible : {Math.max(0,stockFor(d.product_id)-reservedFor(d.product_id))} {d.products?.unit||"pcs"}</span></div><button type="button" disabled={!canRequest} onClick={()=>openMobilePartRequest(d)}>{lang==="ar"?"طلب":lang==="en"?"Request":"Demander"}</button></article>;})}</div>:<p className="ops-empty">{'Aucune pièce affectée à votre périmètre.'}</p>}
-    {filteredMobileWarehouseParts.length>30&&<small className="mwa-assigned-parts-more">30 premières références affichées. Affinez la recherche.</small>}
+    <div className="mwa-assigned-parts-head"><div><h3>Pièces de rechange affectées</h3><small>{lang==="ar"?"قائمة قطع الغيار المخصصة حسب نطاق الوحدات والمعدات":lang==="en"?"Spare parts assigned to your authorized units and equipment":"Catalogue des pièces affectées à vos unités et équipements autorisés"}</small></div><span>{filteredMobileWarehouseParts.length} / {mobileWarehouseParts.length}</span></div>
+    <div className="mwa-assigned-parts-filters">
+     <label>{lang==="ar"?"الوحدة":lang==="en"?"Unit":"Unité"}<select value={mobilePartUnitFilter} onChange={e=>{setMobilePartUnitFilter(e.target.value);setMobilePartEquipmentFilter("all");}}><option value="all">{lang==="ar"?"كل الوحدات":lang==="en"?"All units":"Toutes les unités"}</option>{permittedUnits.map((u:any)=><option key={u.id} value={u.id}>{u.code?u.code+" · ":""}{u.name}</option>)}</select></label>
+     <label>{lang==="ar"?"المعدة":lang==="en"?"Equipment":"Équipement"}<select value={mobilePartEquipmentFilter} onChange={e=>setMobilePartEquipmentFilter(e.target.value)}><option value="all">{lang==="ar"?"كل المعدات":lang==="en"?"All equipment":"Tous les équipements"}</option>{visibleEquipment.filter((eq:any)=>(mobilePartUnitFilter==="all"||eq.unit_id===mobilePartUnitFilter)).map((eq:any)=><option key={eq.id} value={eq.equipment_tag}>{eq.equipment_tag} · {eq.name}</option>)}</select></label>
+     <label className="mwa-assigned-parts-search"><Search size={15}/><input value={mobilePartSearch} onChange={e=>setMobilePartSearch(e.target.value)} placeholder={lang==="ar"?"بحث بالمرجع أو التسمية أو المصنع":lang==="en"?"Search reference, name or manufacturer":"Rechercher référence, désignation, fabricant ou repère..."}/></label>
+     <button type="button" className="secondary-btn" onClick={()=>{setMobilePartSearch("");setMobilePartUnitFilter("all");setMobilePartEquipmentFilter("all");}}>{lang==="ar"?"إعادة ضبط":lang==="en"?"Reset filters":"Réinitialiser"}</button>
+    </div>
+    <div className="mwa-assigned-parts-summary">
+     <span><b>{filteredMobileWarehouseParts.length}</b> {lang==="ar"?"قطعة":lang==="en"?"parts":"pièce(s) affichée(s)"}</span>
+     <span><b>{filteredMobileWarehouseParts.filter((d:any)=>stockFor(d.product_id)-reservedFor(d.product_id)>0).length}</b> {lang==="ar"?"متوفرة":lang==="en"?"in stock":"disponible(s)"}</span>
+     <span><b>{filteredMobileWarehouseParts.filter((d:any)=>stockFor(d.product_id)-reservedFor(d.product_id)<=0).length}</b> {lang==="ar"?"نفذت":lang==="en"?"out of stock":"en rupture"}</span>
+    </div>
+    {filteredMobileWarehouseParts.length?<div className="table-wrap mwa-assigned-parts-table"><table><thead><tr>
+     <th>{lang==="ar"?"المرجع":lang==="en"?"Reference":"Référence"}</th>
+     <th>{lang==="ar"?"التسمية":lang==="en"?"Description":"Désignation"}</th>
+     <th>{lang==="ar"?"الفئة":lang==="en"?"Category":"Catégorie"}</th>
+     <th>{lang==="ar"?"الوحدة":lang==="en"?"Unit":"Unité"}</th>
+     <th>{lang==="ar"?"المعدة المتوافقة":lang==="en"?"Compatible equipment":"Équipement compatible"}</th>
+     <th>{lang==="ar"?"المخزون":lang==="en"?"Physical stock":"Stock physique"}</th>
+     <th>{lang==="ar"?"محجوز":lang==="en"?"Reserved":"Réservé"}</th>
+     <th>{lang==="ar"?"المتاح":lang==="en"?"Available":"Disponible"}</th>
+     <th>{lang==="ar"?"مخزون الأمان":lang==="en"?"Safety stock":"Stock sécurité"}</th>
+     <th>{lang==="ar"?"المخزن":lang==="en"?"Warehouse":"Magasin"}</th>
+     <th>{lang==="ar"?"الحالة":lang==="en"?"Status":"État"}</th>
+     <th>{lang==="ar"?"طلب":lang==="en"?"Request":"Demande"}</th>
+    </tr></thead><tbody>{filteredMobileWarehouseParts.map((d:any)=>{
+      const assignments=sparePartUnitAssignments.filter((a:any)=>a.product_id===d.product_id&&permittedUnitIds.includes(a.unit_id));
+      const unitNames=assignments.map((a:any)=>orgUnits.find((u:any)=>u.id===a.unit_id)).filter(Boolean);
+      const compatible=compat.filter((x:any)=>x.product_id===d.product_id);
+      const physical=stockFor(d.product_id),reserved=reservedFor(d.product_id),available=Math.max(0,physical-reserved);
+      const safety=Number(d.safety_stock??d.products?.min_stock??0);
+      const status=available<=0?"out":available<=safety&&safety>0?"low":"available";
+      return <tr key={d.product_id}>
+       <td><b>{d.products?.sku||d.part_number||"—"}</b><small className="cell-sub">{d.part_number||d.manufacturer_reference||"—"}</small></td>
+       <td><b>{d.products?.name||"—"}</b><small className="cell-sub">{d.manufacturer||"—"}{d.part_type?" · "+d.part_type:""}</small></td>
+       <td>{categoryName(d.products?.category_id)}</td>
+       <td>{unitNames.map((u:any)=>u.code||u.name).join(", ")||"—"}</td>
+       <td>{compatible.length?compatible.map((x:any)=><div key={x.id}><b>{x.equipment_tag||"—"}</b><small className="cell-sub">{x.equipment_name||"—"}{x.equipment_model?" · "+x.equipment_model:""}</small></div>):<span className="cell-sub">{d.equipment_tag||"Pièce commune à l'unité"}</span>}</td>
+       <td>{physical.toLocaleString()}</td><td>{reserved.toLocaleString()}</td><td><b>{available.toLocaleString()} {d.products?.unit||"pcs"}</b></td>
+       <td>{safety.toLocaleString()}</td>
+       <td><b>{warehouses.find((w:any)=>w.id===d.warehouse_id)?.name||"—"}</b><small className="cell-sub">{storageLocations.find((l:any)=>l.id===d.storage_location_id)?.code||""}</small></td>
+       <td><span className={"status-pill "+(status==="out"?"negative":status==="low"?"warning":"positive")}>{status==="out"?(lang==="ar"?"نفد المخزون":lang==="en"?"Out of stock":"Rupture"):status==="low"?(lang==="ar"?"مخزون منخفض":lang==="en"?"Low stock":"Stock faible"):(lang==="ar"?"متوفر":lang==="en"?"Available":"Disponible")}</span>{d.criticality==="critical"&&<small className="cell-sub">Critique</small>}</td>
+       <td><button type="button" disabled={!canRequest} onClick={()=>openMobilePartRequest(d)}>{lang==="ar"?"طلب":lang==="en"?"Request":"Demander"}</button></td>
+      </tr>;
+    })}</tbody></table></div>:<p className="ops-empty">{mobileWarehouseParts.length? (lang==="ar"?"لا توجد نتائج بهذه الفلاتر.":lang==="en"?"No parts match these filters.":"Aucune pièce ne correspond à ces filtres.") : (lang==="ar"?"لا توجد قطع غيار مخصصة لنطاقك.":lang==="en"?"No spare parts are assigned to your scope.":"Aucune pièce affectée à votre périmètre.")}</p>}
    </section>
    {canRequest&&<><button type="button" className="primary-btn sp-open-form" onClick={()=>{setRequestForm({requester_id:currentUserId,...assignedContext.values,priority:"normal",warehouse_id:assignedContext.values.warehouse_id||(warehouses.length===1?warehouses[0].id:"")});setRequestLines([{product_id:"",warehouse_id:"",quantity:"1",notes:""}]);setShowRequestForm(true);}}><ClipboardList size={16}/>{lang==="ar"?"طلب قطع غيار":lang==="en"?"New parts request":"Nouvelle demande de pièces"}</button>{showRequestForm&&<ModalPortal><div className="gsp-spare-form-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setShowRequestForm(false);}}><div className="gsp-spare-form-dialog"><div className="panel ops-panel"><div className="panel-head"><div><h3>{lang==='ar'?'طلب صرف قطع الغيار':lang==='en'?'New spare-part issue request':'Nouvelle demande de sortie de pièces'}</h3><p>{lang==='ar'?'يحدد الطالب القطع؛ المدير العام ومدير النظام والمدير والمشرف يعتمدون الطلب، وأمين المخزن يصرف القطع بعد الاعتماد فقط.':lang==='en'?'The requester selects parts; Admin, Director, Manager and Supervisor approve or reject. Warehouse clerks issue parts only after approval.':'Le demandeur saisit les pièces ; l’approbation est réservée à l’Admin, Directeur, Manager et Superviseur. Le Magasinier effectue la sortie après approbation.'}</p></div><button type="button" className="sp-modal-close" aria-label="Fermer" onClick={()=>setShowRequestForm(false)}><X size={18}/></button></div><form onSubmit={createRequest}>
  <div className="ops-fields">
