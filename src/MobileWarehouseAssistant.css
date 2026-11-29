@@ -141,3 +141,11 @@
 .mwa-assigned-part>button{flex:0 0 auto;min-height:34px!important;padding:0 11px!important;border:0!important;border-radius:9px!important;background:linear-gradient(135deg,#3975d6,#2860b5)!important;color:#fff!important;font-size:11px!important;font-weight:800!important}
 .mwa-assigned-part>button:disabled{opacity:.5}
 .mwa-assigned-parts-more{display:block;margin-top:8px;color:#78879b;font-size:10px}
+
+
+/* Rescan action inside the mobile scanner dialog */
+.mwa-scanner-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mwa-scanner-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:12px;font-weight:800;cursor:pointer}
+.mwa-scanner-actions .mwa-rescan-btn{border:1px solid #2f69bb;background:linear-gradient(135deg,#4388e8 0%,#2457a6 100%);color:#fff;box-shadow:0 5px 14px rgba(36,87,166,.22)}
+.mwa-scanner-actions .mwa-rescan-btn:active{transform:translateY(1px)}
+@media(max-width:600px){.mwa-scanner-actions{display:grid;grid-template-columns:1fr 1fr}.mwa-scanner-actions>button{width:100%;min-width:0;padding:0 9px;font-size:12px}}
