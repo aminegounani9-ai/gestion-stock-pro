@@ -33,7 +33,7 @@ export default function MobileWarehouseAssistant(props:Props) {
   const [equipmentLoading,setEquipmentLoading]=useState(true);
   // Apply the navigation-provided equipment only once. Do not restore a stale
   // parent value after the user has closed it or started a fresh scan.
-  useEffect(()=>{if(!initialEquipmentAppliedRef.current&&props.initialEquipmentId){initialEquipmentAppliedRef.current=true;setSelectedEquipmentId(props.initialEquipmentId);setRequestEquipmentId(props.initialEquipmentId);}},[props.initialEquipmentId]);
+  useEffect(()=>{if(!initialEquipmentAppliedRef.current&&props.initialEquipmentId&&!rescanMode){initialEquipmentAppliedRef.current=true;setSelectedEquipmentId(props.initialEquipmentId);setRequestEquipmentId(props.initialEquipmentId);}},[props.initialEquipmentId,rescanMode]);
   const [equipmentLoadError,setEquipmentLoadError]=useState("");
   const videoRef=useRef<HTMLVideoElement|null>(null);
   const streamRef=useRef<MediaStream|null>(null);
@@ -149,23 +149,29 @@ export default function MobileWarehouseAssistant(props:Props) {
   const startScanner=()=>{if(scanOpenRef.current)return;setRescanMode(false);props.onClearScanContext?.();scanOpenRef.current=true;setSelectedEquipmentId(null);setRequestEquipmentId(null);setSelectedProductId(null);setScanError("");setScanValue("");setCameraReady(false);setCameraStarting(false);setScanKey(v=>v+1);setScanOpen(true);};
   const closeEquipmentDetail=()=>{setSelectedEquipmentId(null);setRequestEquipmentId(null);props.onClearScanContext?.();};
   const rescan=()=>{
-    // Hide the dossier first; don't let a stale parent initialEquipmentId
-    // re-open it while the scanner is being remounted.
+    // A decoded equipment QR has already closed the scanner and released its
+    // camera stream. Re-open it directly instead of closing it a second time
+    // and racing the scanner effect during a delayed remount.
     setRescanMode(true);
+    initialEquipmentAppliedRef.current=true;
     setSelectedEquipmentId(null);
     setRequestEquipmentId(null);
     setSelectedProductId(null);
     props.onClearScanContext?.();
-    stopScanner();
     setScanError("");
     setScanValue("");
     setCameraReady(false);
     setCameraStarting(false);
-    window.setTimeout(()=>{
-      setScanKey(v=>v+1);
-      scanOpenRef.current=true;
-      setScanOpen(true);
-    },350);
+    try{(zxingRef.current as any)?.reset();}catch(error){console.warn("Scanner reset failed",error);}
+    zxingRef.current=null;
+    const video=videoRef.current;
+    const activeStream=streamRef.current || (video?.srcObject instanceof MediaStream ? video.srcObject : null);
+    activeStream?.getTracks().forEach(track=>{try{track.stop();}catch{}});
+    streamRef.current=null;
+    if(video){try{video.pause();}catch{};video.srcObject=null;video.removeAttribute("src");}
+    scanOpenRef.current=true;
+    setScanKey(v=>v+1);
+    setScanOpen(true);
   };
   const matches=products.filter((p:any)=>!manualSearch||[p.sku,p.name,p.barcode,p.part_number].some((v:any)=>String(v||"").toLowerCase().includes(manualSearch.toLowerCase()))).slice(0,8);
   const equipmentMatches=equipmentRows.filter((e:any)=>!manualSearch||[e.equipment_tag,e.name,e.model,e.serial_number].some((v:any)=>String(v||"").toLowerCase().includes(manualSearch.toLowerCase()))).slice(0,8);
