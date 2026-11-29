@@ -17,6 +17,7 @@ type Props = {
 export default function MobileWarehouseAssistant(props:Props) {
   const {lang,products,warehouses,access}=props;
   const [scanOpen,setScanOpen]=useState(false);
+  const scanOpenRef=useRef(false);
   const [scanError,setScanError]=useState("");
   const [scanValue,setScanValue]=useState("");
   const [manualSearch,setManualSearch]=useState("");
@@ -67,6 +68,7 @@ export default function MobileWarehouseAssistant(props:Props) {
       if(!window.isSecureContext)throw new Error("https-required");
       if(!navigator.mediaDevices?.getUserMedia)throw new Error("camera-api-unavailable");
       const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}});
+      if(!scanOpenRef.current){stream.getTracks().forEach(track=>track.stop());return;}
       streamRef.current=stream;
       const video=videoRef.current;
       if(!video)throw new Error("video-not-mounted");
@@ -85,7 +87,7 @@ export default function MobileWarehouseAssistant(props:Props) {
       await video.play();
       setCameraReady(true);
       const reader=new BrowserMultiFormatReader();zxingRef.current=reader;
-      reader.decodeFromVideoElement(video,(result)=>{if(result?.getText())selectScannedCode(result.getText());});
+      reader.decodeFromVideoElement(video,(result)=>{if(scanOpenRef.current&&result?.getText())selectScannedCode(result.getText());});
     }catch(error){
       streamRef.current?.getTracks().forEach(track=>track.stop());streamRef.current=null;
       setCameraReady(false);
@@ -100,17 +102,21 @@ export default function MobileWarehouseAssistant(props:Props) {
   // in-app activation tap on every scan.
   useEffect(()=>{
     if(!scanOpen)return;
-    const timer=window.setTimeout(()=>{if(!streamRef.current)void activateCamera();},120);
+    scanOpenRef.current=true;
+    const timer=window.setTimeout(()=>{if(scanOpenRef.current&&!streamRef.current)void activateCamera();},120);
     return()=>{
       window.clearTimeout(timer);
       if(scanTimerRef.current)window.clearTimeout(scanTimerRef.current);
       (zxingRef.current as any)?.reset();zxingRef.current=null;
       streamRef.current?.getTracks().forEach(track=>track.stop());streamRef.current=null;
       setCameraReady(false);
+      scanOpenRef.current=false;
     };
   },[scanOpen]);
   useEffect(()=>()=>{(zxingRef.current as any)?.reset();streamRef.current?.getTracks().forEach(track=>track.stop());streamRef.current=null;},[]);
   const stopScanner=()=>{
+    // Lock the dialog closed immediately so late camera/decoder callbacks cannot act.
+    scanOpenRef.current=false;
     // Stop decoding first, then release every camera track before hiding the
     // dialog. This is important on Android, where hiding the preview alone
     // can leave the camera indicator active.
@@ -134,7 +140,7 @@ export default function MobileWarehouseAssistant(props:Props) {
     return()=>document.removeEventListener("keydown",closeOnEscape);
   },[scanOpen]);
   const selectScannedCode=(code:string)=>{const raw=code.trim();let candidates=[raw];try{const parsed=new URL(raw);candidates.push(parsed.searchParams.get("sku")||"",parsed.searchParams.get("id")||"",parsed.searchParams.get("equipment")||"",decodeURIComponent(parsed.pathname.split("/").filter(Boolean).pop()||""));}catch{}try{const parsed=JSON.parse(raw);candidates.push(parsed.sku||"",parsed.barcode||"",parsed.product_id||parsed.productId||parsed.equipment_tag||parsed.equipmentTag||parsed.id||"");}catch{}const normalized=candidates.map(v=>String(v||"").trim().toLowerCase()).filter(Boolean);const equipment=equipmentRows.find((e:any)=>[e.id,e.equipment_tag,e.serial_number].some((v:any)=>normalized.includes(String(v||"").trim().toLowerCase())));if(equipment){setSelectedEquipmentId(equipment.id);setScanError("");stopScanner();return;}const match=products.find((p:any)=>[p.id,p.sku,p.barcode,p.part_number,p.manufacturer_reference].some((v:any)=>normalized.includes(String(v||"").trim().toLowerCase())));if(match){setSelectedProductId(match.id);setScanError("");stopScanner();setScanKey(v=>v+1);}else setScanError(t.notFound);};
-  const startScanner=()=>{setScanError("");setScanValue("");setScanOpen(true);};
+  const startScanner=()=>{if(scanOpenRef.current)return;scanOpenRef.current=true;setScanError("");setScanValue("");setScanOpen(true);};
   const matches=products.filter((p:any)=>!manualSearch||[p.sku,p.name,p.barcode,p.part_number].some((v:any)=>String(v||"").toLowerCase().includes(manualSearch.toLowerCase()))).slice(0,8);
   const equipmentMatches=equipmentRows.filter((e:any)=>!manualSearch||[e.equipment_tag,e.name,e.model,e.serial_number].some((v:any)=>String(v||"").toLowerCase().includes(manualSearch.toLowerCase()))).slice(0,8);
   const metrics=useMemo(()=>({parts:products.filter((p:any)=>p.is_active!==false).length,stores:warehouses.filter((w:any)=>w.is_active!==false).length}),[products,warehouses]);
@@ -154,7 +160,7 @@ export default function MobileWarehouseAssistant(props:Props) {
     {selectedEquipmentId&&<ModalPortal><div className="mwa-equipment-detail-backdrop" onClick={()=>setSelectedEquipmentId(null)}><section className="mwa-equipment-detail-modal" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}><div className="mwa-equipment-detail-head"><b>{ar?"ملف المعدة":en?"Equipment dossier":"Fiche équipement"}</b><button type="button" onClick={()=>setSelectedEquipmentId(null)} aria-label={t.close}><X size={20}/></button></div><EquipmentManagement companyId={props.companyId} lang={lang} myScopes={props.myScopes||[]} equipmentSeed={selectedEquipmentId} access={{isAdmin:!!access?.isAdmin}} onBackToList={()=>setSelectedEquipmentId(null)} onRequestParts={id=>{setRequestEquipmentId(id);setSelectedEquipmentId(null);setScanKey(v=>v+1);}}/></section></div></ModalPortal>}
     {requestEquipmentId&&<div className="mwa-selected mwa-selected-equipment"><Wrench size={17}/>{ar?"طلب قطعة للمعدة":en?"Spare-part request for":"Demande de pièce pour"} {equipmentRows.find((e:any)=>e.id===requestEquipmentId)?.name||"—"}<button type="button" onClick={()=>setRequestEquipmentId(null)}><X size={16}/></button></div>}
     {selectedProductId&&<div className="mwa-selected"><CheckCircle2 size={17}/>{t.selected}: {products.find((p:any)=>p.id===selectedProductId)?.name||"—"}<button type="button" onClick={()=>setSelectedProductId(null)}><X size={16}/></button></div>}
-    {scanOpen&&<ModalPortal><div className="mwa-scanner-backdrop" onClick={stopScanner}><section className="mwa-scanner" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}><header><b>{t.scan}</b><button type="button" className="icon-btn mwa-scanner-close" aria-label={t.close} title={t.close} onClick={e=>{e.preventDefault();e.stopPropagation();stopScanner();}}><X size={20}/></button></header><div className="mwa-video-stage"><video ref={videoRef} playsInline muted autoPlay/><div className="mwa-camera-start" hidden={cameraReady}><Camera size={34}/><b>{cameraStarting?"Ouverture de la caméra…":"Activer la caméra"}</b><button type="button" disabled={cameraStarting} onClick={()=>void activateCamera()}>{cameraStarting?"Patientez…":"Autoriser et ouvrir la caméra"}</button></div></div><p role="status">{scanError|| (cameraReady?"Placez le code-barres ou QR devant la caméra.":"Appuyez sur le bouton pour autoriser l’accès à la caméra.")}</p><label><Search size={16}/><input value={scanValue} onChange={e=>setScanValue(e.target.value)} placeholder={t.searchPlaceholder}/><button type="button" onClick={()=>selectScannedCode(scanValue)}>{t.choose}</button></label><div className="mwa-scanner-actions"><button type="button" className="secondary-btn" onClick={e=>{e.preventDefault();e.stopPropagation();stopScanner();}}><X size={16}/>{t.close}</button></div></section></div></ModalPortal>}
+    {scanOpen&&<ModalPortal><div className="mwa-scanner-backdrop" onClick={stopScanner}><section className="mwa-scanner" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}><header><b>{t.scan}</b><button type="button" className="icon-btn mwa-scanner-close" aria-label={t.close} title={t.close} onPointerDown={e=>{e.preventDefault();e.stopPropagation();stopScanner();}} onClick={e=>{e.preventDefault();e.stopPropagation();stopScanner();}}><X size={20}/></button></header><div className="mwa-video-stage"><video ref={videoRef} playsInline muted autoPlay/><div className="mwa-camera-start" hidden={cameraReady}><Camera size={34}/><b>{cameraStarting?"Ouverture de la caméra…":"Activer la caméra"}</b><button type="button" disabled={cameraStarting} onClick={()=>void activateCamera()}>{cameraStarting?"Patientez…":"Autoriser et ouvrir la caméra"}</button></div></div><p role="status">{scanError|| (cameraReady?"Placez le code-barres ou QR devant la caméra.":"Appuyez sur le bouton pour autoriser l’accès à la caméra.")}</p><label><Search size={16}/><input value={scanValue} onChange={e=>setScanValue(e.target.value)} placeholder={t.searchPlaceholder}/><button type="button" onClick={()=>selectScannedCode(scanValue)}>{t.choose}</button></label><div className="mwa-scanner-actions"><button type="button" className="secondary-btn" onPointerDown={e=>{e.preventDefault();e.stopPropagation();stopScanner();}} onClick={e=>{e.preventDefault();e.stopPropagation();stopScanner();}}><X size={16}/>{t.close}</button></div></section></div></ModalPortal>}
     <section className="mwa-flow">
       <div className="mwa-section-title"><Activity size={17}/><h3>{t.flow}</h3></div>
       <div className="mwa-steps"><div><b>01</b><span>{t.step1}</span></div><i/><div><b>02</b><span>{t.step2}</span></div><i/><div><b>03</b><span>{t.step3}</span></div></div>
