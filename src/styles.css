@@ -6112,3 +6112,162 @@ body,.app-shell{color:var(--ui-text)}
     touch-action:manipulation!important;
   }
 }
+
+
+/* Mobile Warehouse — request & reservation cards, rebuilt for narrow screens */
+@media (max-width: 760px) {
+  .request-tracking-panel {
+    display: grid;
+    gap: 13px;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 11px;
+    border: 1px solid #e3e9f3;
+    border-radius: 15px;
+    background: linear-gradient(180deg,#ffffff 0%,#f9fbff 100%);
+    overflow: hidden;
+  }
+  .request-tracking-hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 9px;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #e1e9f8;
+    border-radius: 12px;
+    background: linear-gradient(125deg,#f5f8ff 0%,#edf3ff 58%,#f8faff 100%);
+  }
+  .request-tracking-hero > div:first-child { min-width: 0; flex: 1; }
+  .request-eyebrow { display: block; font-size: 8px; line-height: 1.4; letter-spacing: .75px; overflow-wrap: anywhere; }
+  .request-tracking-hero h2 { margin: 6px 0 5px; font-size: 16px; line-height: 1.3; overflow-wrap: anywhere; }
+  .request-tracking-hero p { font-size: 10px; line-height: 1.55; }
+  .request-total { flex: 0 0 66px; min-width: 66px; padding: 8px 5px; border-radius: 10px; }
+  .request-total b { font-size: 20px; }
+  .request-total span { font-size: 8px; white-space: normal; text-align: center; line-height: 1.25; }
+  .request-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .request-kpi { min-height: 61px; padding: 9px 10px; border-radius: 11px; }
+  .request-kpi span { font-size: 9px; line-height: 1.35; }
+  .request-kpi b { flex: 0 0 auto; font-size: 19px; }
+  .request-tracking-toolbar { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; min-width: 0; }
+  .request-search { grid-column: 1/-1; width: 100%; min-width: 0; height: 42px; }
+  .request-tracking-toolbar > select { width: 100%; min-width: 0; max-width: 100%; height: 40px !important; }
+  .request-results { align-self: center; font-size: 9px; }
+  .request-tracking-table {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    background: transparent;
+  }
+  .request-tracking-table table {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+    white-space: normal;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .request-tracking-table thead { display: none; }
+  .request-tracking-table tbody { display: grid; gap: 11px; width: 100%; }
+  .request-tracking-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 0;
+    width: 100%;
+    min-width: 0;
+    padding: 7px 11px 10px;
+    border: 1px solid #e2e8f2;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 5px 16px rgba(27,48,82,.055);
+    overflow: hidden;
+  }
+  .request-tracking-table tbody tr:nth-child(even) { background: #fff; }
+  .request-tracking-table tbody tr:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(27,48,82,.08); }
+  .request-tracking-table tbody td,
+  .request-tracking-table tbody tr:nth-child(even) td {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    align-content: start;
+    gap: 5px;
+    min-width: 0 !important;
+    padding: 9px 5px;
+    border: 0;
+    border-bottom: 1px solid #eef1f6;
+    background: transparent;
+    font-size: 10px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .request-tracking-table tbody td::before {
+    display: block;
+    color: #8794a9;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .55px;
+    text-transform: uppercase;
+  }
+  .request-tracking-table tbody td:nth-child(1)::before { content: "N° DEMANDE"; }
+  .request-tracking-table tbody td:nth-child(2)::before { content: "DEMANDEUR / UNITÉ"; }
+  .request-tracking-table tbody td:nth-child(3)::before { content: "PIÈCES DEMANDÉES"; }
+  .request-tracking-table tbody td:nth-child(4)::before { content: "PRIORITÉ"; }
+  .request-tracking-table tbody td:nth-child(5)::before { content: "STATUT"; }
+  .request-tracking-table tbody td:nth-child(6)::before { content: "ACTIONS / TRAITEMENT"; }
+  .request-tracking-table tbody td:nth-child(1) { grid-column: 1/-1; padding-top: 7px; }
+  .request-tracking-table tbody td:nth-child(2) { grid-column: 1/-1; }
+  .request-tracking-table tbody td:nth-child(3) { grid-column: 1/-1; }
+  .request-tracking-table tbody td:nth-child(4) { grid-column: 1; }
+  .request-tracking-table tbody td:nth-child(5) { grid-column: 2; }
+  .request-tracking-table tbody td:nth-child(6) { grid-column: 1/-1; border-bottom: 0; padding-top: 10px; }
+  .request-tracking-table td b { font-size: 10px; }
+  .request-tracking-table td small { font-size: 9px; line-height: 1.45; }
+  .request-number-cell,.request-person-cell,.request-status-cell { min-width: 0; gap: 3px; }
+  .request-number-cell b { font-size: 11px; }
+  .request-parts-cell { min-width: 0; gap: 7px; }
+  .request-tracking-table .request-line {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #e5ebf5;
+    border-radius: 10px;
+    background: linear-gradient(145deg,#fbfcff,#f5f8fe);
+    box-shadow: inset 3px 0 0 #8ba5e8;
+  }
+  .request-tracking-table .request-line > b { font-size: 10px; line-height: 1.45; overflow-wrap: anywhere; }
+  .request-tracking-table .request-line > small { font-size: 9px; line-height: 1.5; }
+  .request-issue-controls { display: grid; grid-template-columns: minmax(0,1fr) 76px; gap: 7px; }
+  .request-issue-controls select,.request-issue-controls input {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    min-height: 39px !important;
+    height: 39px !important;
+    font-size: 10px !important;
+  }
+  .request-action-group {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 7px;
+    min-width: 0;
+    width: 100%;
+  }
+  .request-action-group .request-inline-timeline { grid-column: 1/-1; min-width: 0; }
+  .request-action { min-width: 0; min-height: 40px !important; padding: 8px 6px; font-size: 9px; white-space: normal; line-height: 1.25; }
+  .request-priority,.request-status { font-size: 9px; }
+  .request-empty { padding: 28px 14px; }
+  .mwa-assigned-parts-panel,.equipment-request-dossier { min-width: 0; max-width: 100%; overflow: hidden; }
+  .mwa-assigned-parts-panel .table-wrap,.equipment-request-section .table-wrap { max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 390px) {
+  .request-tracking-panel { padding: 10px 8px; }
+  .request-tracking-hero { padding: 10px; }
+  .request-tracking-hero h2 { font-size: 14px; }
+  .request-total { flex-basis: 58px; min-width: 58px; }
+  .request-kpi { padding: 8px; }
+  .request-tracking-table tbody tr { padding: 6px 8px 8px; }
+  .request-action-group { grid-template-columns: 1fr 1fr; }
+}
