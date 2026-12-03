@@ -642,6 +642,7 @@ export default function App() {
             .eq("company_id", companyId)
             .eq("equipment_tag", equipmentTag)
             .eq("status", "active")
+            .eq("is_active", true)
             .limit(2);
           if (equipmentError) throw equipmentError;
           if (equipmentMatches?.length === 1) {
