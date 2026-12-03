@@ -38,6 +38,24 @@ Deno.serve(async req=>{
   const c=await verify(input.ticket,secret);
   const consumed=await api("/rest/v1/rpc/consume_engineering_sso_nonce",service,{method:"POST",body:JSON.stringify({p_nonce_hash:await hash(c.nonce),p_expires_at:new Date(c.exp*1000).toISOString()})});
   if(consumed!==true) return json({error:"ticket_already_used"},409);
+  if(c.action==="admin_list"||c.action==="admin_link") {
+    if(c.role!=="admin") return json({error:"admin_required"},403);
+    if(c.action==="admin_list") {
+      const [stockUsers,mappings]=await Promise.all([
+        api("/rest/v1/rpc/admin_list_sophal_sso_users",service,{method:"POST",body:"{}"}),
+        api("/rest/v1/rpc/admin_list_engineering_sso_identities",service,{method:"POST",body:"{}"})
+      ]);
+      return json({ok:true,stock_users:stockUsers||[],mappings:mappings||[]});
+    }
+    const targetId=String(c.target_engineering_user_id||"").trim();
+    const targetUsername=String(c.target_engineering_username||"").trim();
+    const stockId=String(c.stock_auth_user_id||"").trim();
+    if(!targetId||targetId.length>128||!targetUsername||targetUsername.length>128||!UUID_RE.test(stockId)) return json({error:"invalid_identity_mapping"},400);
+    const member=await api("/rest/v1/company_members?select=user_id&company_id=eq."+COMPANY_ID+"&user_id=eq."+encodeURIComponent(stockId)+"&is_active=eq.true&limit=1",service);
+    if(!member?.length) return json({error:"stock_user_not_active_in_sophal"},403);
+    const saved=await api("/rest/v1/rpc/admin_set_engineering_sso_identity",service,{method:"POST",body:JSON.stringify({p_engineering_user_id:targetId,p_engineering_username:targetUsername,p_stock_auth_user_id:stockId,p_is_active:true})});
+    return json({ok:saved===true});
+  }
   const linked=await api("/rest/v1/rpc/resolve_engineering_sso_identity",service,{method:"POST",body:JSON.stringify({p_engineering_user_id:c.sub})});
   const identity=linked?.[0];
   if(!identity||identity.company_id!==COMPANY_ID||!UUID_RE.test(identity.stock_auth_user_id||"")) return json({error:"identity_not_linked_or_changed"},403);
