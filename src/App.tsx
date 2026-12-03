@@ -622,6 +622,7 @@ export default function App() {
     const callbackQuery = new URLSearchParams(window.location.search);
     const equipmentTag = (callbackQuery.get("engineering_equipment_tag") || "").trim().slice(0, 100);
     const workOrderReference = (callbackQuery.get("engineering_work_order") || "").trim().slice(0, 100);
+    const requestedStockPage = callbackQuery.get("page") || "requests";
     if (!tokenHash) return;
     setRequestEquipmentId(null);
     setSsoWorkOrderReference("");
@@ -658,9 +659,19 @@ export default function App() {
             .limit(2);
           if (equipmentError) throw equipmentError;
           if (equipmentMatches?.length === 1) {
-            setRequestEquipmentId(equipmentMatches[0].id);
-            setPage("requests");
-            if (active) setNotice({ type: "success", text: "Connexion réussie. Demande de pièce préparée pour " + equipmentTag + (workOrderReference ? " · WO " + workOrderReference : "") + "." });
+            if (requestedStockPage === "equipment") {
+              setEquipmentSeed(equipmentMatches[0].id);
+              setPage("equipment");
+              if (active) setNotice({ type: "success", text: "Connexion réussie. Fiche équipement et historique des pièces ouverts pour " + equipmentTag + "." });
+            } else if (requestedStockPage === "mobileAssistant") {
+              setRequestEquipmentId(equipmentMatches[0].id);
+              setPage("mobileAssistant");
+              if (active) setNotice({ type: "success", text: "Connexion réussie. Équipement " + equipmentTag + " prêt dans le scanner mobile." });
+            } else {
+              setRequestEquipmentId(equipmentMatches[0].id);
+              setPage("requests");
+              if (active) setNotice({ type: "success", text: "Connexion réussie. Demande de pièce préparée pour " + equipmentTag + (workOrderReference ? " · WO " + workOrderReference : "") + "." });
+            }
           } else if (active) {
             setPage("requests");
             setNotice({ type: "error", text: "Connexion réussie. Le tag " + equipmentTag + " ne correspond pas à un équipement SOPHAL unique et actif. La demande reste ouverte sans équipement pré-sélectionné ; vérifiez le tag avant de continuer." });
