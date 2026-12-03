@@ -600,6 +600,34 @@ export default function App() {
     return () => subscription.unsubscribe();
   }, [loadCompanies]);
 
+  // One-time SOPHAL SSO callback. The token hash is delivered in the URL fragment
+  // so it is not sent to Vercel logs or included in the HTTP Referer header.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const tokenHash = params.get("sso_token_hash");
+    if (!tokenHash) return;
+    window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
+    if (!supabase) {
+      setNotice({ type: "error", text: "Connexion SSO impossible : Supabase n'est pas configuré." });
+      return;
+    }
+    let active = true;
+    (async () => {
+      try {
+        const { data, error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: "magiclink" });
+        if (error) throw error;
+        if (!data.session?.user?.id) throw new Error("La session Stock Pro n'a pas été créée.");
+        if (!active) return;
+        setSession(data.session);
+        await loadCompanies(data.session.user.id);
+        if (active) setNotice({ type: "success", text: "Connexion Engineering → Gestion Stock Pro réussie." });
+      } catch (error: any) {
+        if (active) setNotice({ type: "error", text: error?.message || "Échec de la connexion SSO." });
+      }
+    })();
+    return () => { active = false; };
+  }, [loadCompanies]);
+
   useEffect(()=>{if(!company||!session?.user?.id)return;void loadNotifications();const timer=window.setInterval(()=>void loadNotifications(),30000);return()=>window.clearInterval(timer)},[company?.id,session?.user?.id,loadNotifications]);
 
   // Realtime delivery; periodic refresh remains as a fallback.
