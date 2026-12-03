@@ -86,12 +86,7 @@ La branche `main` est reliée au projet Vercel `gestion-stock-pro`. Chaque commi
 Aucune donnée de démonstration n'est créée par l'application. Les enregistrements sont créés par les utilisateurs dans leur propre espace d'entreprise.
 
 
-## Déploiement Cloudflare Pages
+## Cloudflare
 
-- Projet Cloudflare Pages : `gestion-stock-pro`
-- Branche de production : `main`
-- Build : `npm run build`
-- Répertoire publié : `dist`
-- URL : `https://gestion-stock-pro.pages.dev`
+La migration Cloudflare n'est pas activée à ce stade : aucun projet Pages n'est configuré dans le compte Cloudflare relié. Vercel reste la plateforme de déploiement active du projet. Ne pas utiliser d'URL `pages.dev` tant qu'un projet de préproduction n'a pas été créé et vérifié.
 
-Le projet utilise le client Supabase avec des valeurs frontend publiques de secours dans `src/lib/supabase.ts`. Ne jamais ajouter de clé `service_role` ou `sb_secret` dans le bundle frontend.
