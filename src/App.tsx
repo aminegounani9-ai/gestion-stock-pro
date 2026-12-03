@@ -611,6 +611,8 @@ export default function App() {
     const equipmentTag = (callbackQuery.get("engineering_equipment_tag") || "").trim().slice(0, 100);
     const workOrderReference = (callbackQuery.get("engineering_work_order") || "").trim().slice(0, 100);
     if (!tokenHash) return;
+    setRequestEquipmentId(null);
+    setSsoWorkOrderReference("");
     callbackQuery.delete("engineering_equipment_tag");
     callbackQuery.delete("engineering_work_order");
     const cleanSearch = callbackQuery.toString();
@@ -647,7 +649,8 @@ export default function App() {
             setPage("requests");
             if (active) setNotice({ type: "success", text: "Connexion réussie. Demande de pièce préparée pour " + equipmentTag + (workOrderReference ? " · WO " + workOrderReference : "") + "." });
           } else if (active) {
-            setNotice({ type: "error", text: "Connexion réussie, mais le tag " + equipmentTag + " ne correspond pas à un équipement SOPHAL unique et actif. Vérifiez la correspondance avant de créer la demande." });
+            setPage("requests");
+            setNotice({ type: "error", text: "Connexion réussie. Le tag " + equipmentTag + " ne correspond pas à un équipement SOPHAL unique et actif. La demande reste ouverte sans équipement pré-sélectionné ; vérifiez le tag avant de continuer." });
           }
         } else if (active) setNotice({ type: "success", text: "Connexion Engineering → Gestion Stock Pro réussie." });
       } catch (error: any) {
