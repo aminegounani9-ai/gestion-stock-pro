@@ -138,6 +138,7 @@ export default function App() {
 
   const [equipmentSeed,setEquipmentSeed] = useState<string|null>(() => new URLSearchParams(window.location.search).get("equipment"));
   const [requestEquipmentId,setRequestEquipmentId]=useState<string|null>(null);
+  const [ssoWorkOrderReference,setSsoWorkOrderReference]=useState("");
   const [lang, setLang] = useState<Lang>(() => { const saved=localStorage.getItem("gsp_lang"); return saved==="en"||saved==="ar"||saved==="fr"?saved:"fr"; });
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -606,8 +607,14 @@ export default function App() {
     const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
     const tokenHash = params.get("sso_token_hash");
     const companyId = params.get("sso_company_id");
+    const callbackQuery = new URLSearchParams(window.location.search);
+    const equipmentTag = (callbackQuery.get("engineering_equipment_tag") || "").trim().slice(0, 100);
+    const workOrderReference = (callbackQuery.get("engineering_work_order") || "").trim().slice(0, 100);
     if (!tokenHash) return;
-    window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
+    callbackQuery.delete("engineering_equipment_tag");
+    callbackQuery.delete("engineering_work_order");
+    const cleanSearch = callbackQuery.toString();
+    window.history.replaceState({}, document.title, window.location.pathname + (cleanSearch ? "?" + cleanSearch : ""));
     if (companyId !== "496c6d2b-df22-4859-af96-48196b0a39c3") {
       setNotice({ type: "error", text: "Contexte entreprise SSO invalide." });
       return;
@@ -625,7 +632,24 @@ export default function App() {
         if (!active) return;
         setSession(data.session);
         await loadCompanies(data.session.user.id, companyId);
-        if (active) setNotice({ type: "success", text: "Connexion Engineering → Gestion Stock Pro réussie." });
+        if (active && workOrderReference) setSsoWorkOrderReference(workOrderReference);
+        if (active && equipmentTag) {
+          const { data: equipmentMatches, error: equipmentError } = await supabase
+            .from("org_equipment")
+            .select("id,equipment_tag")
+            .eq("company_id", companyId)
+            .eq("equipment_tag", equipmentTag)
+            .eq("status", "active")
+            .limit(2);
+          if (equipmentError) throw equipmentError;
+          if (equipmentMatches?.length === 1) {
+            setRequestEquipmentId(equipmentMatches[0].id);
+            setPage("requests");
+            if (active) setNotice({ type: "success", text: "Connexion réussie. Demande de pièce préparée pour " + equipmentTag + (workOrderReference ? " · WO " + workOrderReference : "") + "." });
+          } else if (active) {
+            setNotice({ type: "error", text: "Connexion réussie, mais le tag " + equipmentTag + " ne correspond pas à un équipement SOPHAL unique et actif. Vérifiez la correspondance avant de créer la demande." });
+          }
+        } else if (active) setNotice({ type: "success", text: "Connexion Engineering → Gestion Stock Pro réussie." });
       } catch (error: any) {
         if (active) setNotice({ type: "error", text: error?.message || "Échec de la connexion SSO." });
       }
@@ -1080,7 +1104,7 @@ export default function App() {
         {page==="sales"&&<section className="panel"><div className="panel-head"><div><h3>{t.sales}</h3><p>{sales.length} facture(s) · {t.automaticIssue}</p></div>{accessFor("reports").canCreate&&<button className="primary-btn" onClick={()=>{setForm({warehouse_id:defaultWarehouseId});setDocumentLines([{product_id:"",quantity:"",unit_price:"",discount:"0"}]);setModal("sale")}}><Plus size={16}/>{t.newSale}</button>}</div>{sales.length?<div className="table-wrap"><table><thead><tr><th>{t.invoiceNumber}</th><th>{t.customers}</th><th>{t.dateLabel}</th><th>{t.statusLabel}</th><th>{t.totalLabel}</th><th>{t.documentLabel}</th></tr></thead><tbody>{sales.map(x=><tr key={x.id}><td><b>{x.invoice_number}</b></td><td>{x.customers?.name||"—"}</td><td>{new Date(x.sale_date).toLocaleDateString()}</td><td><span className="status-pill positive">{x.status}</span></td><td>{money(Number(x.total))}</td><td><button className="ops-icon-btn" title={t.printInvoice} onClick={()=>void printDocument("sale",x.id)}><Printer size={15}/></button></td></tr>)}</tbody></table></div>:<Empty t={t}/>}</section>}
         {page==="equipment"&&<EquipmentManagement companyId={company.id} lang={lang} myScopes={myScopeAssignments} equipmentSeed={equipmentSeed} onBackToList={()=>setEquipmentSeed(null)} autoPrintReport={autoPrintEquipmentReport} reportWindow={equipmentReportWindow} onReportPrinted={()=>{setAutoPrintEquipmentReport(false);setEquipmentReportWindow(null);}} access={accessFor("equipment")} onRequestParts={id=>{setRequestEquipmentId(id);setPage("requests");}}/>}
         {page==="spareParts"&&<SpareParts companyId={company.id} products={products} categories={categories} warehouses={warehouses} suppliers={suppliers} myScopes={myScopeAssignments} role={currentRole} access={accessFor("spareParts")} lang={lang} searchTerm={search} focusProductId={spareFocusId} onClearFocus={()=>setSpareFocusId(null)} view="parts" onSaved={()=>loadWorkspace(company.id)}/>}
-        {page==="mobileAssistant"&&<MobileWarehouseAssistant companyId={company.id} products={products} categories={categories} warehouses={warehouses} suppliers={suppliers} myScopes={myScopeAssignments} role={currentRole} access={accessFor("requests")} lang={lang} searchTerm={search} initialEquipmentId={requestEquipmentId} initialProductId={scanProductId} onClearScanContext={()=>{setRequestEquipmentId(null);setScanProductId(null);}} onSaved={()=>loadWorkspace(company.id)}/>}
+        {page==="mobileAssistant"&&<MobileWarehouseAssistant companyId={company.id} products={products} categories={categories} warehouses={warehouses} suppliers={suppliers} myScopes={myScopeAssignments} role={currentRole} access={accessFor("requests")} lang={lang} searchTerm={search} initialEquipmentId={requestEquipmentId} initialWorkOrderReference={ssoWorkOrderReference} initialProductId={scanProductId} onClearScanContext={()=>{setRequestEquipmentId(null);setScanProductId(null);}} onSaved={()=>loadWorkspace(company.id)}/>}
         {page==="requests"&&<SpareParts companyId={company.id} products={products} categories={categories} warehouses={warehouses} suppliers={suppliers} myScopes={myScopeAssignments} role={currentRole} access={accessFor("requests")} lang={lang} searchTerm={search} view="requests" initialEquipmentId={requestEquipmentId} initialProductId={scanProductId} onSaved={()=>loadWorkspace(company.id)}/>}
         {(page==="categories"||page==="transfers"||page==="inventory"||page==="locations"||page==="lots"||page==="returns"||page==="expenses"||page==="payments"||page==="reports")&&<StockOperations page={page} companyId={company.id} defaultWarehouseId={defaultWarehouseId} currentUserId={session.user.id} products={products} categories={categories} warehouses={warehouses} suppliers={suppliers} customers={customers} purchases={purchases} sales={sales} role={currentRole} access={accessFor(page)} money={money} lang={lang} onSaved={()=>loadWorkspace(company.id)}/>}
         </ModuleErrorBoundary>
