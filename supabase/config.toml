@@ -1,0 +1,7 @@
+project_id = "kguywkmfiddztkpotmbo"
+
+[functions.engineering-sso-exchange]
+verify_jwt = false
+
+[functions.engineering-equipment-sync]
+verify_jwt = false
