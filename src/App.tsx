@@ -624,7 +624,7 @@ export default function App() {
         if (!data.session?.user?.id) throw new Error("La session Stock Pro n'a pas été créée.");
         if (!active) return;
         setSession(data.session);
-        await loadCompanies(data.session.user.id);
+        await loadCompanies(data.session.user.id, companyId);
         if (active) setNotice({ type: "success", text: "Connexion Engineering → Gestion Stock Pro réussie." });
       } catch (error: any) {
         if (active) setNotice({ type: "error", text: error?.message || "Échec de la connexion SSO." });
