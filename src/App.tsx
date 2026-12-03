@@ -132,7 +132,19 @@ const nav: { id: Page; icon: typeof LayoutDashboard; group: string }[] = [
 
 export default function App() {
   const [session, setSession] = useState<any>(null);
-  const [page, setPage] = useState<Page>(() => new URLSearchParams(window.location.search).get("equipment") ? "equipment" : "dashboard");
+  const [page, setPage] = useState<Page>(() => {
+    const params = new URLSearchParams(window.location.search);
+    const requestedPage = params.get("page") as Page | null;
+    const allowedPages: Page[] = [
+      "dashboard", "projects", "requests", "products", "categories", "stock",
+      "warehouses", "suppliers", "customers", "purchases", "sales", "transfers",
+      "inventory", "locations", "lots", "spareParts", "returns", "expenses",
+      "payments", "reports", "users", "settings", "organization", "equipment",
+      "warehouseMap", "mobileAssistant", "controlCenter", "ownerCenter"
+    ];
+    if (requestedPage && allowedPages.includes(requestedPage)) return requestedPage;
+    return params.get("equipment") ? "equipment" : "dashboard";
+  });
   const [isMobileViewport,setIsMobileViewport]=useState(()=>typeof window!=="undefined"&&window.matchMedia("(max-width: 760px)").matches);
   useEffect(()=>{const media=window.matchMedia("(max-width: 760px)");const update=()=>setIsMobileViewport(media.matches);update();media.addEventListener?.("change",update);return()=>media.removeEventListener?.("change",update);},[]);
 
