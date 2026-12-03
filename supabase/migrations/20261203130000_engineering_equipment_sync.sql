@@ -23,6 +23,11 @@ create table if not exists public.engineering_equipment_sync_nonces (
   unique(company_id, nonce)
 );
 alter table public.engineering_equipment_sync_nonces enable row level security;
+-- This replay-protection table is server-only; never expose nonce values through the Data API.
+revoke all on table public.engineering_equipment_sync_nonces from public, anon, authenticated;
+grant all on table public.engineering_equipment_sync_nonces to service_role;
+revoke all on sequence public.engineering_equipment_sync_nonces_id_seq from public, anon, authenticated;
+grant usage, select on sequence public.engineering_equipment_sync_nonces_id_seq to service_role;
 
 -- Generic Engineering site buckets preserve QC / Microbiology classifications
 -- that do not yet exist in the Stock Pro organization tree.
