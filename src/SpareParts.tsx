@@ -80,7 +80,19 @@ export default function SpareParts({companyId,warehouses,suppliers,categories,my
   return()=>window.clearTimeout(timer);
  },[focusProductId,view,loading]);
 
- useEffect(()=>{if(initialEquipmentId&&orgEquipment.some((x:any)=>x.id===initialEquipmentId)){const eq=orgEquipment.find((x:any)=>x.id===initialEquipmentId);setRequestForm((v:any)=>({...v,requester_id:currentUserId,equipment_id:eq.id,site_id:eq.site_id||"",unit_id:eq.unit_id||"",service_id:eq.service_id||"",work_order_reference:initialWorkOrderReference||v.work_order_reference||"",priority:v.priority||"normal"}));setRequestLines(v=>v.length?v:[{product_id:"",warehouse_id:"",quantity:"1",notes:""}]);setShowRequestForm(true);}},[initialEquipmentId,initialWorkOrderReference,orgEquipment,currentUserId]);
+ useEffect(()=>{
+  if(initialWorkOrderReference) setRequestForm((v:any)=>({...v,work_order_reference:initialWorkOrderReference}));
+  if(initialEquipmentId&&orgEquipment.some((x:any)=>x.id===initialEquipmentId)){
+   const eq=orgEquipment.find((x:any)=>x.id===initialEquipmentId);
+   setRequestForm((v:any)=>({...v,requester_id:currentUserId,equipment_id:eq.id,site_id:eq.site_id||"",unit_id:eq.unit_id||"",service_id:eq.service_id||"",work_order_reference:initialWorkOrderReference||v.work_order_reference||"",priority:v.priority||"normal"}));
+   setRequestLines(v=>v.length?v:[{product_id:"",warehouse_id:"",quantity:"1",notes:""}]);
+   setShowRequestForm(true);
+  } else if(initialWorkOrderReference) {
+   setRequestForm((v:any)=>({...v,requester_id:currentUserId,work_order_reference:initialWorkOrderReference,priority:v.priority||"normal"}));
+   setRequestLines(v=>v.length?v:[{product_id:"",warehouse_id:"",quantity:"1",notes:""}]);
+   setShowRequestForm(true);
+  }
+ },[initialEquipmentId,initialWorkOrderReference,orgEquipment,currentUserId]);
  const load=useCallback(async()=>{
   setLoading(true);setLoadError("");
   const isAdmin=["owner","admin"].includes(role);
