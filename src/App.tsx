@@ -589,7 +589,7 @@ export default function App() {
     supabase.auth.getSession().then(async ({data}) => {
       setSession(data.session);
       if (data.session?.user) {
-        try { await loadCompanies(data.session.user.id, companyId); } catch (e:any) { flash("error",e.message); }
+        try { await loadCompanies(data.session.user.id); } catch (e:any) { flash("error",e.message); }
       }
       setLoading(false);
     });
