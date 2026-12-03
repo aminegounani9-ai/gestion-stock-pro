@@ -1,9 +1,9 @@
 name: Build verification
 on:
   push:
-    branches: [main]
+    branches: [main, "test/**", "feature/cloudflare-worker-deploy"]
   pull_request:
-    branches: [main]
+    branches: [main, "test/**"]
 jobs:
   build:
     runs-on: ubuntu-latest
