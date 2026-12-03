@@ -589,7 +589,7 @@ export default function App() {
     supabase.auth.getSession().then(async ({data}) => {
       setSession(data.session);
       if (data.session?.user) {
-        try { await loadCompanies(data.session.user.id); } catch (e:any) { flash("error",e.message); }
+        try { await loadCompanies(data.session.user.id, companyId); } catch (e:any) { flash("error",e.message); }
       }
       setLoading(false);
     });
@@ -605,8 +605,13 @@ export default function App() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
     const tokenHash = params.get("sso_token_hash");
+    const companyId = params.get("sso_company_id");
     if (!tokenHash) return;
     window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
+    if (companyId !== "496c6d2b-df22-4859-af96-48196b0a39c3") {
+      setNotice({ type: "error", text: "Contexte entreprise SSO invalide." });
+      return;
+    }
     if (!supabase) {
       setNotice({ type: "error", text: "Connexion SSO impossible : Supabase n'est pas configuré." });
       return;
