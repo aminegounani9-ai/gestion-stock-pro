@@ -43,15 +43,34 @@ Baseline commit: `c582f21583f00e53252a669872e86f1b143be74a`
 
 ## Deployment status (verified 2026-12-11)
 
-- Active Cloudflare Pages deployment: `https://gestion-stock-pro.pages.dev` returns HTTP 200 and
-  serves the Vite build of this repository (baseline assets `index-Cmw1oQy9.css` before this push).
-  A push to `main` is expected to trigger the Cloudflare Pages auto-build.
+- Active Cloudflare Pages deployment: `https://gestion-stock-pro.pages.dev` returns HTTP 200.
+  After the push it serves the new build (`assets/index-CPneDJr8.css`, `assets/index-D6t_vRuH.js`),
+  confirmed by fetching the deployed HTML and assets.
+- The Vite build is also live on `https://gestion-stock-pro-mu.vercel.app` (listed as the GitHub
+  repository homepage), with the same assets.
 - `https://gestion-stock-pro.vercel.app` also returns HTTP 200, but it serves a **separate legacy
   Next.js application** (`/_next/...`, title “Gestion de Stock”), not this Vite repository.
   No Vercel CLI or token is available here, so no Vercel deployment was performed from this
   workspace and the Vercel project linkage cannot be confirmed. The Vercel domain must not be
   overwritten without the owner’s explicit decision.
 - Supabase migrations were **not** applied: no CLI, access token or service credentials exist here.
+
+## Production target & Supabase reconciliation (2026-12-11, read-only)
+
+- [x] Infrastructure audit performed without changing any domain, DNS, routing, environment variable
+      or platform setting. Evidence collected from the repo, HTTP headers, DNS-over-HTTPS and the
+      public GitHub API.
+- [x] `PRODUCTION_TARGET_AUDIT.md` written: Vercel `gestion-stock-pro-mu.vercel.app` serves this Vite
+      build, while `gestion-stock-pro.vercel.app` serves a **different legacy Next.js app**;
+      Cloudflare Pages `gestion-stock-pro.pages.dev` also serves this Vite build.
+- [x] `SUPABASE_RECONCILIATION_REPORT.md` written: 20 local migrations, 19 tables + `stock_balances`
+      view present remotely, 42 tables used by the code have no local migration, 7 sensitive tables
+      return `42501` for the anonymous role, 0 expected object missing.
+- [x] `SUPABASE_MIGRATION_VALIDATION.md` written: 0 migrations applied, RLS/RPC/index/trigger checks
+      not executable without SQL access, no data read beyond `limit=0`.
+- [ ] Scenario A vs B decision pending explicit owner confirmation — no production target changed.
+- [ ] Supabase reconciliation completion pending controlled SQL/management access, backup proof and
+      a staging environment.
 
 ## Known constraints / follow-ups
 
