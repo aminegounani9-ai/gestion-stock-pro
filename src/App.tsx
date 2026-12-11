@@ -12,6 +12,7 @@ import { isSupabaseConfigured, supabase } from "./lib/supabase";
 import { resolveAssignedContext, applyAssignedScopeFilter } from "./lib/assignmentScope";
 import { computeDocumentTotals } from "./lib/business";
 import { validateCommercialDocument } from "./lib/commercialDocumentValidation.mjs";
+import { fetchAllRows } from "./lib/fetchAllRows.mjs";
 import { reportFailedLogin, reportPlatformError } from "./lib/platformTelemetry";
 import type { Company, Product } from "./lib/supabase";
 
@@ -391,7 +392,7 @@ export default function App() {
         supabase.from("org_units").select("id,code,name,site_id,service_id,is_active").eq("company_id",companyId).eq("is_active",true).order("name").limit(500),
         supabase.from("org_services").select("id,code,name,site_id,unit_id,is_active").eq("company_id",companyId).eq("is_active",true).order("name").limit(300),
         
-        supabase.from("org_equipment").select("id,equipment_tag,name,site_id,unit_id,service_id,status").eq("company_id",companyId).eq("status","active").order("name").limit(1000),
+        fetchAllRows(fetchAllRows(supabase.from("org_equipment").select("id,equipment_tag,name,site_id,unit_id,service_id,status").eq("company_id",companyId).eq("status","active").order("name").order("id")).order("id")),
         supabase.from("warehouses").select("id,code,name,site_id,unit_id,service_id,equipment_id,is_active").eq("company_id",companyId).order("name").limit(300),
         supabase.from("user_scope_assignments").select("scope_type,scope_id,job_title,can_view,can_create,can_edit,can_delete,can_approve,can_issue,can_receive,can_transfer,can_inventory,projects_can_view,projects_can_create,projects_can_edit,projects_can_delete,projects_can_approve").eq("company_id",companyId).eq("user_id",scopeUser.id),
         supabase.from("product_categories").select("id,name").eq("company_id",companyId).order("name").limit(200)
