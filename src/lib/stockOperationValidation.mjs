@@ -22,7 +22,7 @@ export function validateTransferDraft(sourceWarehouseId, destinationWarehouseId,
     if (seen.has(line.product_id)) return "Un article ne peut apparaître qu’une seule fois dans un transfert.";
     seen.add(line.product_id);
     if (!finiteNumber(line.quantity) || Number(line.quantity) <= 0) return "La quantité transférée doit être supérieure à zéro.";
-    if (line.unit_price !== "" && (!finiteNumber(line.unit_price) || Number(line.unit_price) < 0)) return "Le coût unitaire doit être un nombre positif ou nul.";
+    if (line.unit_price !== undefined && line.unit_price !== null && line.unit_price !== "" && (!finiteNumber(line.unit_price) || Number(line.unit_price) < 0)) return "Le coût unitaire doit être un nombre positif ou nul.";
   }
   return null;
 }
