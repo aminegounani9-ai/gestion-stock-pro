@@ -30,7 +30,7 @@ Baseline commit: `c582f21583f00e53252a669872e86f1b143be74a`
 - [x] Dashboard period extension (1/7/30/365 days), shared stock/movement aggregation,
       dynamic period labels and a 12-month movement load (1,000 records max).
 - [x] Real global command palette opened with Cmd/Ctrl+K, topbar trigger and mobile search button
-      (modules, products, equipment, movements, keyboard navigation, ARIA).
+      (modules, products, equipment, movements, quick actions, keyboard navigation, ARIA).
 - [x] Removed the disruptive 650 ms auto-navigation on the old topbar search field.
 - [x] Demo session controls: restart a fresh isolated demo session and exit demo.
 - [x] Centralised workspace reset (`clearWorkspaceState`) used by sign-out and demo reset.
