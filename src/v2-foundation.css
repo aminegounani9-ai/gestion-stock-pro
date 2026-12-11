@@ -1,0 +1,50 @@
+/*
+ * Gestion Stock Pro V2 foundation.
+ * Additive accessibility layer: preserves the existing visual identity while
+ * standardizing keyboard focus, reduced-motion behavior and safe-area spacing.
+ */
+
+:root {
+  color-scheme: light;
+  --gsp-v2-focus: #3268c5;
+  --gsp-v2-focus-ring: 0 0 0 3px rgb(50 104 197 / 22%);
+  --gsp-v2-motion-fast: 140ms;
+  --gsp-v2-motion-standard: 220ms;
+  --gsp-v2-motion-slow: 320ms;
+}
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--gsp-v2-focus);
+  outline-offset: 2px;
+}
+
+:where(input, select, textarea):focus-visible {
+  box-shadow: var(--gsp-v2-focus-ring);
+}
+
+:where(button, a, input, select, textarea) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(img, video, canvas, svg) {
+  max-width: 100%;
+}
+
+@supports (padding: max(0px)) {
+  .app-shell {
+    padding-inline-start: env(safe-area-inset-left, 0px);
+    padding-inline-end: env(safe-area-inset-right, 0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
