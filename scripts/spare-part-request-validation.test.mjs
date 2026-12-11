@@ -6,8 +6,8 @@ test("spare-part requests require unique products and positive finite quantities
   assert.match(validateSparePartRequestLines([]), /au moins une pièce/);
   assert.match(validateSparePartRequestLines([{ product_id: "", quantity: "1" }]), /chaque ligne/i);
   assert.match(validateSparePartRequestLines([{ product_id: "p1", quantity: "1" }, { product_id: "p1", quantity: "2" }]), /une seule fois/);
-  assert.match(validateSparePartRequestLines([{ product_id: "p1", quantity: "0" }]), /positif ou nul/);
-  assert.match(validateSparePartRequestLines([{ product_id: "p1", quantity: "NaN" }]), /positif ou nul/);
+  assert.match(validateSparePartRequestLines([{ product_id: "p1", quantity: "0" }]), /supérieur à zéro/);
+  assert.match(validateSparePartRequestLines([{ product_id: "p1", quantity: "NaN" }]), /supérieur à zéro/);
   assert.equal(validateSparePartRequestLines([{ product_id: "p1", quantity: "2.5" }]), null);
 });
 
