@@ -16,13 +16,13 @@ function mockQuery(pages, error = null) {
 
 test("fetchAllRows retrieves successive pages until a short page", async () => {
   const query = mockQuery([[1, 2], [3, 4], [5]]);
-  assert.deepEqual(await fetchAllRows(query, 2), [1, 2, 3, 4, 5]);
+  assert.deepEqual(await fetchAllRows(query, 2), { data: [1, 2, 3, 4, 5], error: null });
   assert.deepEqual(query.ranges, [[0, 1], [2, 3], [4, 5]]);
 });
 
 test("fetchAllRows returns an empty result when no rows exist", async () => {
   const query = mockQuery([[]]);
-  assert.deepEqual(await fetchAllRows(query, 500), []);
+  assert.deepEqual(await fetchAllRows(query, 500), { data: [], error: null });
   assert.deepEqual(query.ranges, [[0, 499]]);
 });
 
