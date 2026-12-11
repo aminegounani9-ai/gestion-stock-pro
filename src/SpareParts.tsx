@@ -4,6 +4,7 @@ import { AlertTriangle, Boxes, ClipboardList, PackagePlus, Search, Wrench, Check
 import { supabase } from "./lib/supabase";
 import { resolveAssignedContext, applyAssignedScopeFilter } from "./lib/assignmentScope";
 import * as XLSX from "xlsx";
+import { validateSparePartRequestLines, validateSparePartIssueLines } from "./lib/sparePartRequestValidation.mjs";
 
 type Props = { companyId: string; products: any[]; categories:any[]; warehouses: any[]; suppliers: any[]; myScopes?:any[]; role: string; access?: {isAdmin:boolean;canView:boolean;canCreate:boolean;canEdit:boolean;canDelete:boolean;canApprove:boolean;canIssue:boolean;canReceive:boolean;canTransfer:boolean;canInventory:boolean}; lang: "fr"|"en"|"ar"; searchTerm?:string; onSaved: () => Promise<void>; view?: "parts"|"requests"; initialEquipmentId?:string|null; initialProductId?:string|null; focusProductId?:string|null; onClearFocus?:()=>void };
 const text = {
@@ -342,7 +343,8 @@ export default function SpareParts({companyId,warehouses,suppliers,categories,my
     }catch(e:any){w.close();alert(e.message||"Erreur lors de la préparation de l'étiquette.");}
   }
   async function createRequest(e:React.FormEvent){e.preventDefault();if(!canRequest)return;setSaving(true);try{
-  const lines=requestLines.filter(x=>x.product_id&&Number(x.quantity)>0);if(!lines.length)throw new Error("Ajoutez au moins une pièce avec une quantité valide.");
+  const requestValidationError=validateSparePartRequestLines(requestLines);if(requestValidationError)throw new Error(requestValidationError);
+  const lines=requestLines;
   const requester=requestUsers.find(x=>x.user_id===currentUserId);if(!currentUserId||!requester)throw new Error("Impossible d'identifier l'utilisateur connecté.");
   const equipment=orgEquipment.find(x=>x.id===requestForm.equipment_id);
   const selectedUnit=orgUnits.find((x:any)=>x.id===requestForm.unit_id);
@@ -353,7 +355,7 @@ export default function SpareParts({companyId,warehouses,suppliers,categories,my
  const canApproveRequest=["owner","admin","director","manager","supervisor"].includes(role)||(access?.isAdmin===true);
  async function processRequest(id:string,action:"approve"|"reject"|"issue"){if((action==="issue"&&!canIssue)||(action!=="issue"&&!canApproveRequest))return;let reason:string|null=null;let issueLines:any[]=[];
   if(action==="reject"){reason=window.prompt("Motif obligatoire du refus :");if(!reason?.trim())return;}
-  if(action==="issue"){const req=requests.find(x=>x.id===id);issueLines=(req?.spare_part_request_items||[]).map((it:any)=>({item_id:it.id,warehouse_id:issueQuantities["wh_"+it.id]||it.warehouse_id||null,quantity:Number(issueQuantities[it.id]??(Number(it.approved_quantity)-Number(it.issued_quantity)))})).filter((x:any)=>x.quantity>0);if(!issueLines.length){alert("Saisissez au moins une quantité à délivrer.");return;}}
+  if(action==="issue"){const req=requests.find(x=>x.id===id);const requestItems=req?.spare_part_request_items||[];const validation=validateSparePartIssueLines(requestItems,issueQuantities);if(validation.error){alert(validation.error);return;}issueLines=validation.lines.map((line:any)=>{const item=requestItems.find((candidate:any)=>candidate.id===line.item_id);return {...line,warehouse_id:issueQuantities["wh_"+line.item_id]||item?.warehouse_id||null};});}
   setSaving(true);try{const {error}=await supabase!.rpc("process_spare_part_request",{p_company_id:companyId,p_request_id:id,p_action:action,p_rejection_reason:reason,p_issue_lines:issueLines});if(error)throw error;await load();await onSaved();}catch(e:any){alert(e.message);}finally{setSaving(false);}}
  async function printRequest(req:any){
  const w=window.open("","_blank","width=1000,height=800");if(!w){alert("Autorisez les fenêtres pop-up pour imprimer le bon.");return;}
