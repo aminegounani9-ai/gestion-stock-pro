@@ -4,8 +4,8 @@ import { validateInventoryLines, validateTransferDraft, validateTransferReceipt 
 
 test("inventory counts accept zero and reject negative, nonnumeric and duplicate quantities", () => {
   assert.equal(validateInventoryLines([{ product_id: "p1", quantity: "0" }]), null);
-  assert.match(validateInventoryLines([{ product_id: "p1", quantity: "-1" }]), /positive ou nul/);
-  assert.match(validateInventoryLines([{ product_id: "p1", quantity: "abc" }]), /positive ou nul/);
+  assert.match(validateInventoryLines([{ product_id: "p1", quantity: "-1" }]), /positif ou nul/);
+  assert.match(validateInventoryLines([{ product_id: "p1", quantity: "abc" }]), /positif ou nul/);
   assert.match(validateInventoryLines([{ product_id: "p1", quantity: "2" }, { product_id: "p1", quantity: "3" }]), /une seule fois/);
 });
 
