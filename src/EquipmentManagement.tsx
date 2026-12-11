@@ -27,7 +27,7 @@ export default function EquipmentManagement({companyId,lang,equipmentSeed,autoPr
   if(!supabase)return;
   setError("");
   const isAdmin=access?.isAdmin===true;
-  let equipmentQuery:any=supabase.from("org_equipment").select("id,equipment_tag,name,manufacturer,model,serial_number,location,notes,site_id,unit_id,service_id,status,created_at").eq("company_id",companyId).eq("status","active").order("name").limit(1000);
+  let equipmentQuery:any=supabase.from("org_equipment").select("id,equipment_tag,name,manufacturer,model,serial_number,location,notes,site_id,unit_id,service_id,status,created_at").eq("company_id",companyId).eq("status","active").order("name").order("id");
   if(!isAdmin)equipmentQuery=applyAssignedScopeFilter(equipmentQuery,myScopes.filter((x:any)=>x.scope_type!=="warehouse"),{site:"site_id",service:"service_id",unit:"unit_id",equipment:"id"});
   const [eq,sites,units,services,partScopeResult]=await Promise.all([
    equipmentQuery,
@@ -35,7 +35,7 @@ export default function EquipmentManagement({companyId,lang,equipmentSeed,autoPr
    supabase.from("org_units").select("id,code,name,site_id,service_id").eq("company_id",companyId).limit(500),
    supabase.from("org_services").select("id,code,name,site_id,unit_id").eq("company_id",companyId).limit(300),
    
-   isAdmin||myScopes.length&&myScopes.every((x:any)=>x.scope_type==="warehouse")?Promise.resolve({data:[],error:null} as any):(()=>{let q:any=supabase.from("spare_part_details").select("product_id").eq("company_id",companyId).limit(1000);q=applyAssignedScopeFilter(q,myScopes,{site:"site_id",service:"service_id",unit:"unit_id",equipment:"equipment_id"},"product_id");return q;})()
+   isAdmin||myScopes.length&&myScopes.every((x:any)=>x.scope_type==="warehouse")?Promise.resolve({data:[],error:null} as any):(()=>{let q:any=supabase.from("spare_part_details").select("product_id").eq("company_id",companyId).order("product_id");q=applyAssignedScopeFilter(q,myScopes,{site:"site_id",service:"service_id",unit:"unit_id",equipment:"equipment_id"},"product_id");return fetchAllRows(q);})()
   ]);
   const loadError=[eq,sites,units,services,partScopeResult].find(x=>x.error)?.error;
   if(loadError){setError(loadError.message||t.error);return;}
