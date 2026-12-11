@@ -523,3 +523,113 @@
     transition: none !important;
   }
 }
+
+
+/* V2 mobile data tables: deliberate horizontal navigation without clipping records. */
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gsp-text-muted, #7d899d) transparent;
+}
+.table-wrap:focus-within {
+  outline-offset: 3px;
+}
+.table-wrap > table {
+  width: 100%;
+}
+.table-wrap th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+@media (max-width: 760px) {
+  .panel {
+    min-width: 0;
+  }
+  .panel-head {
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .panel-head > div:first-child {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+  .table-search {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .table-search input {
+    flex: 1 1 180px;
+    min-width: 0;
+    width: 100%;
+    min-height: 42px;
+    font-size: 16px;
+  }
+  .table-search button {
+    min-height: 42px;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 10px;
+    scrollbar-gutter: stable;
+  }
+  .table-wrap > table {
+    min-width: 600px;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .table-wrap th,
+  .table-wrap td {
+    padding: 10px 11px;
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: nowrap;
+  }
+  .table-wrap td:first-child,
+  .table-wrap th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    background: var(--gsp-surface, #fff);
+    box-shadow: 1px 0 0 var(--gsp-border, #e8ecf3);
+  }
+  .table-wrap th:first-child {
+    z-index: 4;
+    background: var(--gsp-surface-muted, #f8f9fc);
+  }
+  .table-wrap td:first-child {
+    z-index: 1;
+  }
+  :root[data-theme="dark"] .table-wrap td:first-child {
+    background: var(--gsp-surface);
+  }
+  :root[data-theme="dark"] .table-wrap th:first-child {
+    background: var(--gsp-surface-muted);
+  }
+}
+@media (max-width: 380px) {
+  .table-wrap > table {
+    min-width: 540px;
+  }
+  .table-wrap th,
+  .table-wrap td {
+    padding: 9px;
+    font-size: 11px;
+  }
+  .panel-head .primary-btn,
+  .panel-head .secondary-btn {
+    min-height: 42px;
+    max-width: 100%;
+    white-space: normal;
+  }
+}
