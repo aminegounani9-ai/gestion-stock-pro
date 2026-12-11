@@ -4,7 +4,7 @@ import { validateCommercialDocument } from "../src/lib/commercialDocumentValidat
 
 test("commercial documents require at least one complete unique product line", () => {
   assert.match(validateCommercialDocument([]), /au moins un article/);
-  assert.match(validateCommercialDocument([{ product_id: "", quantity: "1", unit_price: "10" }]), /chaque ligne/);
+  assert.match(validateCommercialDocument([{ product_id: "", quantity: "1", unit_price: "10" }]), /chaque ligne/i);
   assert.match(validateCommercialDocument([{ product_id: "p1", quantity: "1", unit_price: "10" }, { product_id: "p1", quantity: "2", unit_price: "10" }]), /une seule fois/);
 });
 
