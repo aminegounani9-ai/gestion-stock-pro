@@ -294,3 +294,124 @@
 @media (prefers-reduced-motion: reduce) {
   .demo-tour-progress-track i { transition: none; }
 }
+
+
+/* V2 responsive spare-part workflows: compact, readable forms on phones. */
+.gsp-spare-form-dialog .ops-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  min-width: 0;
+}
+.gsp-spare-form-dialog .ops-fields > label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.gsp-spare-form-dialog .ops-fields input,
+.gsp-spare-form-dialog .ops-fields select,
+.gsp-spare-form-dialog .ops-fields textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.gsp-spare-form-dialog .ops-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.gsp-spare-form-dialog .ops-actions > button {
+  min-height: 42px;
+}
+.spare-parts-mobile .spare-parts-mobile,
+.spare-parts-mobile .panel,
+.spare-parts-mobile .panel-head,
+.spare-parts-mobile #spare-parts-catalogue-content {
+  min-width: 0;
+}
+.spare-parts-mobile .sp-catalogue-toggle {
+  min-height: 40px;
+  white-space: normal;
+}
+.spare-parts-mobile .table-search {
+  min-width: 0;
+  max-width: 100%;
+}
+.spare-parts-mobile .table-search input {
+  width: 100%;
+  min-width: 0;
+}
+:root[data-theme="dark"] .gsp-spare-form-dialog > .panel,
+:root[data-theme="dark"] .gsp-spare-form-dialog > .panel > .panel-head {
+  background: var(--gsp-surface);
+  color: var(--gsp-text);
+  border-color: var(--gsp-border);
+}
+:root[data-theme="dark"] .gsp-spare-form-dialog .ops-fields label,
+:root[data-theme="dark"] .gsp-spare-form-dialog .ops-fields small,
+:root[data-theme="dark"] .gsp-spare-form-dialog .panel-head h3,
+:root[data-theme="dark"] .gsp-spare-form-dialog .panel-head p {
+  color: var(--gsp-text);
+}
+:root[data-theme="dark"] .gsp-spare-form-dialog .ops-fields input,
+:root[data-theme="dark"] .gsp-spare-form-dialog .ops-fields select,
+:root[data-theme="dark"] .gsp-spare-form-dialog .ops-fields textarea {
+  background: var(--gsp-surface-muted);
+  color: var(--gsp-text);
+  border-color: var(--gsp-border);
+}
+@media (max-width: 760px) {
+  .gsp-spare-form-dialog .ops-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+  .gsp-spare-form-dialog .ops-fields > label {
+    display: grid;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .gsp-spare-form-dialog .ops-fields input,
+  .gsp-spare-form-dialog .ops-fields select,
+  .gsp-spare-form-dialog .ops-fields textarea {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+  .gsp-spare-form-dialog .ops-fields textarea {
+    min-height: 92px;
+  }
+  .gsp-spare-form-dialog .ops-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gsp-spare-form-dialog .ops-actions > button {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+  }
+  .spare-parts-mobile .panel-head {
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .spare-parts-mobile .panel-head > div:first-child {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .spare-parts-mobile .table-search,
+  .spare-parts-mobile .sp-catalogue-toggle {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .gsp-spare-form-dialog > .panel > .panel-head {
+    padding-inline: 11px;
+  }
+  .gsp-spare-form-dialog > .panel > form {
+    padding-inline: 11px;
+  }
+  .gsp-spare-form-dialog .ops-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
