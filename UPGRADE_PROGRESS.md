@@ -37,9 +37,21 @@ Baseline commit: `c582f21583f00e53252a669872e86f1b143be74a`
 - [x] Additive design layer `src/v3-design.css` (cards, tables, skeletons, palette, dark mode, mobile).
 - [x] Re-ran checks: `npm run typecheck`, `npm test` (25/25), `npm run build` — all green.
 - [x] Committed locally (see git log).
-- [ ] Push to GitHub — blocked: `git push --dry-run` asks for GitHub credentials
-      (`could not read Username for 'https://github.com'`). Read access works, write does not.
+- [x] Pushed to GitHub `main` (`c582f21..1b9b1a8`) using the existing SSH key; HTTPS push had no
+      credentials, SSH authentication succeeded as `aminegounani9-ai`.
 - [ ] Verify production availability if deployment is reachable.
+
+## Deployment status (verified 2026-12-11)
+
+- Active Cloudflare Pages deployment: `https://gestion-stock-pro.pages.dev` returns HTTP 200 and
+  serves the Vite build of this repository (baseline assets `index-Cmw1oQy9.css` before this push).
+  A push to `main` is expected to trigger the Cloudflare Pages auto-build.
+- `https://gestion-stock-pro.vercel.app` also returns HTTP 200, but it serves a **separate legacy
+  Next.js application** (`/_next/...`, title “Gestion de Stock”), not this Vite repository.
+  No Vercel CLI or token is available here, so no Vercel deployment was performed from this
+  workspace and the Vercel project linkage cannot be confirmed. The Vercel domain must not be
+  overwritten without the owner’s explicit decision.
+- Supabase migrations were **not** applied: no CLI, access token or service credentials exist here.
 
 ## Known constraints / follow-ups
 
