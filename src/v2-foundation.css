@@ -194,3 +194,101 @@
   .gsp-preference-control { transition: border-color 160ms ease, background-color 160ms ease; }
   .gsp-preference-control:focus-within { border-color: var(--gsp-accent); }
 }
+
+
+/* Guided product tour, restricted to the isolated demo session. */
+.demo-tour-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgb(10 20 42 / 52%);
+  backdrop-filter: blur(5px);
+}
+.demo-tour-card {
+  width: min(520px, 100%);
+  padding: clamp(22px, 4vw, 34px);
+  border: 1px solid var(--gsp-border);
+  border-radius: 20px;
+  background: var(--gsp-surface);
+  color: var(--gsp-text);
+  box-shadow: 0 28px 90px rgb(8 18 42 / 28%);
+}
+.demo-tour-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--gsp-text-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+.demo-tour-progress b { color: var(--gsp-accent); font-variant-numeric: tabular-nums; }
+.demo-tour-progress-track {
+  height: 5px;
+  margin: 13px 0 25px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--gsp-border);
+}
+.demo-tour-progress-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gsp-accent);
+  transition: width 220ms ease;
+}
+.demo-tour-step-label {
+  color: var(--gsp-accent);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+.demo-tour-card h2 {
+  margin: 9px 0 10px;
+  color: var(--gsp-text);
+  font: 800 clamp(21px, 4vw, 27px) Manrope, sans-serif;
+  letter-spacing: -.6px;
+}
+.demo-tour-card p {
+  min-height: 64px;
+  margin: 0;
+  color: var(--gsp-text-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.demo-tour-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 27px;
+  padding-top: 18px;
+  border-top: 1px solid var(--gsp-border);
+}
+.demo-tour-actions > div { display: flex; gap: 8px; }
+.demo-tour-trigger {
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 10%);
+  color: inherit;
+  font: 700 10px inherit;
+}
+.demo-tour-trigger:hover { background: rgb(255 255 255 / 18%); }
+@media (max-width: 520px) {
+  .demo-tour-card { padding: 21px; border-radius: 16px; }
+  .demo-tour-card p { min-height: 88px; font-size: 12px; }
+  .demo-tour-actions { align-items: stretch; }
+  .demo-tour-actions > div { flex: 1; }
+  .demo-tour-actions > div button { flex: 1; }
+  .demo-tour-trigger { font-size: 9px; padding-inline: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-tour-progress-track i { transition: none; }
+}
