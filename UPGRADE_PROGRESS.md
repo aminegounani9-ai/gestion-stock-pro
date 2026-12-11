@@ -72,13 +72,25 @@ Baseline commit: `c582f21583f00e53252a669872e86f1b143be74a`
       read-only catalog inventory (migrations, tables, columns, enums, constraints, indexes, views,
       functions, triggers, RLS policies, grants, extensions, volumes) ready to run in the Supabase
       SQL Editor to finish reconciliation without credentials stored in the repo.
-- [ ] Scenario A vs B decision pending explicit owner confirmation — no production target changed.
-- [ ] Supabase reconciliation completion pending controlled SQL/management access, backup proof and
-      a staging environment.
+- [x] `supabase/audit/expected-inventory.json` + `scripts/export-expected-inventory.mjs` added
+      (`npm run audit:expected`): comparison baseline with 20 migrations, 19 tables, 1 view,
+      14 functions, 40 indexes, 83 policy statements (77 unique table+name pairs), 5 triggers,
+      51 code tables, 23 code RPC and 42 code tables without local migration.
+- [x] **Owner decision recorded (2026-12-11): Scenario B — Cloudflare Pages is the official
+      production target.** No domain, DNS, routing or environment variable was changed.
+      Vercel `-mu` remains a secondary deployment without configuration change;
+      `gestion-stock-pro.vercel.app` (separate Next.js app) is not touched.
+- [x] Reconciliation procedure documented: the owner runs
+      `supabase/audit/readonly_schema_inventory.sql` in the Supabase SQL Editor and compares the
+      exported CSVs with `expected-inventory.json`.
+- [ ] Supabase reconciliation completion pending the CSV exports, backup proof and a staging
+      environment. No migration has been applied.
 
 ## Known constraints / follow-ups
 
 - Live Supabase migration history is ahead of the repository (documented in `docs/V2_AUDIT.md`).
-  Reconciling it requires database credentials or the Supabase CLI; not available here.
-- Vercel deployment status/URL cannot be confirmed without Vercel access. The GitHub→Vercel
-  connection must be verified by the project owner.
+  Completing reconciliation requires the read-only SQL exports or database credentials, plus a
+  verified backup and a staging project.
+- Cloudflare Pages is now the official production target (owner decision, 2026-12-11).
+  `gestion-stock-pro.vercel.app` hosts a separate Next.js app and must not be overwritten;
+  Vercel `-mu` remains secondary without configuration change.

@@ -67,11 +67,13 @@ Objets locaux déclarés :
   `project_task_comments`, `project_task_dependencies`, `stock_return_items`, `stock_returns`,
   `stock_transfer_items`, `stock_transfers`, `user_invitations`.
 - **1 vue** : `stock_balances`.
-- **12 fonctions** (privées et publiques), dont `prevent_negative_stock`, `create_stock_sale`,
+- **14 fonctions** (privées et publiques), dont `prevent_negative_stock`, `create_stock_sale`,
   `receive_purchase_order`, `create_stock_transfer`, `post_inventory_count`, `create_stock_return`,
-  `validate_payment_transaction`, `list_company_users`, `notify_spare_part_request_roles`.
-- **39 créations d’index**, **81 créations de politiques** (certaines recréées après `drop policy if
-  exists`), **5 triggers**, **1 ajout de colonne** (`project_tasks.parent_task_id`).
+  `validate_payment_transaction`, `list_company_users`, `notify_spare_part_request_roles`,
+  `can_access_spare_request`, `process_spare_part_request`.
+- **40 créations d’index**, **83 instructions de politiques** (77 paires table+nom uniques, certaines
+  recréées après `drop policy if exists`), **5 triggers**, **1 ajout de colonne**
+  (`project_tasks.parent_task_id`).
 - Aucun `drop table`, `drop column`, `truncate`, `delete` ou `drop schema` destructif.
 - 21 `insert` présents uniquement dans des corps de fonctions ou des seeds internes, aucun seed de
   production exécuté ici.
@@ -120,9 +122,9 @@ Colonnes critiques vérifiées en lecture (`select=…&limit=0`, HTTP 200) :
 | Tables de base (`companies`, `products`, `warehouses`, `stock_movements`, etc.) | Présentes (dont 7 protégées) | **Aucune création locale** | Oui | **Dérive : historique de base non versionné** |
 | Tables plateforme | Présentes mais protégées | **Aucune** | Oui | **Dérive de versionnement** |
 | Historique `schema_migrations` | Non exposé (`PGRST106`) | 20 versions locales | — | **Non vérifiable ici** |
-| Fonctions RPC | Non vérifiées (non appelées) | 12 fonctions locales | 23 RPC | **À vérifier avec accès SQL** |
-| Politiques RLS | Non vérifiées | 81 créations | Oui | **À vérifier avec accès SQL** |
-| Index / triggers / contraintes / ENUM | Non vérifiés | 39 index, 5 triggers, 1 colonne | Oui | **À vérifier avec accès SQL** |
+| Fonctions RPC | Non vérifiées (non appelées) | 14 fonctions locales | 23 RPC | **À vérifier avec accès SQL** |
+| Politiques RLS | Non vérifiées | 83 instructions, 77 paires uniques | Oui | **À vérifier avec accès SQL** |
+| Index / triggers / contraintes / ENUM | Non vérifiés | 40 index, 5 triggers, 1 colonne | Oui | **À vérifier avec accès SQL** |
 | Edge function `platform-telemetry` | Référencée par le workflow | Absente | Oui | **Dérive de versionnement** |
 | RPC `start_demo_workspace` | Utilisée par l’application | Absente | Oui | **Dérive de versionnement** |
 
@@ -150,7 +152,7 @@ Colonnes critiques vérifiées en lecture (`select=…&limit=0`, HTTP 200) :
 | 2 | 20 migrations locales | Tables présentes, métadonnées inconnues | Historique aligné | Comparer checksum/objets ; `migration repair --status applied` **uniquement** si identique | Moyen | Métadonnées seulement | Réexporter l’historique avant réparation | Revue objet par objet |
 | 3 | 42 tables de base non versionnées | Présentes en production | Baseline versionnée | Capturer un dump de schéma, l’ajouter comme baseline revue (pas d’invention de SQL) | Moyen | Additif documentaire | Conserver dump + historique Git | Revue DBA |
 | 4 | Fonctions RPC (23 attendues) | Non vérifiées | Signatures et corps attendus | Comparer `pg_proc` / dump ; corriger par `create or replace` revu | Élevé si divergence silencieuse | Forward-only | Snapshot avant changement | Tests RPC en staging |
-| 5 | Politiques RLS (81) | Non vérifiées | Politiques attendues par rôle | Diff `pg_policies` ; recréer uniquement les politiques divergentes après revue | Élevé (sécurité) | Additif/remplacement contrôlé | Snapshot + script inverse explicite | Tests d’isolation multi-entreprises |
+| 5 | Politiques RLS (77 paires uniques) | Non vérifiées | Politiques attendues par rôle | Diff `pg_policies` ; recréer uniquement les politiques divergentes après revue | Élevé (sécurité) | Additif/remplacement contrôlé | Snapshot + script inverse explicite | Tests d’isolation multi-entreprises |
 | 6 | Index / triggers / contraintes | Non vérifiés | Conformes aux migrations | Diff structurel ; ajouter les manquants | Moyen | Additif | Snapshot | Tests de performance et d’intégrité |
 | 7 | RPC `start_demo_workspace` | Utilisée, non versionnée | Définition versionnée | Récupérer la définition, l’ajouter dans une migration additive revue | Moyen | Additif | Fichier de migration conservé | Test démo isolé en staging |
 | 8 | Edge function `platform-telemetry` | Référencée par le workflow | Source versionnée | Ajouter la source au dépôt ou documenter son déploiement externe | Faible | Aucun impact base | Git revert | Revue du workflow |

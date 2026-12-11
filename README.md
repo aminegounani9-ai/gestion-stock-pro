@@ -79,7 +79,16 @@ L'administrateur crée une invitation depuis **Utilisateurs**, partage manuellem
 
 ## Déploiement
 
-La branche `main` est reliée au projet Vercel `gestion-stock-pro`. Chaque commit déclenche une vérification GitHub Actions et un déploiement Vercel.
+**Cible de production officielle (décision du 2026-12-11) : Cloudflare Pages**, projet
+`gestion-stock-pro`, branche `main`.
+
+- Un push sur `main` déclenche la vérification GitHub Actions puis le build Cloudflare Pages.
+- `https://gestion-stock-pro.pages.dev` sert l'application Vite de ce dépôt.
+- `https://gestion-stock-pro-mu.vercel.app` sert le même build à titre secondaire ; aucun réglage
+  Vercel n'a été modifié.
+- `https://gestion-stock-pro.vercel.app` héberge une **autre application Next.js** : ne pas
+  l'écraser sans décision explicite.
+- Aucun domaine personnalisé ni enregistrement DNS n'a été modifié.
 
 ## Données
 

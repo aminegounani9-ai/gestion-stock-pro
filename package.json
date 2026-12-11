@@ -9,7 +9,8 @@
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "test": "node --test",
-    "audit:migrations": "node scripts/audit-migrations.mjs"
+    "audit:migrations": "node scripts/audit-migrations.mjs",
+    "audit:expected": "node scripts/export-expected-inventory.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.57.4",

@@ -167,15 +167,36 @@ Secrets référencés par les workflows (noms uniquement, jamais les valeurs) :
 le monitoring est en place et aucun DNS ne doit bouger. Le domaine Vercel `-mu` peut rester une cible
 secondaire de preview. Cette recommandation ne remplace pas la décision du propriétaire.
 
-## 7. Décision demandée
+## 7. Décision
 
-Merci de confirmer explicitement :
+### 7.1 Décision enregistrée — 2026-12-11
 
 - [ ] **Scénario A** — Vercel devient la cible principale (indiquer le projet exact).
-- [ ] **Scénario B** — Cloudflare Pages reste la seule cible de production.
+- [x] **Scénario B** — Cloudflare Pages reste la seule cible de production.
 - [ ] Autre décision (préciser).
 
-Tant que cette confirmation n’est pas reçue :
+Décision du propriétaire : **Scénario B**. Cloudflare Pages (`gestion-stock-pro`,
+`https://gestion-stock-pro.pages.dev`, branche `main`) est la cible officielle.
+
+Conséquences actées :
+
+- Aucun domaine, DNS, routage ni variable d’environnement n’est migré.
+- `https://gestion-stock-pro-mu.vercel.app` reste un déploiement secondaire, sans changement de
+  réglage. Son éventuelle déconnexion du dépôt nécessitera une instruction explicite.
+- `https://gestion-stock-pro.vercel.app` (application Next.js distincte) n’est pas touché.
+- Le monitoring Cloudflare existant reste la référence.
+- Les futures validations passent par une branche de preview Cloudflare avant fusion sur `main`.
+
+### 7.2 Conditions toujours bloquantes avant production
+
+La décision de cible ne lève pas les conditions C : la réconciliation Supabase doit être terminée et
+les migrations contrôlées avant toute modification de la base. Voir
+`SUPABASE_RECONCILIATION_REPORT.md` et `SUPABASE_MIGRATION_VALIDATION.md`.
+
+## 8. Historique de la demande initiale
+
+Merci de confirmer explicitement le scénario retenu. Tant qu’aucune confirmation n’est reçue :
+
 - aucun domaine ne sera remplacé ;
 - aucun DNS ne sera modifié ;
 - aucun déploiement de production ne sera déclenché ;

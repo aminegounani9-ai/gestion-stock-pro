@@ -1,5 +1,15 @@
 # Gestion Stock Pro — configuration et déploiement
 
+## Cible de production (décision du 2026-12-11)
+
+- **Cible officielle : Cloudflare Pages**, projet `gestion-stock-pro`, branche `main`,
+  build `npm run build`, répertoire `dist`, URL `https://gestion-stock-pro.pages.dev`.
+- `https://gestion-stock-pro-mu.vercel.app` sert le même build à titre secondaire/preview.
+  Son rattachement au dépôt n'a pas été confirmé faute d'accès Vercel.
+- `https://gestion-stock-pro.vercel.app` héberge une **autre application Next.js**.
+  Ne jamais la remplacer sans autorisation explicite du propriétaire.
+- Aucun domaine personnalisé ni DNS n'a été modifié. Voir `PRODUCTION_TARGET_AUDIT.md`.
+
 ## Projet Supabase lié
 - Project ref: `kguywkmfiddztkpotmbo`
 - API URL: `https://kguywkmfiddztkpotmbo.supabase.co`
@@ -8,9 +18,12 @@
 - Pays par défaut: Algeria
 
 ## Variables frontend
-Créer les variables dans les paramètres du projet Vercel (Development, Preview et Production):
+Créer les variables dans Cloudflare Pages (Production et Preview) :
 - `VITE_SUPABASE_URL` = URL du projet Supabase ci-dessus
 - `VITE_SUPABASE_PUBLISHABLE_KEY` = clé `sb_publishable_...` du projet Supabase
+
+Si un déploiement Vercel secondaire est conservé, définir les mêmes variables dans ses
+environnements Development, Preview et Production. Ne jamais y placer de clé secrète.
 
 La clé publishable est conçue pour être utilisée dans le navigateur. La sécurité des données dépend des politiques RLS et des contrôles côté base.
 
@@ -32,7 +45,11 @@ Les tables publiques utilisent RLS et les politiques d'accès à l'entreprise. L
 
 La migration correspondante est dans `supabase/migrations/20261117130000_stock_balance_and_negative_stock.sql`.
 
-## Déploiement Vercel
+## Déploiement Vercel (secondaire / preview)
+
+> Vercel n'est plus la cible officielle. Cette procédure ne doit pas conduire à remplacer le
+> domaine `gestion-stock-pro.vercel.app`, qui héberge une autre application.
+
 1. Importer le dépôt GitHub `aminegounani9-ai/gestion-stock-pro`.
 2. Framework preset: Vite.
 3. Build command: `npm run build`.
@@ -40,6 +57,25 @@ La migration correspondante est dans `supabase/migrations/20261117130000_stock_b
 5. Ajouter les deux variables frontend ci-dessus.
 6. Déployer puis vérifier l'URL, l'inscription, la confirmation e-mail et la création d'un espace entreprise.
 
+## Cloudflare Pages (cible officielle)
+
+- Projet : `gestion-stock-pro`
+- Branche de production : `main`
+- Build : `npm run build`
+- Répertoire publié : `dist`
+- URL : `https://gestion-stock-pro.pages.dev`
+- Previews : utiliser une branche dédiée avant fusion sur `main` ; ne jamais tester une migration
+  de production depuis une preview.
+- Vérifier la présence des variables `VITE_SUPABASE_*` en Production et en Preview.
+- Les routes inconnues sont réécrites vers `index.html` (application SPA).
+
 ## État fonctionnel actuel
-Déjà présents: authentification, création d'entreprise, sélection d'espace, articles, fournisseurs, clients, entrepôts, journal des mouvements, vue des quantités de stock, affichage du total stock, interface FR/EN/AR.
-À compléter avant une mise en production: parcours achats et ventes transactionnels, paiements, retours, inventaires, gestion détaillée des rôles, tests automatisés et validation de bout en bout.
+
+Déjà présents : authentification, création d'entreprise, sélection d'espace, articles, fournisseurs,
+clients, entrepôts, journal des mouvements, vue des quantités de stock, total du stock, interface
+FR/EN/AR, modules projets, équipements, pièces détachées, achats/ventes transactionnels, paiements,
+retours, inventaires et gestion des rôles.
+
+À finaliser avant toute migration de production : réconciliation Supabase contrôlée (voir
+`SUPABASE_RECONCILIATION_REPORT.md`), tests RLS sur données réelles et validation E2E en environnement
+de preview.
