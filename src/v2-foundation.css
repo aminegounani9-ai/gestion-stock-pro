@@ -5,7 +5,6 @@
  */
 
 :root {
-  color-scheme: light;
   --gsp-v2-focus: #3268c5;
   --gsp-v2-focus-ring: 0 0 0 3px rgb(50 104 197 / 22%);
   --gsp-v2-motion-fast: 140ms;
