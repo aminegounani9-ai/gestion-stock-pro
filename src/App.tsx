@@ -11,6 +11,7 @@ import ModuleErrorBoundary from "./ModuleErrorBoundary";
 import { isSupabaseConfigured, supabase } from "./lib/supabase";
 import { resolveAssignedContext, applyAssignedScopeFilter } from "./lib/assignmentScope";
 import { computeDocumentTotals } from "./lib/business";
+import { validateCommercialDocument } from "./lib/commercialDocumentValidation.mjs";
 import { reportFailedLogin, reportPlatformError } from "./lib/platformTelemetry";
 import type { Company, Product } from "./lib/supabase";
 
@@ -866,6 +867,10 @@ export default function App() {
   async function saveRecord(e: FormEvent) {
     e.preventDefault();
     if (!supabase || !company) return;
+    if (modal === "purchase" || modal === "sale") {
+      const validationError = validateCommercialDocument(documentLines, modal === "sale" ? form.discount : 0, modal === "sale");
+      if (validationError) { flash("error", validationError); return; }
+    }
     setBusy(true);
     try {
       let table = "";
