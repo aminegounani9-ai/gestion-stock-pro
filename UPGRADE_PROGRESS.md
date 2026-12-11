@@ -25,6 +25,8 @@ Baseline commit: `c582f21583f00e53252a669872e86f1b143be74a`
 ## Batch 1 — complete
 
 - [x] Shared pure business helpers (`src/lib/business.ts`) + 12 unit tests.
+- [x] Assignment-scope resolver covered by 9 unit tests (site/service/unit/equipment/warehouse paths
+      and empty-scope blocking).
 - [x] Dashboard period extension (1/7/30/365 days), shared stock/movement aggregation,
       dynamic period labels and a 12-month movement load (1,000 records max).
 - [x] Real global command palette opened with Cmd/Ctrl+K, topbar trigger and mobile search button
@@ -33,7 +35,7 @@ Baseline commit: `c582f21583f00e53252a669872e86f1b143be74a`
 - [x] Demo session controls: restart a fresh isolated demo session and exit demo.
 - [x] Centralised workspace reset (`clearWorkspaceState`) used by sign-out and demo reset.
 - [x] Additive design layer `src/v3-design.css` (cards, tables, skeletons, palette, dark mode, mobile).
-- [x] Re-ran checks: `npm run typecheck`, `npm test` (16/16), `npm run build` — all green.
+- [x] Re-ran checks: `npm run typecheck`, `npm test` (25/25), `npm run build` — all green.
 - [x] Committed locally (see git log).
 - [ ] Push to GitHub — blocked: `git push --dry-run` asks for GitHub credentials
       (`could not read Username for 'https://github.com'`). Read access works, write does not.
