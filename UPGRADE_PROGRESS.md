@@ -68,6 +68,10 @@ Baseline commit: `c582f21583f00e53252a669872e86f1b143be74a`
       return `42501` for the anonymous role, 0 expected object missing.
 - [x] `SUPABASE_MIGRATION_VALIDATION.md` written: 0 migrations applied, RLS/RPC/index/trigger checks
       not executable without SQL access, no data read beyond `limit=0`.
+- [x] `supabase/audit/readonly_schema_inventory.sql` + `supabase/audit/README.md` added: a strictly
+      read-only catalog inventory (migrations, tables, columns, enums, constraints, indexes, views,
+      functions, triggers, RLS policies, grants, extensions, volumes) ready to run in the Supabase
+      SQL Editor to finish reconciliation without credentials stored in the repo.
 - [ ] Scenario A vs B decision pending explicit owner confirmation — no production target changed.
 - [ ] Supabase reconciliation completion pending controlled SQL/management access, backup proof and
       a staging environment.

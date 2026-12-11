@@ -27,26 +27,26 @@ Statut : **aucune migration exécutée — validation limitée à l’audit en l
 
 | # | Fichier | Objet principal | Statut |
 |---|---|---|---|
-| 1 | `20261117120000_invitation_only_user_management.sql` | invitations / adhésion auto | Examnée, non appliquée ici |
-| 2 | `20261117130000_stock_balance_and_negative_stock.sql` | vue `stock_balances`, stock négatif | Examnée, non appliquée ici |
-| 3 | `20261117133000_atomic_purchase_sales.sql` | réception achat, vente atomique | Examnée, non appliquée ici |
-| 4 | `20261117150000_inventory_operations_modules.sql` | transferts / inventaires / retours | Examnée, non appliquée ici |
-| 5 | `20261117151000_inventory_operation_indexes.sql` | index opérations | Examnée, non appliquée ici |
-| 6 | `20261117152000_tenant_integrity_policies.sql` | intégrité multi-entreprises | Examnée, non appliquée ici |
-| 7 | `20261117160000_payment_transactions.sql` | paiements | Examnée, non appliquée ici |
-| 8 | `20261117161000_payment_balance_guard.sql` | garde de solde | Examnée, non appliquée ici |
-| 9 | `20261117162000_role_based_access.sql` | politiques par rôle | Examnée, non appliquée ici |
-| 10 | `20261117163000_sales_role_stock_permissions.sql` | permissions stock ventes | Examnée, non appliquée ici |
-| 11 | `20261117164000_secure_company_user_listing.sql` | listage sécurisé utilisateurs | Examnée, non appliquée ici |
-| 12 | `20261117165000_invitation_admin_delete.sql` | suppression invitation admin | Examnée, non appliquée ici |
-| 13 | `20261117170000_harden_membership_admin_and_payment_index.sql` | durcissement admin + index | Examnée, non appliquée ici |
-| 14 | `20261119170000_project_management_suite.sql` | suite projets | Examnée, non appliquée ici |
-| 15 | `20261119171000_project_task_tenant_integrity.sql` | intégrité tâches | Examnée, non appliquée ici |
-| 16 | `20261119172000_project_management_scope_policies.sql` | politiques de périmètre | Examnée, non appliquée ici |
-| 17 | `20261119173000_project_change_requests.sql` | demandes de changement | Examnée, non appliquée ici |
-| 18 | `20261119174000_project_task_assignees.sql` | assignés aux tâches | Examnée, non appliquée ici |
-| 19 | `20261122100500_spare_part_approval_roles_and_notifications.sql` | rôles pièces + notifications | Examnée, non appliquée ici |
-| 20 | `20261122101500_revoke_direct_execution_for_spare_request_notification_trigger.sql` | révocation trigger | Examnée, non appliquée ici |
+| 1 | `20261117120000_invitation_only_user_management.sql` | invitations / adhésion auto | Examinée, non appliquée ici |
+| 2 | `20261117130000_stock_balance_and_negative_stock.sql` | vue `stock_balances`, stock négatif | Examinée, non appliquée ici |
+| 3 | `20261117133000_atomic_purchase_sales.sql` | réception achat, vente atomique | Examinée, non appliquée ici |
+| 4 | `20261117150000_inventory_operations_modules.sql` | transferts / inventaires / retours | Examinée, non appliquée ici |
+| 5 | `20261117151000_inventory_operation_indexes.sql` | index opérations | Examinée, non appliquée ici |
+| 6 | `20261117152000_tenant_integrity_policies.sql` | intégrité multi-entreprises | Examinée, non appliquée ici |
+| 7 | `20261117160000_payment_transactions.sql` | paiements | Examinée, non appliquée ici |
+| 8 | `20261117161000_payment_balance_guard.sql` | garde de solde | Examinée, non appliquée ici |
+| 9 | `20261117162000_role_based_access.sql` | politiques par rôle | Examinée, non appliquée ici |
+| 10 | `20261117163000_sales_role_stock_permissions.sql` | permissions stock ventes | Examinée, non appliquée ici |
+| 11 | `20261117164000_secure_company_user_listing.sql` | listage sécurisé utilisateurs | Examinée, non appliquée ici |
+| 12 | `20261117165000_invitation_admin_delete.sql` | suppression invitation admin | Examinée, non appliquée ici |
+| 13 | `20261117170000_harden_membership_admin_and_payment_index.sql` | durcissement admin + index | Examinée, non appliquée ici |
+| 14 | `20261119170000_project_management_suite.sql` | suite projets | Examinée, non appliquée ici |
+| 15 | `20261119171000_project_task_tenant_integrity.sql` | intégrité tâches | Examinée, non appliquée ici |
+| 16 | `20261119172000_project_management_scope_policies.sql` | politiques de périmètre | Examinée, non appliquée ici |
+| 17 | `20261119173000_project_change_requests.sql` | demandes de changement | Examinée, non appliquée ici |
+| 18 | `20261119174000_project_task_assignees.sql` | assignés aux tâches | Examinée, non appliquée ici |
+| 19 | `20261122100500_spare_part_approval_roles_and_notifications.sql` | rôles pièces + notifications | Examinée, non appliquée ici |
+| 20 | `20261122101500_revoke_direct_execution_for_spare_request_notification_trigger.sql` | révocation trigger | Examinée, non appliquée ici |
 
 ## 3. Migrations appliquées
 
