@@ -32,16 +32,16 @@ export default function EquipmentManagement({companyId,lang,equipmentSeed,autoPr
   if(!isAdmin)equipmentQuery=applyAssignedScopeFilter(equipmentQuery,myScopes.filter((x:any)=>x.scope_type!=="warehouse"),{site:"site_id",service:"service_id",unit:"unit_id",equipment:"id"});
   const [eq,sites,units,services,partScopeResult]=await Promise.all([
    fetchAllRows<Equipment>(equipmentQuery),
-   supabase.from("org_sites").select("id,code,name").eq("company_id",companyId).limit(300),
-   supabase.from("org_units").select("id,code,name,site_id,service_id").eq("company_id",companyId).limit(500),
-   supabase.from("org_services").select("id,code,name,site_id,unit_id").eq("company_id",companyId).limit(300),
+   fetchAllRows(supabase.from("org_sites").select("id,code,name").eq("company_id",companyId).order("code").order("id")),
+   fetchAllRows(supabase.from("org_units").select("id,code,name,site_id,service_id").eq("company_id",companyId).order("code").order("id")),
+   fetchAllRows(supabase.from("org_services").select("id,code,name,site_id,unit_id").eq("company_id",companyId).order("code").order("id")),
    
    isAdmin||myScopes.length&&myScopes.every((x:any)=>x.scope_type==="warehouse")?Promise.resolve({data:[],error:null} as any):(()=>{let q:any=supabase.from("spare_part_details").select("product_id").eq("company_id",companyId).order("product_id");q=applyAssignedScopeFilter(q,myScopes,{site:"site_id",service:"service_id",unit:"unit_id",equipment:"equipment_id"},"product_id");return fetchAllRows(q);})()
   ]);
   const loadError=[eq,sites,units,services,partScopeResult].find(x=>x.error)?.error;
   if(loadError){setError(loadError.message||t.error);return;}
   const productIds=[...new Set((partScopeResult.data||[]).map((x:any)=>x.product_id).filter(Boolean))];
-  const pr=isAdmin?await supabase.from("products").select("id,sku,name,unit,is_active").eq("company_id",companyId).eq("is_active",true).order("name").limit(500):productIds.length?await supabase.from("products").select("id,sku,name,unit,is_active").eq("company_id",companyId).in("id",productIds).eq("is_active",true).order("name").limit(500):{data:[],error:null} as any;
+  const pr=isAdmin?await fetchAllRows(supabase.from("products").select("id,sku,name,unit,is_active").eq("company_id",companyId).eq("is_active",true).order("name").order("id")):productIds.length?await fetchAllRows(supabase.from("products").select("id,sku,name,unit,is_active").eq("company_id",companyId).in("id",productIds).eq("is_active",true).order("name").order("id")):{data:[],error:null} as any;
   if(pr.error){setError(pr.error.message||t.error);return;}
   setEquipment((eq.data||[]) as Equipment[]);setProducts(pr.data||[]);setSites(sites.data||[]);setUnits(units.data||[]);setServices(services.data||[]);
   setOrgNames(Object.fromEntries([...(sites.data||[]),...(units.data||[]),...(services.data||[])].map((x:any)=>[x.id,[x.code,x.name].filter(Boolean).join(" · ")])));
@@ -52,26 +52,26 @@ export default function EquipmentManagement({companyId,lang,equipmentSeed,autoPr
   if(!supabase||!id)return;
   const e=equipment.find(x=>x.id===id);if(!e)return;
   const [links,requests]=await Promise.all([
-   supabase.from("spare_part_equipment_compatibility").select("id,product_id,part_designation,part_reference,oem_reference,quantity_per_equipment,is_critical,notes").eq("company_id",companyId).eq("equipment_tag",e.equipment_tag),
-   supabase.from("spare_part_requests").select("id,request_number,work_order_reference,status,priority,justification,issued_at,created_at,required_date").eq("company_id",companyId).or("equipment_id.eq."+id+",equipment_tag.eq."+e.equipment_tag).order("created_at",{ascending:false}).limit(100)
+   fetchAllRows(supabase.from("spare_part_equipment_compatibility").select("id,product_id,part_designation,part_reference,oem_reference,quantity_per_equipment,is_critical,notes").eq("company_id",companyId).eq("equipment_tag",e.equipment_tag).order("id")),
+   fetchAllRows(supabase.from("spare_part_requests").select("id,request_number,work_order_reference,status,priority,justification,issued_at,created_at,required_date").eq("company_id",companyId).or("equipment_id.eq."+id+",equipment_tag.eq."+e.equipment_tag).order("created_at",{ascending:false}).order("id"))
   ]);
   if(links.error||requests.error){setError(links.error?.message||requests.error?.message||t.error);return;}
   const requestRows=requests.data||[];
   const requestIds=requestRows.map((r:any)=>r.id);
-  const itemResult=requestIds.length?await supabase.from("spare_part_request_items").select("id,request_id,product_id,requested_quantity,approved_quantity,issued_quantity,notes").eq("company_id",companyId).in("request_id",requestIds):{data:[],error:null};
+  const itemResult=requestIds.length?await fetchAllRows(supabase.from("spare_part_request_items").select("id,request_id,product_id,requested_quantity,approved_quantity,issued_quantity,notes").eq("company_id",companyId).in("request_id",requestIds).order("id")):{data:[],error:null};
   if(itemResult.error){setError(itemResult.error.message);return;}
   const itemRows=itemResult.data||[];
   const productIds=[...new Set(itemRows.map((i:any)=>i.product_id).filter(Boolean))];
-  const productResult=productIds.length?await supabase.from("products").select("id,name,sku,unit").eq("company_id",companyId).in("id",productIds):{data:[],error:null};
+  const productResult=productIds.length?await fetchAllRows(supabase.from("products").select("id,name,sku,unit").eq("company_id",companyId).in("id",productIds).order("id")):{data:[],error:null};
   if(productResult.error){setError(productResult.error.message);return;}
   const productMap=new Map((productResult.data||[]).map((p:any)=>[p.id,p]));
   const historyRows=requestRows.map((r:any)=>({...r,spare_part_request_items:itemRows.filter((i:any)=>i.request_id===r.id).map((i:any)=>({...i,products:productMap.get(i.product_id)||null}))}));
   const ids=(links.data||[]).map((x:any)=>x.product_id).filter(Boolean);
   const [stock,lots,warehouseRows,locationRows]=await Promise.all([
-   ids.length?supabase.from("stock_balances").select("product_id,warehouse_id,quantity_on_hand").eq("company_id",companyId).in("product_id",ids):Promise.resolve({data:[],error:null}),
-   ids.length?supabase.from("stock_lots").select("product_id,warehouse_id,location_id,quantity_on_hand").eq("company_id",companyId).in("product_id",ids).gt("quantity_on_hand",0):Promise.resolve({data:[],error:null}),
-   supabase.from("warehouses").select("id,name,code").eq("company_id",companyId),
-   supabase.from("storage_locations").select("id,warehouse_id,parent_id,code,name,location_type").eq("company_id",companyId).eq("is_active",true)
+   ids.length?fetchAllRows(supabase.from("stock_balances").select("product_id,warehouse_id,quantity_on_hand").eq("company_id",companyId).in("product_id",ids).order("product_id").order("warehouse_id")):Promise.resolve({data:[],error:null}),
+   ids.length?fetchAllRows(supabase.from("stock_lots").select("product_id,warehouse_id,location_id,quantity_on_hand").eq("company_id",companyId).in("product_id",ids).gt("quantity_on_hand",0).order("product_id").order("warehouse_id").order("id")):Promise.resolve({data:[],error:null}),
+   fetchAllRows(supabase.from("warehouses").select("id,name,code").eq("company_id",companyId).order("name").order("id")),
+   fetchAllRows(supabase.from("storage_locations").select("id,warehouse_id,parent_id,code,name,location_type").eq("company_id",companyId).eq("is_active",true).order("code").order("id"))
   ]);
   if(stock.error||lots.error||warehouseRows.error||locationRows.error){setError(stock.error?.message||lots.error?.message||warehouseRows.error?.message||locationRows.error?.message||t.error);return;}
   const whMap=new Map((warehouseRows.data||[]).map((w:any)=>[w.id,w]));
