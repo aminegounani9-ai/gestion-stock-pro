@@ -55,15 +55,15 @@ export default function EquipmentManagement({companyId,lang,equipmentSeed,autoPr
    fetchAllRows(supabase.from("spare_part_equipment_compatibility").select("id,product_id,part_designation,part_reference,oem_reference,quantity_per_equipment,is_critical,notes").eq("company_id",companyId).eq("equipment_tag",e.equipment_tag).order("id")),
    fetchAllRows(supabase.from("spare_part_requests").select("id,request_number,work_order_reference,status,priority,justification,issued_at,created_at,required_date").eq("company_id",companyId).or("equipment_id.eq."+id+",equipment_tag.eq."+e.equipment_tag).order("created_at",{ascending:false}).order("id"))
   ]);
-  if(links.error||requests.error){setError(links.error?.message||requests.error?.message||t.error);return;}
+  
   const requestRows=requests.data||[];
   const requestIds=requestRows.map((r:any)=>r.id);
   const itemResult=requestIds.length?await fetchAllRows(supabase.from("spare_part_request_items").select("id,request_id,product_id,requested_quantity,approved_quantity,issued_quantity,notes").eq("company_id",companyId).in("request_id",requestIds).order("id")):{data:[],error:null};
-  if(itemResult.error){setError(itemResult.error.message);return;}
+  
   const itemRows=itemResult.data||[];
   const productIds=[...new Set(itemRows.map((i:any)=>i.product_id).filter(Boolean))];
   const productResult=productIds.length?await fetchAllRows(supabase.from("products").select("id,name,sku,unit").eq("company_id",companyId).in("id",productIds).order("id")):{data:[],error:null};
-  if(productResult.error){setError(productResult.error.message);return;}
+  
   const productMap=new Map((productResult.data||[]).map((p:any)=>[p.id,p]));
   const historyRows=requestRows.map((r:any)=>({...r,spare_part_request_items:itemRows.filter((i:any)=>i.request_id===r.id).map((i:any)=>({...i,products:productMap.get(i.product_id)||null}))}));
   const ids=(links.data||[]).map((x:any)=>x.product_id).filter(Boolean);
@@ -73,7 +73,7 @@ export default function EquipmentManagement({companyId,lang,equipmentSeed,autoPr
    fetchAllRows(supabase.from("warehouses").select("id,name,code").eq("company_id",companyId).order("name").order("id")),
    fetchAllRows(supabase.from("storage_locations").select("id,warehouse_id,parent_id,code,name,location_type").eq("company_id",companyId).eq("is_active",true).order("code").order("id"))
   ]);
-  if(stock.error||lots.error||warehouseRows.error||locationRows.error){setError(stock.error?.message||lots.error?.message||warehouseRows.error?.message||locationRows.error?.message||t.error);return;}
+  
   const whMap=new Map((warehouseRows.data||[]).map((w:any)=>[w.id,w]));
   const locMap=new Map((locationRows.data||[]).map((l:any)=>[l.id,l]));
   const locationLabel=(id:string|null)=>{if(!id)return t.notLocated;const names:string[]=[];let node=locMap.get(id);let guard=0;while(node&&guard++<12){names.unshift([node.code,node.name].filter(Boolean).join(" · "));node=node.parent_id?locMap.get(node.parent_id):null;}return names.join(" / ")||t.notLocated;};
