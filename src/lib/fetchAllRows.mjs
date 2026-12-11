@@ -12,6 +12,6 @@ export async function fetchAllRows(query, pageSize = 500) {
     if (error) throw error;
     const page = Array.isArray(data) ? data : [];
     rows.push(...page);
-    if (page.length < pageSize) return rows;
+    if (page.length < pageSize) return { data: rows, error: null };
   }
 }
