@@ -5,3 +5,6 @@ dist
 .env.*.local
 .DS_Store
 *.log
+# Exports de production de l'audit Supabase : ne jamais committer
+supabase/audit/local/
+supabase/audit/*.csv
