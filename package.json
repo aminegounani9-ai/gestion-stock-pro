@@ -7,7 +7,9 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test",
+    "audit:migrations": "node scripts/audit-migrations.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.57.4",
