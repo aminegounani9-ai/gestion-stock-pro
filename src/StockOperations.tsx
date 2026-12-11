@@ -3,6 +3,7 @@ import ModalPortal from "./ModalPortal";
 import type { FormEvent } from "react";
 import { Plus, Trash2, BarChart3, Pencil, X } from "lucide-react";
 import { supabase } from "./lib/supabase";
+import { validateInventoryLines, validateTransferDraft, validateTransferReceipt } from "./lib/stockOperationValidation.mjs";
 
 type Line = { product_id: string; quantity: string; unit_price: string };
 type Props = {
@@ -121,8 +122,10 @@ export default function StockOperations({page,companyId,defaultWarehouseId:assig
       const raw=window.prompt("Quantite recue pour "+(it.products?.sku||it.products?.name||"article")+" (reste "+remaining+")",String(remaining));
       if(raw===null)return null;
       return {item_id:it.id,quantity:Number(raw)};
-    }).filter((x:any)=>x&&Number.isFinite(x.quantity)&&x.quantity>0);
+    }).filter((x:any)=>x!==null);
     if(!items.length)return;
+    const receiptError=validateTransferReceipt(items,row.stock_transfer_items||[]);
+    if(receiptError){window.alert(receiptError);return;}
     setBusy(true);
     try{
       const {error}=await supabase!.rpc("receive_stock_transfer",{p_company_id:companyId,p_transfer_id:row.id,p_lines:items});
@@ -158,11 +161,15 @@ export default function StockOperations({page,companyId,defaultWarehouseId:assig
       } else if(page==="expenses"){
         const r=await supabase.from("expenses").insert({company_id:companyId,expense_number:form.number||"EXP-"+Date.now(),category:form.category,description:form.description,amount:Number(form.amount),expense_date:form.date||new Date().toISOString().slice(0,10),payment_method:form.method||null,notes:form.note||null});if(r.error)throw r.error;
       } else {
-        const clean=lines.filter(x=>x.product_id&&(page==="inventory"?x.quantity!==""&&Number(x.quantity)>=0:Number(x.quantity)>0));
+        const clean=lines.filter(x=>x.product_id&&x.quantity!=="");
         if(!clean.length)throw new Error("Ajoutez au moins une ligne valide.");
         if(page==="transfers"){
+          const validationError=validateTransferDraft(form.source,form.dest,clean);
+          if(validationError)throw new Error(validationError);
           const r=await supabase.rpc("create_stock_transfer",{p_company_id:companyId,p_transfer_number:form.number||"TRF-"+Date.now(),p_source_warehouse_id:form.source,p_destination_warehouse_id:form.dest,p_lines:clean.map(x=>({product_id:x.product_id,quantity:Number(x.quantity),unit_cost:Number(x.unit_price||0)})),p_notes:form.note||null});if(r.error)throw r.error;
         } else if(page==="inventory"){
+          const validationError=validateInventoryLines(clean);
+          if(validationError)throw new Error(validationError);
           const r=await supabase.rpc("create_inventory_count_draft",{p_company_id:companyId,p_count_number:form.number||"INV-"+Date.now(),p_warehouse_id:form.warehouse,p_lines:clean.map(x=>({product_id:x.product_id,counted_quantity:Number(x.quantity)})),p_notes:form.note||null});if(r.error)throw r.error;
         } else {
           const type=form.type||"customer";
