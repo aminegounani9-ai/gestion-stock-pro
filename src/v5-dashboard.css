@@ -1,0 +1,160 @@
+/*
+ * Gestion Stock Pro — Dashboard refinement v5.
+ * Presentation-only layer for the existing live dashboard.
+ * No data, query, permission, or business-logic changes.
+ */
+.sp-dashboard {
+  gap: 22px;
+  color: var(--gsp-text);
+}
+.sp-dashboard .sp-hero {
+  min-height: 170px;
+  padding: 30px 34px;
+  border: 1px solid color-mix(in srgb, var(--gsp-accent) 30%, #172554);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 84% 14%, color-mix(in srgb, var(--gsp-accent) 34%, transparent), transparent 34%),
+    linear-gradient(118deg, #172554 0%, #203b70 58%, color-mix(in srgb, var(--gsp-accent) 48%, #203b70) 100%);
+  box-shadow: 0 18px 42px -28px rgb(23 37 84 / 55%);
+}
+.sp-dashboard .sp-hero h2 { font-size: clamp(22px, 2.2vw, 29px); letter-spacing: -.8px; }
+.sp-dashboard .sp-hero p { max-width: 680px; line-height: 1.75; }
+.sp-dashboard .sp-kpi-grid { gap: 13px; }
+.sp-dashboard .sp-kpi {
+  position: relative;
+  min-width: 0;
+  min-height: 116px;
+  padding: 17px;
+  border: 1px solid var(--gsp-border);
+  border-radius: 17px;
+  background: var(--gsp-surface);
+  box-shadow: var(--gsp-shadow-card);
+}
+.sp-dashboard .sp-kpi-label { color: var(--gsp-text-muted); font-weight: 700; }
+.sp-dashboard .sp-kpi b { color: var(--gsp-text); font-variant-numeric: tabular-nums; }
+.sp-dashboard .sp-panel,
+.sp-dashboard .sp-chart-panel,
+.sp-dashboard .sp-priority,
+.sp-dashboard .sp-quick,
+.sp-dashboard .sp-movements,
+.sp-dashboard .sp-ranking-panel {
+  min-width: 0;
+  border: 1px solid var(--gsp-border);
+  border-radius: 18px;
+  background: var(--gsp-surface);
+  box-shadow: var(--gsp-shadow-card);
+}
+.sp-dashboard .sp-panel-head h3 { color: var(--gsp-text); letter-spacing: -.25px; }
+.sp-dashboard .sp-panel-head p,
+.sp-dashboard .sp-chart-foot,
+.sp-dashboard .sp-analytics-note { color: var(--gsp-text-muted); }
+.sp-dashboard .sp-chart-grid,
+.sp-dashboard .sp-overview-grid { gap: 17px; }
+.sp-dashboard .sp-period-switch {
+  padding: 4px;
+  border: 1px solid var(--gsp-border);
+  border-radius: 12px;
+  background: var(--gsp-surface-muted);
+}
+.sp-dashboard .sp-period-switch button {
+  min-height: 32px;
+  border-radius: 9px;
+}
+.sp-dashboard .sp-period-switch button[aria-pressed="true"],
+.sp-dashboard .sp-period-switch button.active {
+  background: var(--gsp-accent);
+  color: #fff;
+  box-shadow: 0 3px 9px color-mix(in srgb, var(--gsp-accent) 25%, transparent);
+}
+.sp-dashboard .sp-quick > button {
+  min-height: 48px;
+  border-color: var(--gsp-border);
+  border-radius: 12px;
+  background: var(--gsp-surface-muted);
+  color: var(--gsp-text);
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+.sp-dashboard .sp-quick > button:hover {
+  border-color: color-mix(in srgb, var(--gsp-accent) 40%, var(--gsp-border));
+  background: var(--gsp-accent-soft);
+  color: var(--gsp-accent);
+  transform: translateX(2px);
+}
+.sp-dashboard .sp-movement-row:hover,
+.sp-dashboard .sp-alert-row:hover {
+  background: color-mix(in srgb, var(--gsp-accent) 5%, var(--gsp-surface));
+}
+.sp-dashboard .sp-trend-wrap,
+.sp-dashboard .sp-trend-chart { min-width: 0; }
+.sp-dashboard .sp-trend-chart svg { max-width: 100%; overflow: visible; }
+.sp-dashboard .sp-donut { filter: drop-shadow(0 5px 12px rgb(23 37 84 / 9%)); }
+
+:root[data-theme="dark"] .sp-dashboard .sp-kpi,
+:root[data-theme="dark"] .sp-dashboard .sp-panel,
+:root[data-theme="dark"] .sp-dashboard .sp-chart-panel,
+:root[data-theme="dark"] .sp-dashboard .sp-priority,
+:root[data-theme="dark"] .sp-dashboard .sp-quick,
+:root[data-theme="dark"] .sp-dashboard .sp-movements,
+:root[data-theme="dark"] .sp-dashboard .sp-ranking-panel {
+  background: var(--gsp-surface);
+  border-color: var(--gsp-border);
+  box-shadow: var(--gsp-shadow-card);
+}
+:root[data-theme="dark"] .sp-dashboard .sp-kpi-label,
+:root[data-theme="dark"] .sp-dashboard .sp-panel-head p,
+:root[data-theme="dark"] .sp-dashboard .sp-chart-foot,
+:root[data-theme="dark"] .sp-dashboard .sp-analytics-note {
+  color: var(--gsp-text-muted);
+}
+:root[data-theme="dark"] .sp-dashboard .sp-kpi b,
+:root[data-theme="dark"] .sp-dashboard .sp-panel-head h3,
+:root[data-theme="dark"] .sp-dashboard .sp-movement-row,
+:root[data-theme="dark"] .sp-dashboard .sp-alert-row {
+  color: var(--gsp-text);
+}
+:root[data-theme="dark"] .sp-dashboard .sp-quick > button {
+  background: var(--gsp-surface-muted);
+  border-color: var(--gsp-border);
+  color: var(--gsp-text);
+}
+:root[data-theme="dark"] .sp-dashboard .sp-quick > button:hover {
+  background: var(--gsp-accent-soft);
+  border-color: var(--gsp-accent);
+  color: var(--gsp-text);
+}
+:root[data-theme="dark"] .sp-dashboard .sp-period-switch {
+  background: var(--gsp-surface-muted);
+  border-color: var(--gsp-border);
+}
+:root[data-theme="dark"] .sp-dashboard .sp-period-switch button { color: var(--gsp-text-muted); }
+:root[data-theme="dark"] .sp-dashboard .sp-period-switch button[aria-pressed="true"],
+:root[data-theme="dark"] .sp-dashboard .sp-period-switch button.active {
+  color: #fff;
+  background: var(--gsp-accent);
+}
+@media (max-width: 900px) {
+  .sp-dashboard { gap: 15px; }
+  .sp-dashboard .sp-kpi-grid { gap: 9px; }
+  .sp-dashboard .sp-kpi { min-height: 102px; padding: 13px; }
+  .sp-dashboard .sp-panel,
+  .sp-dashboard .sp-chart-panel,
+  .sp-dashboard .sp-priority,
+  .sp-dashboard .sp-quick,
+  .sp-dashboard .sp-movements,
+  .sp-dashboard .sp-ranking-panel { border-radius: 14px; }
+}
+@media (max-width: 520px) {
+  .sp-dashboard .sp-hero { padding: 18px 16px; border-radius: 15px; }
+  .sp-dashboard .sp-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sp-dashboard .sp-kpi { min-height: 94px; padding: 11px; }
+  .sp-dashboard .sp-chart-panel,
+  .sp-dashboard .sp-panel,
+  .sp-dashboard .sp-priority,
+  .sp-dashboard .sp-quick,
+  .sp-dashboard .sp-movements { padding: 14px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-dashboard *,
+  .sp-dashboard *::before,
+  .sp-dashboard *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
