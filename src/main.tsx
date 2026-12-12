@@ -17,6 +17,7 @@ import "./v12-sales-purchases.css";
 import "./v13-spare-parts.css";
 import "./v14-stock-operations.css";
 import "./v15-equipment.css";
+import "./v16-project-governance.css";
 
 const root = document.getElementById("root");
 if (root) {
