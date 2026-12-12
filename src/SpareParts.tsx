@@ -106,7 +106,7 @@ export default function SpareParts({companyId,warehouses,suppliers,categories,my
   ]):[empty,empty];
   if(qu.error)throw qu.error;if(re.error)throw re.error;
   setDetails(d.data||[]);setReservations(r.data||[]);setBalances(b.data||[]);setQuotes(qu.data||[]);setRepairs(re.data||[]);setSerials(sn.data||[]);
-  const unitAssignmentQuery=detailProductIds.length?supabase!.from("spare_part_unit_assignments").select("product_id,unit_id").eq("company_id",companyId).in("product_id",detailProductIds):Promise.resolve(empty);
+  const unitAssignmentQuery=detailProductIds.length?fetchAllRows(supabase!.from("spare_part_unit_assignments").select("product_id,unit_id").eq("company_id",companyId).in("product_id",detailProductIds).order("product_id").order("unit_id")):Promise.resolve(empty);
   const {data:unitAssignments,error:unitAssignmentsError}=await unitAssignmentQuery;if(unitAssignmentsError)throw unitAssignmentsError;setSparePartUnitAssignments(unitAssignments||[]);
   const [rq,user,users,sites,units,services,equipment,locations,warehouseServices,warehouseUnits,warehouseUsers]=await Promise.all([
    (()=>{let q:any=supabase!.from("spare_part_requests").select("*").eq("company_id",companyId).order("created_at",{ascending:false}).order("id",{ascending:true});if(!isAdmin&&myScopes.length)q=applyAssignedScopeFilter(q,myScopes,{site:"site_id",service:"service_id",unit:"unit_id",equipment:"equipment_id",warehouse:"warehouse_id"});else if(!isAdmin&&!myScopes.length)q=q.eq("id","00000000-0000-0000-0000-000000000000");return fetchAllRows(q);})(),
@@ -115,11 +115,11 @@ export default function SpareParts({companyId,warehouses,suppliers,categories,my
    fetchAllRows(supabase!.from("org_units").select("id,code,name,site_id,service_id").eq("company_id",companyId).eq("is_active",true).order("name").order("id")),
    fetchAllRows(supabase!.from("org_services").select("id,code,name,site_id,unit_id").eq("company_id",companyId).eq("is_active",true).order("name").order("id")),
    
-   equipmentQuery,
+   fetchAllRows(equipmentQuery),
    warehouseIds.length?fetchAllRows(supabase!.from("storage_locations").select("id,code,name,warehouse_id").eq("company_id",companyId).in("warehouse_id",warehouseIds).eq("is_active",true).order("code").order("id")):Promise.resolve(empty),
-   supabase!.from("warehouse_service_assignments").select("warehouse_id,service_id").eq("company_id",companyId),
-   supabase!.from("warehouse_unit_assignments").select("warehouse_id,unit_id").eq("company_id",companyId),
-   supabase!.from("warehouse_user_access").select("warehouse_id,user_id,can_view").eq("company_id",companyId).eq("can_view",true)
+   fetchAllRows(supabase!.from("warehouse_service_assignments").select("warehouse_id,service_id").eq("company_id",companyId).order("warehouse_id").order("service_id")),
+   fetchAllRows(supabase!.from("warehouse_unit_assignments").select("warehouse_id,unit_id").eq("company_id",companyId).order("warehouse_id").order("unit_id")),
+   fetchAllRows(supabase!.from("warehouse_user_access").select("warehouse_id,user_id,can_view").eq("company_id",companyId).eq("can_view",true).order("warehouse_id").order("user_id"))
   ]);
   if(rq.error)throw rq.error;
   const requestRows=rq.data||[];
