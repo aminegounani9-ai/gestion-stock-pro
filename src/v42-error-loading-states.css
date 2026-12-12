@@ -1,0 +1,152 @@
+/* V42 — Loading, crash recovery and feedback states.
+   Presentation-only: retry/reload actions, error telemetry and notifications remain unchanged. */
+.loading-screen,.config-screen {
+  color: var(--gsp-text-muted,#7d899d);
+}
+.loading-screen .spinner {
+  border-color: var(--gsp-border,#dce3f2);
+  border-top-color: var(--gsp-accent,#3157c8);
+}
+.toast {
+  max-width: min(440px,calc(100vw - 28px));
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  line-height: 1.55;
+  font-weight: 650;
+  box-shadow: 0 14px 36px rgba(12,22,48,.2);
+}
+.toast.error { background: #a63243; color: #fff; }
+.toast.success { background: #167653; color: #fff; }
+.module-error code {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  border: 1px solid var(--gsp-border,#e5eaf1);
+  border-radius: 9px;
+  background: var(--gsp-surface-muted,#f4f6fa);
+  color: var(--gsp-text-muted,#66738c);
+  padding: 10px 12px;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.gsp-crash-screen {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px,4vw,32px);
+  background: radial-gradient(circle at 10% 10%,#eaf1ff,transparent 36%),var(--gsp-page,#f4f6fa);
+  color: var(--gsp-text,#172033);
+  font-family: Manrope,system-ui,sans-serif;
+}
+.gsp-crash-card {
+  width: min(620px,100%);
+  padding: clamp(22px,4vw,34px);
+  border: 1px solid var(--gsp-border,#e5e9f0);
+  border-radius: 19px;
+  background: var(--gsp-surface,#fff);
+  box-shadow: 0 18px 58px rgba(23,37,84,.1);
+}
+.gsp-crash-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1px solid #f0dada;
+  border-radius: 999px;
+  background: #fff1f1;
+  color: #a63d4b;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .04em;
+}
+.gsp-crash-brand span { font-size: 15px; }
+.gsp-crash-card h1 {
+  margin: 18px 0 8px;
+  color: var(--gsp-text,#172033);
+  font-size: clamp(21px,4vw,25px);
+  line-height: 1.3;
+}
+.gsp-crash-card p {
+  margin: 0;
+  color: var(--gsp-text-muted,#647087);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.gsp-crash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.gsp-crash-actions button {
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.gsp-crash-retry { background: var(--gsp-accent,#3157c8); color: #fff; }
+.gsp-crash-reload { border-color: var(--gsp-border,#d9dfeb)!important; background: var(--gsp-surface,#fff); color: var(--gsp-text,#26344d); }
+.gsp-crash-actions button:focus-visible { outline: 3px solid rgba(65,105,207,.35); outline-offset: 3px; }
+:root[data-theme="dark"] .loading-screen,
+:root[data-theme="dark"] .config-screen {
+  background: var(--gsp-page);
+  color: var(--gsp-text-muted);
+}
+:root[data-theme="dark"] .loading-screen .spinner {
+  border-color: #40516d;
+  border-top-color: #9bb5f0;
+}
+:root[data-theme="dark"] .toast {
+  border-color: #40516d;
+  box-shadow: 0 14px 38px rgba(0,0,0,.38);
+}
+:root[data-theme="dark"] .toast.error {
+  border-color: #875050;
+  background: #652e38;
+  color: #ffe2e4;
+}
+:root[data-theme="dark"] .toast.success {
+  border-color: #2e7158;
+  background: #15533f;
+  color: #d6ffed;
+}
+:root[data-theme="dark"] .module-error code {
+  border-color: #40516d;
+  background: #202e45;
+  color: #bdc9dc;
+}
+:root[data-theme="dark"] .gsp-crash-screen {
+  background: radial-gradient(circle at 10% 10%,#1c2e4e,transparent 38%),#0d1424;
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .gsp-crash-card {
+  border-color: #33415b;
+  background: #151f33;
+  box-shadow: 0 22px 70px rgba(0,0,0,.4);
+}
+:root[data-theme="dark"] .gsp-crash-brand {
+  border-color: #704343;
+  background: #3b2428;
+  color: #f1b7b7;
+}
+:root[data-theme="dark"] .gsp-crash-card h1 { color: #e8edf7; }
+:root[data-theme="dark"] .gsp-crash-card p { color: #a4b0c5; }
+:root[data-theme="dark"] .gsp-crash-reload {
+  border-color: #40516d!important;
+  background: #202e45;
+  color: #dce5f3;
+}
+@media(max-width:520px) {
+  .gsp-crash-card { border-radius: 15px; }
+  .gsp-crash-actions { display: grid; grid-template-columns: minmax(0,1fr); }
+  .gsp-crash-actions button { width: 100%; }
+  .toast { right: 12px; left: 12px; bottom: max(12px,env(safe-area-inset-bottom)); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .gsp-crash-screen *,.toast,.loading-screen .spinner { animation:none!important;transition:none!important; }
+}
