@@ -72,18 +72,13 @@ if (root) {
   );
 }
 
-// Temporarily disable the PWA service worker while diagnosing mobile startup.
-// Clear only this app's shell cache; application data in Supabase is untouched.
+// Register the app-shell worker after the page has loaded. Registration failures
+// must never block the React application from starting.
 if ("serviceWorker" in navigator && import.meta.env.PROD) {
-  window.addEventListener("load", async () => {
-    try {
-      const registrations = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(registrations.map((registration) => registration.unregister()));
-      const keys = await caches.keys();
-      await Promise.all(keys.filter((key) => key.startsWith("stock-project-management-shell-")).map((key) => caches.delete(key)));
-    } catch (error) {
-      console.warn("Mobile startup cache cleanup failed:", error);
-    }
+  window.addEventListener("load", () => {
+    void navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch((error) => {
+      console.warn("PWA service worker registration failed; the app remains available online:", error);
+    });
   });
 }
 
