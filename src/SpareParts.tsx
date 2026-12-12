@@ -105,7 +105,7 @@ export default function SpareParts({companyId,warehouses,suppliers,categories,my
    fetchAllRows(supabase!.from("spare_part_repair_cycles").select("*, products(name,sku)").eq("company_id",companyId).in("product_id",detailProductIds).order("created_at",{ascending:false}).order("id",{ascending:true}))
   ]):[empty,empty];
   if(qu.error)throw qu.error;if(re.error)throw re.error;
-  setDetails(d.data||[]);setReservations(r.data||[]);setBalances(b.data||[]);setQuotes(qu.data||[]);setRepairs(re.data||[]);setSerials(sn.data||[]);
+  setDetails((d.data||[]) as Detail[]);setReservations(r.data||[]);setBalances(b.data||[]);setQuotes(qu.data||[]);setRepairs(re.data||[]);setSerials(sn.data||[]);
   const unitAssignmentQuery=detailProductIds.length?fetchAllRows(supabase!.from("spare_part_unit_assignments").select("product_id,unit_id").eq("company_id",companyId).in("product_id",detailProductIds).order("product_id").order("unit_id")):Promise.resolve(empty);
   const {data:unitAssignments,error:unitAssignmentsError}=await unitAssignmentQuery;if(unitAssignmentsError)throw unitAssignmentsError;setSparePartUnitAssignments(unitAssignments||[]);
   const [rq,user,users,sites,units,services,equipment,locations,warehouseServices,warehouseUnits,warehouseUsers]=await Promise.all([
