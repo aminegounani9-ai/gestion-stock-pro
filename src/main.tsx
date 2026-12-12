@@ -63,6 +63,7 @@ import "./v60-purchases-suppliers.css";
 import "./v65-floating-navigation-theme.css";
 import "./v67-premium-shell-theme.css";
 import "./v68-light-navigation-header.css";
+import "./v70-premium-sidebar.css";
 
 const root = document.getElementById("root");
 if (root) {
