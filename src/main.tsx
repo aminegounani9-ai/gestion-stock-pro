@@ -5,6 +5,7 @@ import AppErrorBoundary from "./AppErrorBoundary";
 import "./styles.css";
 import "./v2-foundation.css";
 import "./v3-design.css";
+import "./v4-premium-design.css";
 
 const root = document.getElementById("root");
 if (root) {
