@@ -1,0 +1,59 @@
+/* V58 — Finance and operational records polish.
+   Presentation only: no calculations, permissions, queries or persistence changed. */
+.ops-wrap.stock-operations-shell>.panel{border:1px solid var(--border,#e2e8f0);box-shadow:0 12px 34px rgba(15,35,70,.055)}
+.ops-wrap.stock-operations-shell>.panel>.panel-head{gap:16px;padding:20px 22px}
+.ops-wrap.stock-operations-shell>.panel>.panel-head>div{min-width:0}
+.ops-wrap.stock-operations-shell>.panel>.panel-head h3{font-size:1.02rem;font-weight:780;letter-spacing:-.018em}
+.ops-wrap.stock-operations-shell>.panel>.panel-head p{margin-top:5px;color:var(--muted,#64748b);font-size:.82rem}
+.ops-wrap.stock-operations-shell>.panel>.panel-head .primary-btn{min-height:40px;box-shadow:0 5px 14px rgba(49,94,202,.16)}
+.ops-wrap.stock-operations-shell .ops-form{width:min(780px,calc(100vw - 32px));max-height:min(88dvh,900px);overflow:auto;border:1px solid var(--border,#dbe3ef);border-radius:20px;box-shadow:0 28px 90px rgba(15,23,42,.24)}
+.ops-wrap.stock-operations-shell .ops-form .modal-head{position:sticky;top:0;z-index:4;padding:20px 24px;border-bottom:1px solid var(--border,#e2e8f0);backdrop-filter:blur(14px)}
+.ops-wrap.stock-operations-shell .ops-form .ops-fieldset{padding:22px 24px 24px}
+.ops-wrap.stock-operations-shell .ops-form .ops-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ops-wrap.stock-operations-shell .ops-form .ops-fields label{display:grid;gap:7px;font-size:.79rem;font-weight:700;color:var(--text,#26364d)}
+.ops-wrap.stock-operations-shell .ops-form .ops-fields input,
+.ops-wrap.stock-operations-shell .ops-form .ops-fields select{width:100%;min-width:0;min-height:42px;border:1px solid var(--border,#dbe3ef);border-radius:10px;padding:9px 11px;background:var(--surface,#fff);color:var(--text,#172554);font:inherit;outline:none;transition:border-color .16s,box-shadow .16s}
+.ops-wrap.stock-operations-shell .ops-form .ops-fields input:focus,
+.ops-wrap.stock-operations-shell .ops-form .ops-fields select:focus{border-color:var(--primary,#315eca);box-shadow:0 0 0 3px rgba(49,94,202,.13)}
+.ops-wrap.stock-operations-shell .ops-form .ops-fields input[type=number],
+.ops-wrap.stock-operations-shell .ops-form .ops-fields input[type=date]{font-variant-numeric:tabular-nums}
+.ops-wrap.stock-operations-shell .ops-form .ops-fields .ops-wide{grid-column:1/-1}
+.ops-wrap.stock-operations-shell .ops-form .ops-lines{margin-top:20px;padding:16px;border:1px solid var(--border,#e2e8f0);border-radius:14px;background:var(--surface-soft,#f8fafc)}
+.ops-wrap.stock-operations-shell .ops-form .ops-line{gap:10px;margin-top:10px}
+.ops-wrap.stock-operations-shell .ops-form .ops-line select,
+.ops-wrap.stock-operations-shell .ops-form .ops-line input{min-height:40px;border-radius:9px}
+.ops-wrap.stock-operations-shell .ops-form .ops-add-line{margin-top:12px;font-weight:750}
+.ops-wrap.stock-operations-shell .ops-form .ops-actions{position:sticky;bottom:0;z-index:3;display:flex;justify-content:flex-end;margin:20px -24px -24px;padding:14px 24px;background:color-mix(in srgb,var(--surface,#fff) 94%,transparent);border-top:1px solid var(--border,#e2e8f0);backdrop-filter:blur(12px)}
+.ops-wrap.stock-operations-shell>.panel .table-wrap{overflow:auto}
+.ops-wrap.stock-operations-shell>.panel table{min-width:680px}
+.ops-wrap.stock-operations-shell>.panel table thead th{position:sticky;top:0;z-index:1;background:var(--surface-soft,#f8fafc);font-size:.72rem;font-weight:800;letter-spacing:.025em;color:var(--muted,#64748b)}
+.ops-wrap.stock-operations-shell>.panel table tbody tr{transition:background .14s}
+.ops-wrap.stock-operations-shell>.panel table tbody tr:hover{background:rgba(49,94,202,.035)}
+.ops-wrap.stock-operations-shell>.panel table tbody td{vertical-align:middle;padding-top:13px;padding-bottom:13px}
+.ops-wrap.stock-operations-shell>.panel table tbody td:first-child{font-weight:760;font-variant-numeric:tabular-nums}
+.ops-wrap.stock-operations-shell>.panel table tbody td:last-child{font-variant-numeric:tabular-nums}
+@media(max-width:680px){
+ .ops-wrap.stock-operations-shell>.panel>.panel-head{align-items:flex-start;padding:16px}
+ .ops-wrap.stock-operations-shell>.panel>.panel-head .primary-btn{min-height:38px;padding:8px 11px;font-size:.78rem}
+ .ops-wrap.stock-operations-shell .ops-form{width:calc(100vw - 20px);max-height:92dvh;border-radius:16px}
+ .ops-wrap.stock-operations-shell .ops-form .modal-head{padding:16px}
+ .ops-wrap.stock-operations-shell .ops-form .ops-fieldset{padding:16px}
+ .ops-wrap.stock-operations-shell .ops-form .ops-fields{grid-template-columns:minmax(0,1fr);gap:13px}
+ .ops-wrap.stock-operations-shell .ops-form .ops-fields .ops-wide{grid-column:auto}
+ .ops-wrap.stock-operations-shell .ops-form .ops-actions{margin:18px -16px -16px;padding:12px 16px}
+ .ops-wrap.stock-operations-shell .ops-form .ops-actions .primary-btn{width:100%;min-height:44px}
+ .ops-wrap.stock-operations-shell>.panel table{min-width:620px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ops-wrap.stock-operations-shell *{scroll-behavior:auto!important;transition:none!important}
+}
+.dark .ops-wrap.stock-operations-shell>.panel{border-color:rgba(148,163,184,.18);box-shadow:0 14px 36px rgba(0,0,0,.16)}
+.dark .ops-wrap.stock-operations-shell .ops-form{background:#111c32;border-color:rgba(148,163,184,.2);color:#e2e8f0}
+.dark .ops-wrap.stock-operations-shell .ops-form .modal-head{background:rgba(17,28,50,.94);border-color:rgba(148,163,184,.18)}
+.dark .ops-wrap.stock-operations-shell .ops-form .ops-fields label{color:#dbeafe}
+.dark .ops-wrap.stock-operations-shell .ops-form .ops-fields input,
+.dark .ops-wrap.stock-operations-shell .ops-form .ops-fields select{background:#0b1426;color:#e2e8f0;border-color:rgba(148,163,184,.25)}
+.dark .ops-wrap.stock-operations-shell .ops-form .ops-lines{background:rgba(8,17,33,.55);border-color:rgba(148,163,184,.18)}
+.dark .ops-wrap.stock-operations-shell .ops-form .ops-actions{background:rgba(17,28,50,.95);border-color:rgba(148,163,184,.18)}
+.dark .ops-wrap.stock-operations-shell>.panel table thead th{background:#17243a;color:#a8b8d0}
+.dark .ops-wrap.stock-operations-shell>.panel table tbody tr:hover{background:rgba(96,133,214,.09)}
