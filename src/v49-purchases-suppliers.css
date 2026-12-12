@@ -1,0 +1,25 @@
+/* V49 — supplier directory and commercial document surfaces. Presentation only. */
+.page-content:has(.simple-list) .simple-list{display:grid;gap:8px;padding:4px 0}
+.page-content:has(.simple-list) .simple-row{min-width:0;display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--gsp-color-outline,#e7ebf2);border-radius:12px;background:var(--gsp-color-surface,#fff);transition:border-color .16s,background .16s,transform .16s}
+.page-content:has(.simple-list) .simple-row:hover{border-color:color-mix(in srgb,var(--gsp-color-brand,#3157c8) 28%,var(--gsp-color-outline,#e7ebf2));background:color-mix(in srgb,var(--gsp-color-brand,#3157c8) 3%,var(--gsp-color-surface,#fff))}
+.page-content:has(.simple-list) .simple-row>div{flex:1;min-width:0;display:grid;gap:4px}
+.page-content:has(.simple-list) .simple-row>div b{font-size:12px;font-weight:700;color:var(--gsp-color-content,#243047);overflow:hidden;text-overflow:ellipsis}
+.page-content:has(.simple-list) .simple-row>div small{font-size:10px;color:var(--gsp-color-content-muted,#748095);overflow:hidden;text-overflow:ellipsis}
+.page-content:has(.simple-list) .simple-row .list-icon{width:38px;height:38px;display:grid;place-items:center;flex:0 0 38px;border-radius:11px;background:color-mix(in srgb,var(--gsp-color-brand,#3157c8) 9%,var(--gsp-color-surface,#fff));color:var(--gsp-color-brand,#3157c8)}
+.page-content:has(.simple-list) .simple-row .ops-icon-btn{width:32px;height:32px;border-radius:9px}
+.page-content:has(.panel-head) .table-wrap{border:1px solid var(--gsp-color-outline,#e7ebf2);border-radius:12px;overflow:auto}
+.page-content:has(.panel-head) .table-wrap table{width:100%;border-collapse:separate;border-spacing:0}
+.page-content:has(.panel-head) .table-wrap thead th{padding:13px 14px;background:var(--gsp-color-canvas,#f7f9fc);font-size:9px;font-weight:750;letter-spacing:.65px;white-space:nowrap}
+.page-content:has(.panel-head) .table-wrap tbody td{padding:13px 14px;border-bottom:1px solid var(--gsp-color-outline,#edf0f5);font-size:11px;vertical-align:middle}
+.page-content:has(.panel-head) .table-wrap tbody tr:last-child td{border-bottom:0}
+.page-content:has(.panel-head) .table-wrap tbody tr:hover{background:color-mix(in srgb,var(--gsp-color-brand,#3157c8) 3%,transparent)}
+@media(max-width:760px){
+ .page-content:has(.simple-list) .simple-row{gap:9px;padding:11px}
+ .page-content:has(.simple-list) .simple-row .list-icon{width:34px;height:34px;flex-basis:34px}
+ .page-content:has(.simple-list) .simple-row .status-pill{white-space:nowrap}
+ .page-content:has(.panel-head) .table-wrap table{min-width:680px}
+}
+@media(prefers-reduced-motion:reduce){.page-content:has(.simple-list) .simple-row{transition:none!important}}
+:root[data-theme=dark] .page-content:has(.simple-list) .simple-row{background:var(--gsp-color-surface,#151e2d);border-color:var(--gsp-color-outline,#303b4c)}
+:root[data-theme=dark] .page-content:has(.panel-head) .table-wrap{border-color:var(--gsp-color-outline,#303b4c)}
+:root[data-theme=dark] .page-content:has(.panel-head) .table-wrap thead th{background:var(--gsp-color-canvas,#101827)}
