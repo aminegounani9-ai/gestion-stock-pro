@@ -1,0 +1,125 @@
+/* V16 — Project portfolio, governance and Gantt visual refinement.
+   Presentation-only layer: no project workflow, data, or permission changes. */
+.pm-wrap{gap:18px}
+.pm-hero{position:relative;isolation:isolate;overflow:hidden;border-color:#dce5f2;background:linear-gradient(118deg,#f8faff 0%,#eef4ff 55%,#f7fbff 100%);box-shadow:0 10px 30px rgba(28,53,91,.07)}
+.pm-hero:after{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:-80px;top:-125px;border:1px solid rgba(65,103,177,.12);border-radius:50%;box-shadow:0 0 0 24px rgba(65,103,177,.035),0 0 0 50px rgba(65,103,177,.025)}
+.pm-hero-icon{box-shadow:0 9px 22px rgba(49,95,196,.24)}
+.pm-hero-copy h2{letter-spacing:-.45px}
+.pm-kpis article,.pm-chart-card,.pm-analytics-card,.pm-detail,.pm-upcoming,.pm-task-panel,.pm-notifications,.pm-calendar-panel,.pms-panel{border-color:#e6ebf3;box-shadow:0 5px 20px rgba(28,48,77,.045);transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease}
+.pm-kpis article:hover,.pm-chart-card:hover,.pm-analytics-card:hover,.pms-panel:hover{border-color:#d5e0f1;box-shadow:0 10px 26px rgba(28,48,77,.075);transform:translateY(-1px)}
+.pm-kpis b,.pm-task-summary b,.pm-dashboard-kpis article>b{font-variant-numeric:tabular-nums}
+.pm-tabs{border-color:#e1e8f2;background:#f5f7fb}
+.pm-tabs button{transition:background .16s ease,color .16s ease,box-shadow .16s ease}
+.pm-tabs button:focus-visible,.pm-project-item:focus-visible,.pm-calendar-nav button:focus-visible,.pm-calendar-views button:focus-visible,.pm-select-all-btn:focus-visible,.pm-icon-action:focus-visible,.pm-delete-btn:focus-visible,.pm-task-row select:focus-visible,.pm-task-progress-input:focus-visible,.pms-nav button:focus-visible,.pms-actions button:focus-visible,.pgantt-tools button:focus-visible,.pgantt-task-label:focus-visible,.pgantt-bar:focus-visible{outline:3px solid rgba(66,112,207,.3);outline-offset:2px}
+.pm-project-list,.pm-content{min-width:0}
+.pm-project-list>.panel-head{gap:10px}
+.pm-project-list>.panel-head select,.pm-search{border-color:#e0e7f0;transition:border-color .16s ease,box-shadow .16s ease}
+.pm-search:focus-within{border-color:#8da9df;box-shadow:0 0 0 3px rgba(65,103,177,.1)}
+.pm-project-items{scrollbar-width:thin;scrollbar-color:#cbd5e3 transparent}
+.pm-project-item{transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.pm-project-item:hover{transform:translateX(2px)}
+.pm-project-item.selected{box-shadow:inset 3px 0 #416ac4}
+.pm-detail .panel-head{gap:12px}
+.pm-detail-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.pm-detail-actions .secondary-btn{min-height:34px}
+.pm-detail-grid>div{padding:9px 10px;border:1px solid #edf1f6;border-radius:10px;background:#fafbfd}
+.pm-detail-grid b{font-variant-numeric:tabular-nums}
+.pm-project-progress .pm-progress-track{height:8px;background:#edf1f7}
+.pm-project-progress .pm-progress-track i{background:linear-gradient(90deg,#315fc4,#18a18e)}
+.pm-detail-foot{gap:10px 16px}
+.pm-rich-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pm-rich-details>div{min-width:0;padding:13px;border:1px solid #e9eef5;border-radius:11px;background:#fafbfd}
+.pm-rich-details small{display:block;margin-bottom:6px;color:#6f82a0;font-weight:800;letter-spacing:.02em}
+.pm-rich-details p{margin:0;color:#4b5e78;font-size:11px;line-height:1.65;overflow-wrap:anywhere}
+.pm-deadline{transition:background .15s ease;padding-inline:7px;border-radius:9px}
+.pm-deadline:hover{background:#f7f9fd}
+.pm-task-row{border-color:#edf1f6;border-radius:10px;padding:11px 8px;transition:background .15s ease}
+.pm-task-row:hover{background:#f8faff}
+.pm-task-info small{line-height:1.5}
+.pm-task-row select,.pm-task-progress-input{min-height:34px;border-color:#e1e7f0;background:#fff}
+.pm-task-progress-input{width:58px;padding:5px 7px;border:1px solid #e1e7f0;border-radius:8px;color:#405675;font-size:10px;text-align:center}
+.pm-icon-action,.pm-delete-btn{width:33px;height:33px;display:inline-grid;place-items:center;border:1px solid #e6ebf2;border-radius:9px;background:#fff;color:#6b7c95;transition:background .15s ease,color .15s ease,border-color .15s ease,transform .15s ease}
+.pm-icon-action:hover{background:#edf3ff;color:#315fc4;border-color:#d5e1f6;transform:translateY(-1px)}
+.pm-delete-btn{color:#bd6464}
+.pm-delete-btn:hover{background:#fff1f0;color:#c34242;border-color:#f2d5d2}
+.pm-subtask-row{background:#fbfcfe}
+.pm-modal{border-color:#dce5f0;box-shadow:0 30px 90px rgba(13,29,53,.28)}
+.pm-modal>header{background:linear-gradient(110deg,#f8faff,#f2f6fc)}
+.pm-modal>form{overscroll-behavior:contain}
+.pm-form-grid label{line-height:1.4}
+.pm-form-grid label small{color:#8391a5;font-weight:500;line-height:1.5}
+.pm-modal footer{background:linear-gradient(180deg,rgba(255,255,255,.9),#fff)}
+.pm-calendar-panel{overflow:hidden}
+.pm-calendar-day{transition:background .14s ease,border-color .14s ease}
+.pm-calendar-day:hover{border-color:#d2def1;background:#f7faff}
+.pm-calendar-day.today{box-shadow:inset 0 0 0 1px #91ace0}
+.pm-analytics-card,.pm-chart-card{min-width:0}
+.pm-live-pill{white-space:nowrap}
+.pms-shell{gap:16px}
+.pms-heading{padding:3px 0}
+.pms-nav{max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.pms-nav button{white-space:nowrap;transition:background .16s ease,color .16s ease,box-shadow .16s ease}
+.pms-panel{min-width:0;overflow:hidden}
+.pms-panel-head{gap:12px}
+.pms-table-wrap{max-width:100%;overflow:auto;border:1px solid #edf1f6;border-radius:11px}
+.pms-table{min-width:640px}
+.pms-table th{position:sticky;top:0;z-index:1;background:#f7f9fc}
+.pms-table tbody tr{transition:background .14s ease}
+.pms-table tbody tr:hover{background:#f7faff}
+.pms-table td{vertical-align:middle}
+.pms-record{border-color:#e9eef5;border-radius:12px;transition:border-color .15s ease,box-shadow .15s ease}
+.pms-record:hover{border-color:#d4e0f1;box-shadow:0 6px 18px rgba(29,51,83,.06)}
+.pms-gantt{min-width:0}
+.pms-gantt-head{background:#f7f9fc}
+.pms-gantt-track{border-radius:7px}
+.pms-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pms-actions button{min-height:32px}
+.pms-inline-form{border:1px solid #e7edf5;border-radius:12px;background:#fafbfd;padding:13px}
+.pms-modal{border-color:#dce5f0;box-shadow:0 30px 90px rgba(13,29,53,.28)}
+.pms-modal>header{background:linear-gradient(110deg,#f8faff,#f2f6fc)}
+.pms-modal form{overscroll-behavior:contain}
+.pms-report{border:1px solid #e4eaf2;border-radius:14px}
+.pms-report-kpis article{border:1px solid #e8edf4;border-radius:11px;background:#fff}
+.pms-report-grid>div{border:1px solid #e9eef5;border-radius:11px;background:#fafbfd;padding:13px}
+.pgantt-panel{border-color:#e0e8f2;border-radius:15px;box-shadow:0 10px 28px rgba(25,48,82,.06)}
+.pgantt-head{background:linear-gradient(110deg,#fbfcff,#f3f7fd)}
+.pgantt-kpis>div{transition:border-color .15s ease,background .15s ease}
+.pgantt-kpis>div:hover{border-color:#d6e1f1;background:#fff}
+.pgantt-scroll{scrollbar-width:thin;scrollbar-color:#cbd5e3 transparent}
+.pgantt-axis>div.today{box-shadow:inset 0 -2px #477bd0}
+.pgantt-task-label{transition:background .14s ease}
+.pgantt-task-label:hover{background:#f5f8fd}
+.pgantt-bar{transition:filter .15s ease,box-shadow .15s ease}
+.pgantt-bar:hover{filter:brightness(1.06);box-shadow:0 6px 14px rgba(29,53,85,.2)}
+.pgantt-foot{background:#fbfcfe}
+@media(max-width:900px){
+ .pm-wrap{gap:13px}
+ .pm-rich-details{grid-template-columns:minmax(0,1fr)}
+ .pm-detail-grid>div{padding:8px}
+ .pms-nav{width:100%}
+}
+@media(max-width:680px){
+ .pm-hero{border-radius:13px}
+ .pm-hero:after{right:-130px}
+ .pm-detail-actions{width:100%;justify-content:flex-start}
+ .pm-detail-actions .secondary-btn{flex:1}
+ .pm-rich-details>div{padding:11px}
+ .pm-task-row{align-items:flex-start}
+ .pm-task-row select{max-width:100%;min-height:36px}
+ .pm-task-progress-input{min-height:36px}
+ .pm-icon-action,.pm-delete-btn{width:36px;height:36px}
+ .pms-panel{border-radius:12px}
+ .pms-table-wrap{margin-inline:-2px}
+ .pgantt-head{gap:12px}
+ .pgantt-tools{gap:5px}
+}
+@media(max-width:390px){
+ .pm-detail-grid{grid-template-columns:minmax(0,1fr)}
+ .pm-tabs button{min-width:0}
+ .pm-task-priority{margin-left:0}
+ .pm-detail-foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pgantt-tools>*{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .pm-kpis article,.pm-chart-card,.pm-analytics-card,.pm-detail,.pm-upcoming,.pm-task-panel,.pm-notifications,.pm-calendar-panel,.pms-panel,.pm-project-item,.pm-task-row,.pgantt-bar,.pgantt-task-label{transition:none;animation:none}
+}
