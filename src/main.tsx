@@ -37,6 +37,7 @@ import "./v32-project-management-dark.css";
 import "./v33-professional-reports.css";
 import "./v34-equipment-dark.css";
 import "./v35-owner-center-dark.css";
+import "./v38-workspace-shell.css";
 
 const root = document.getElementById("root");
 if (root) {
