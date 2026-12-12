@@ -45,6 +45,7 @@ import "./v42-error-loading-states.css";
 import "./v44-design-system.css";
 import "./v45-layout-navigation.css";
 import "./v46-dashboard.css";
+import "./v47-stock-warehouse.css";
 
 const root = document.getElementById("root");
 if (root) {
