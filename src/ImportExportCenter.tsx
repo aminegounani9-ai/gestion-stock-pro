@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Download, FileSpreadsheet, Upload, X, AlertCircle, CheckCircle2 } from "lucide-react";
 import * as XLSX from "xlsx";
+import { fetchAllRows } from "./lib/fetchAllRows.mjs";
 import { supabase } from "./lib/supabase";
 
 type Lang = "fr" | "en" | "ar";
@@ -48,6 +49,7 @@ const words = {
 const clean=(v:any)=>v===undefined||v===null||String(v).trim()===""?null:v;
 const fileName=(s:string)=>s.toLowerCase().replace(/[^a-z0-9_-]+/g,"_");
 const boolFields=new Set(["is_active","is_default","track_lots","track_serial_numbers","is_repairable","shelf_life_control"]);
+const parseBoolean=(value:any,field:string)=>{const normalized=String(value).trim().toLowerCase();if(["true","1","yes","oui","vrai"].includes(normalized))return true;if(["false","0","no","non","faux"].includes(normalized))return false;throw new Error("Valeur booléenne invalide: "+field+" ("+value+"). Utilisez true/false.");};
 const numericFields=new Set(["purchase_price","sale_price","min_stock","max_stock","reorder_quantity","lead_time_days","weight","volume","shelf_life_months","safety_stock","reorder_point","purchase_pack_quantity","warranty_months" ,"capacity"]);
 const normalize=(v:any)=>String(v??"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\s-]+/g,"_");
 
@@ -56,7 +58,7 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
  const [selected,setSelected]=useState("spare_parts"),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[errors,setErrors]=useState<string[]>([]);
  const ds=datasets.find(x=>x.id===selected)!;
  const groups=[{id:"Catalogue",label:t.groupCatalogue},{id:"Organisation",label:t.groupOrganisation},{id:"Stock",label:t.groupStock}];
- const getRows=async(table:string)=>{const q=await supabase!.from(table).select("*").eq("company_id",companyId).limit(10000);if(q.error)throw q.error;return q.data||[]};
+ const getRows=async(table:string)=>{const q=supabase!.from(table).select("*").eq("company_id",companyId).order("id",{ascending:true});const result=await fetchAllRows(q);return result.data||[]};
  const refsFor=async()=>{
    const required:Record<string,string[]>={spare_parts:["product_categories","org_sites","org_units","org_services","org_equipment","warehouses","storage_locations"],products:["product_categories"],categories:["product_categories"],management:[],sites:["org_managements"],services:["org_managements","org_sites"],units:["org_sites","org_services"],equipment:["org_sites","org_units","org_services"],warehouses:["org_sites","org_units","org_services","org_equipment"],locations:["warehouses","storage_locations"]};
    const tables=required[selected]||[];
@@ -93,7 +95,7 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
    else if(ds.id==="products")out=rows.map((p:any)=>({...p,category_name:name("product_categories",p.category_id,"name")}));
    else if(ds.id==="categories")out=rows.map((x:any)=>({...x,parent_category:name("product_categories",x.parent_id,"name")}));
    else if(ds.id==="services")out=rows.map((x:any)=>({...x,management_code:name("org_managements",x.management_id)}));
-   else if(ds.id==="sites")out=rows.map((x:any)=>({...x,service_code:name("org_services",x.service_id)}));
+   else if(ds.id==="sites")out=rows.map((x:any)=>({...x,management_code:name("org_managements",x.management_id)}));
    else if(["sites","services","units","equipment","warehouses"].includes(ds.id))out=rows.map((x:any)=>({...x,site_code:name("org_sites",x.site_id),unit_code:name("org_units",x.unit_id),service_code:name("org_services",x.service_id),equipment_tag:x.equipment_tag||name("org_equipment",x.equipment_id,"equipment_tag")}));
    else if(ds.id==="locations")out=rows.map((x:any)=>({...x,warehouse_code:name("warehouses",x.warehouse_id),parent_code:name("storage_locations",x.parent_id),note:x.notes}));
    const data=[ds.fields.map(f=>f.key),...out.map(r=>ds.fields.map(f=>r[f.key]??""))];
@@ -108,7 +110,7 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
    const wb=XLSX.read(await file.arrayBuffer(),{type:"array"}),sheet=wb.Sheets.Data||wb.Sheets[wb.SheetNames[0]];if(!sheet)throw new Error("Feuille Data introuvable");
    const raw=XLSX.utils.sheet_to_json<Record<string,any>>(sheet,{defval:"",raw:false});if(!raw.length)throw new Error("Aucune ligne à importer");
    const rows=raw.map(row=>Object.fromEntries(Object.entries(row).map(([k,v])=>[normalize(k),v])));
-   const allowed=new Set(ds.fields.map(f=>f.key));const headers=Object.keys(rows[0]||{});const unknown=headers.filter(h=>!allowed.has(h));if(unknown.length)throw new Error(t.invalid+" : "+unknown.join(", "));
+   const allowed=new Set(ds.fields.map(f=>f.key));const headers=Object.keys(rows[0]||{});const unknown=headers.filter(h=>!allowed.has(h));if(unknown.length)throw new Error(t.invalid+" : "+unknown.join(", "));const missing=ds.fields.filter(f=>f.required&&!headers.includes(f.key)).map(f=>f.key);if(missing.length)throw new Error("Colonnes obligatoires absentes: "+missing.join(", "));const seenKeys=new Set<string>();for(let i=0;i<rows.length;i++){const keyValue=String(rows[i][ds.key]??"").trim().toLowerCase();if(!keyValue)continue;if(seenKeys.has(keyValue))throw new Error("Clé en double dans le fichier (lignes "+(i+2)+"): "+keyValue);seenKeys.add(keyValue);}
    const refs=await refsFor();
    const lookup=(table:string,field:string,value:any,parentField?:string,parentValue?:any)=>{
     if(!value)return null;const matches=(refs[table]||[]).filter((x:any)=>String(x[field]??"").trim().toLowerCase()===String(value).trim().toLowerCase()&&(!parentField||!parentValue||x[parentField]===parentValue));
@@ -133,7 +135,7 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
     const r=rows[i],line=i+2;try{
      for(const f of ds.fields)if(f.required&&!value(r,f.key))throw new Error("Champ obligatoire: "+f.key);
      const p:any={company_id:companyId};
-     for(const f of ds.fields){if(["category_name","parent_category","management_code","service_code","site_code","unit_code","unit_codes","equipment_tag","warehouse_code","location_code","parent_code","initial_quantity"].includes(f.key))continue;if(ds.id==="spare_parts"&&!["sku","name","unit","purchase_price","min_stock"].includes(f.key))continue;const v=value(r,f.key);if(v!==null){if(boolFields.has(f.key))p[f.key]=["true","1","yes","oui","vrai"].includes(String(v).toLowerCase());else if(numericFields.has(f.key)){const n=Number(String(v).replace(",","."));if(!Number.isFinite(n))throw new Error("Valeur numérique invalide: "+f.key);p[f.key]=n;}else p[f.key]=v;}}
+     for(const f of ds.fields){if(["category_name","parent_category","management_code","service_code","site_code","unit_code","unit_codes","equipment_tag","warehouse_code","location_code","parent_code","initial_quantity"].includes(f.key))continue;if(ds.id==="spare_parts"&&!["sku","name","unit","purchase_price","min_stock"].includes(f.key))continue;const v=value(r,f.key);if(v!==null){if(boolFields.has(f.key))p[f.key]=parseBoolean(v,f.key);else if(numericFields.has(f.key)){const n=Number(String(v).replace(",","."));if(!Number.isFinite(n))throw new Error("Valeur numérique invalide: "+f.key);p[f.key]=n;}else p[f.key]=v;}}
      let id:string|null=null;
      if(ds.id==="categories"){
       const parent=value(r,"parent_category");if(parent){p.parent_id=lookup("product_categories","name",parent);if(!p.parent_id)throw new Error("Catégorie parente introuvable: "+parent);}
@@ -145,7 +147,7 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
       if(ds.id==="spare_parts"){
        const d:any={company_id:companyId,product_id:id};
        const detailFields=ds.fields.filter(f=>!["sku","name","unit","purchase_price","min_stock","category_name","site_code","unit_code","unit_codes","service_code","equipment_tag","warehouse_code","location_code","initial_quantity"].includes(f.key));
-       for(const f of detailFields){const v=value(r,f.key);if(v!==null){if(f.key==="criticality"){const raw=String(v).trim().toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");const criticalityMap:Record<string,string>={low:"low",faible:"low",basse:"low",moyenne:"medium",medium:"medium",moderee:"medium",moderate:"medium",high:"high",haute:"high",elevee:"high",elevée:"high",critical:"critical",critique:"critical",trescritique:"critical","très critique":"critical"};const mapped=criticalityMap[raw];if(!mapped)throw new Error("Criticité invalide: "+v+". Valeurs acceptées: Faible, Moyenne, Haute, Critique.");d.criticality=mapped;}else if(boolFields.has(f.key))d[f.key]=["true","1","yes","oui","vrai"].includes(String(v).toLowerCase());else if(numericFields.has(f.key)){const n=Number(String(v).replace(",","."));if(!Number.isFinite(n))throw new Error("Valeur numérique invalide: "+f.key);d[f.key]=n;}else d[f.key]=v;}}
+       for(const f of detailFields){const v=value(r,f.key);if(v!==null){if(f.key==="criticality"){const raw=String(v).trim().toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");const criticalityMap:Record<string,string>={low:"low",faible:"low",basse:"low",moyenne:"medium",medium:"medium",moderee:"medium",moderate:"medium",high:"high",haute:"high",elevee:"high",elevée:"high",critical:"critical",critique:"critical",trescritique:"critical","très critique":"critical"};const mapped=criticalityMap[raw];if(!mapped)throw new Error("Criticité invalide: "+v+". Valeurs acceptées: Faible, Moyenne, Haute, Critique.");d.criticality=mapped;}else if(boolFields.has(f.key))d[f.key]=parseBoolean(v,f.key);else if(numericFields.has(f.key)){const n=Number(String(v).replace(",","."));if(!Number.isFinite(n))throw new Error("Valeur numérique invalide: "+f.key);d[f.key]=n;}else d[f.key]=v;}}
        if(!d.criticality)d.criticality="medium";
        resolveScope(r,d);
        const unitCodes=String(value(r,"unit_codes")||"").split(/[;,]/).map((x:string)=>x.trim()).filter(Boolean);
