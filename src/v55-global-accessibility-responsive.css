@@ -1,0 +1,102 @@
+/* V55 — Global responsive and accessibility finishing layer.
+   No markup, routing, permissions, business logic or data changes. */
+:root{
+  color-scheme:light;
+  scroll-padding-top:88px;
+  --gsp-focus-ring:color-mix(in srgb,var(--gsp-color-brand,#3157c8) 72%,white);
+}
+:root[data-theme=dark]{color-scheme:dark}
+html{scroll-behavior:smooth}
+body{
+  min-width:320px;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  text-rendering:optimizeLegibility;
+}
+#root{min-height:100svh}
+:where(button,a,input,select,textarea,[role=button],[tabindex]):focus-visible{
+  outline:3px solid var(--gsp-focus-ring,#6d8fe0);
+  outline-offset:2px;
+}
+:where(button,a,input,select,textarea){font:inherit}
+:where(button,a){touch-action:manipulation}
+:where(img,svg,video,canvas){max-width:100%}
+:where(input,select,textarea){max-width:100%}
+:where(p,td,th,label,small){overflow-wrap:anywhere}
+:where(table){max-width:100%;border-collapse:separate;border-spacing:0}
+:where(.table-wrap,.table-container,.table-responsive,.data-table-wrap){
+  max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;
+  scrollbar-width:thin;-webkit-overflow-scrolling:touch;
+}
+:where(.table-wrap,.table-container,.table-responsive,.data-table-wrap) table{min-width:640px}
+:where(.modal,.modal-content,.dialog,.drawer,.side-panel){
+  max-width:min(100vw,100%);
+  max-height:min(92svh,900px);
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+:where(.form-grid,.filters-grid,.filter-grid){min-width:0}
+:where(.form-grid)>*,:where(.filters-grid)>*,:where(.filter-grid)>*{min-width:0}
+:where(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),
+select,textarea){
+  min-width:0;
+}
+:where(button,.primary-btn,.secondary-btn,.icon-btn,.ops-icon-btn){
+  -webkit-tap-highlight-color:transparent;
+}
+:where(button:disabled,[aria-disabled=true]){
+  cursor:not-allowed;
+}
+:where(a){text-underline-offset:3px}
+:where([aria-live],[role=status],[role=alert]){overflow-wrap:anywhere}
+:where(.toast,.notification,.alert){max-width:min(440px,calc(100vw - 24px))}
+:where(.empty-state,.error-state,.loading-state){min-width:0}
+:where(.empty-state p,.error-state p,.loading-state p){max-width:68ch}
+@media(max-width:900px){
+  :root{scroll-padding-top:72px}
+  :where(.page-content,.main-content,.workspace-content){min-width:0;max-width:100%}
+  :where(.table-wrap,.table-container,.table-responsive,.data-table-wrap){margin-inline:0}
+}
+@media(max-width:600px){
+  body{overflow-x:hidden}
+  :where(.page-content,.main-content,.workspace-content){padding-inline:clamp(10px,3vw,16px)}
+  :where(.modal,.modal-content,.dialog,.drawer,.side-panel){
+    max-width:100vw;max-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    border-radius:14px;
+  }
+  :where(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),
+  select,textarea){font-size:16px}
+  :where(button,.primary-btn,.secondary-btn){min-height:38px}
+  :where(.table-wrap,.table-container,.table-responsive,.data-table-wrap){
+    scrollbar-width:thin;scroll-snap-type:x proximity;
+  }
+  :where(.table-wrap,.table-container,.table-responsive,.data-table-wrap) table{min-width:600px}
+  :where(.modal-actions,.form-actions,.toolbar-actions){flex-wrap:wrap}
+  :where(.modal-actions,.form-actions,.toolbar-actions)>button{max-width:100%}
+}
+@media(hover:none){
+  :where(button,a,[role=button]){-webkit-tap-highlight-color:rgba(49,87,200,.12)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    caret-color:auto!important;
+  }
+}
+@media(forced-colors:active){
+  :where(button,a,input,select,textarea,[role=button]):focus-visible{
+    outline:2px solid Highlight;outline-offset:3px;
+  }
+  :where(button,.primary-btn,.secondary-btn){border:1px solid ButtonText}
+}
+@media print{
+  :where(button,.primary-btn,.secondary-btn,.icon-btn,.ops-icon-btn,.sidebar,.topbar,.navigation,.toolbar-actions){display:none!important}
+  body{background:#fff!important;color:#111!important;overflow:visible!important}
+  :where(.table-wrap,.table-container,.table-responsive,.data-table-wrap){overflow:visible!important}
+  :where(.table-wrap,.table-container,.table-responsive,.data-table-wrap) table{min-width:0!important;width:100%!important}
+  :where(.panel,.card,.report-card){break-inside:avoid;box-shadow:none!important}
+}
