@@ -1,0 +1,111 @@
+/* V22 — visual consistency pass.
+   Presentation-only tokens and refinements; no workflow or data behavior changes. */
+:root {
+  --gsp-radius-sm: 8px;
+  --gsp-radius-md: 12px;
+  --gsp-radius-lg: 16px;
+  --gsp-space-control: 42px;
+  --gsp-border: #e7ebf2;
+  --gsp-shadow-card: 0 5px 22px rgba(23, 37, 84, .045);
+  --gsp-shadow-hover: 0 9px 28px rgba(23, 37, 84, .075);
+  --gsp-brand: #315eca;
+  --gsp-brand-soft: rgba(49, 94, 202, .08);
+}
+.page-content {
+  padding-inline: clamp(16px, 2.35vw, 36px);
+}
+.page-heading {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.page-heading h1 {
+  font-size: clamp(21px, 2vw, 27px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.page-heading p {
+  max-width: 70ch;
+  line-height: 1.55;
+}
+:where(.panel, .stat-card) {
+  border-color: var(--gsp-border);
+  border-radius: var(--gsp-radius-lg);
+  box-shadow: var(--gsp-shadow-card);
+}
+:where(.panel, .stat-card, .modal-card) {
+  min-width: 0;
+}
+.panel-head {
+  flex-wrap: wrap;
+}
+.panel-head h3 {
+  line-height: 1.35;
+}
+:where(.primary-btn, .secondary-btn, .icon-btn, .link-btn) {
+  min-height: var(--gsp-space-control);
+}
+:where(.primary-btn, .secondary-btn) {
+  border-radius: var(--gsp-radius-sm);
+}
+:where(input, select, textarea) {
+  border-radius: var(--gsp-radius-sm);
+}
+:where(input, select):not([type="checkbox"]):not([type="radio"]) {
+  min-height: var(--gsp-space-control);
+}
+:where(button, a, input, select, textarea) {
+  font-family: inherit;
+}
+.table-wrap {
+  border-radius: var(--gsp-radius-md);
+}
+.table-wrap tbody tr {
+  transition: background-color .15s ease;
+}
+.table-wrap tbody tr:hover {
+  background: rgba(49, 94, 202, .035);
+}
+:where(.status-pill, .sku) {
+  line-height: 1.35;
+}
+.modal-card {
+  border-radius: var(--gsp-radius-lg);
+}
+.dark {
+  --gsp-border: rgba(148, 163, 184, .18);
+  --gsp-shadow-card: 0 5px 22px rgba(0, 0, 0, .12);
+  --gsp-shadow-hover: 0 9px 28px rgba(0, 0, 0, .18);
+  --gsp-brand-soft: rgba(124, 161, 255, .12);
+}
+.dark :where(.panel, .stat-card) {
+  border-color: var(--gsp-border);
+  box-shadow: var(--gsp-shadow-card);
+}
+.dark .table-wrap tbody tr:hover {
+  background: rgba(124, 161, 255, .07);
+}
+@media (max-width: 760px) {
+  .page-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .page-heading > :last-child {
+    max-width: 100%;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .panel-head {
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .table-wrap tbody tr {
+    transition: none;
+  }
+}
+@media (prefers-contrast: more) {
+  :where(.panel, .stat-card, .modal-card) {
+    border-width: 2px;
+  }
+}

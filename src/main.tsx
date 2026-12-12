@@ -23,6 +23,7 @@ import "./v18-control-center.css";
 import "./v19-finance-returns.css";
 import "./v20-accessibility-polish.css";
 import "./v21-responsive-shell.css";
+import "./v22-visual-consistency.css";
 
 const root = document.getElementById("root");
 if (root) {
