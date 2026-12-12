@@ -42,3 +42,32 @@ export function validateTransferReceipt(receipts, transferItems) {
   }
   return null;
 }
+
+export function validateReturnLines(lines) {
+  if (!Array.isArray(lines) || lines.length === 0) return "Ajoutez au moins une ligne valide.";
+  const seen = new Set();
+  for (const line of lines) {
+    if (!line?.product_id) return "Chaque ligne doit avoir un article.";
+    if (seen.has(line.product_id)) return "Un article ne peut apparaître qu’une seule fois dans un retour.";
+    seen.add(line.product_id);
+    if (!finiteNumber(line.quantity) || Number(line.quantity) <= 0) return "La quantité retournée doit être supérieure à zéro.";
+    if (line.unit_price !== undefined && line.unit_price !== null && line.unit_price !== "" && (!finiteNumber(line.unit_price) || Number(line.unit_price) < 0)) return "Le prix unitaire doit être un nombre positif ou nul.";
+  }
+  return null;
+}
+export function validatePositiveAmount(value, label = "Le montant") {
+  if (!finiteNumber(value) || Number(value) <= 0) return label + " doit être un nombre strictement supérieur à zéro.";
+  return null;
+}
+export function validateOptionalNonNegative(value, label = "La valeur") {
+  if (value === "" || value === null || value === undefined) return null;
+  if (!finiteNumber(value) || Number(value) < 0) return label + " doit être un nombre positif ou nul.";
+  return null;
+}
+export function validateLotDraft(quantity, unitCost, manufactureDate, expiryDate) {
+  if (!finiteNumber(quantity) || Number(quantity) <= 0) return "La quantité du lot doit être supérieure à zéro.";
+  const costError = validateOptionalNonNegative(unitCost, "Le coût unitaire");
+  if (costError) return costError;
+  if (manufactureDate && expiryDate && expiryDate < manufactureDate) return "La date de péremption ne peut pas précéder la date de fabrication.";
+  return null;
+}

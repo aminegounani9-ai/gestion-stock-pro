@@ -4,7 +4,7 @@ import type { FormEvent } from "react";
 import { Plus, Trash2, BarChart3, Pencil, X } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { fetchAllRows } from "./lib/fetchAllRows.mjs";
-import { validateInventoryLines, validateTransferDraft, validateTransferReceipt } from "./lib/stockOperationValidation.mjs";
+import { validateInventoryLines, validateTransferDraft, validateTransferReceipt, validateReturnLines, validatePositiveAmount, validateOptionalNonNegative, validateLotDraft } from "./lib/stockOperationValidation.mjs";
 
 type Line = { product_id: string; quantity: string; unit_price: string };
 type Props = {
@@ -145,10 +145,10 @@ export default function StockOperations({page,companyId,defaultWarehouseId:assig
     e.preventDefault();if(!supabase)return;setBusy(true);
     try{
       if(page==="locations"){
-        const payload={warehouse_id:form.warehouse,parent_id:form.parent||null,code:form.code.trim(),name:form.name.trim(),location_type:form.location_type||"bin",capacity:form.capacity?Number(form.capacity):null,capacity_unit:form.capacity_unit||null,notes:form.note||null};
+        const capacityError=validateOptionalNonNegative(form.capacity,"La capacité");if(capacityError)throw new Error(capacityError);const payload={warehouse_id:form.warehouse,parent_id:form.parent||null,code:form.code.trim(),name:form.name.trim(),location_type:form.location_type||"bin",capacity:form.capacity?Number(form.capacity):null,capacity_unit:form.capacity_unit||null,notes:form.note||null};
         const r=editingId?await supabase.from("storage_locations").update(payload).eq("id",editingId).eq("company_id",companyId):await supabase.from("storage_locations").insert({company_id:companyId,...payload});if(r.error)throw r.error;
       } else if(page==="lots"){
-        const qty=Number(form.quantity);if(!Number.isFinite(qty)||qty<=0)throw new Error("Quantité invalide");
+        const lotError=validateLotDraft(form.quantity,form.unit_cost,form.manufacture,form.expiry);if(lotError)throw new Error(lotError);const qty=Number(form.quantity);
         const {error}=await supabase.rpc("register_stock_lot",{p_company_id:companyId,p_product_id:form.product_id,p_warehouse_id:form.warehouse,p_location_id:form.location||null,p_lot_number:form.lot.trim(),p_quantity:qty,p_unit_cost:Number(form.unit_cost||0),p_manufacture_date:form.manufacture||null,p_expiry_date:form.expiry||null,p_supplier_id:form.supplier_id||null,p_notes:form.note||null});if(error)throw error;
       } else if(page==="categories"){
         const payload={name:form.name?.trim(),description:form.description?.trim()||null};
@@ -157,13 +157,16 @@ export default function StockOperations({page,companyId,defaultWarehouseId:assig
           : supabase.from("product_categories").insert({company_id:companyId,...payload});
         const r=await query;if(r.error)throw r.error;
       } else if(page==="payments"){
+        const amountError=validatePositiveAmount(form.amount,"Le montant du règlement");if(amountError)throw new Error(amountError);if(!form.document_id)throw new Error("Sélectionnez le document à régler.");
         const isReceipt=form.type!=="supplier_payment";
         const r=await supabase.from("payment_transactions").insert({company_id:companyId,transaction_type:isReceipt?"customer_receipt":"supplier_payment",sale_id:isReceipt?form.document_id:null,purchase_order_id:isReceipt?null:form.document_id,amount:Number(form.amount),payment_method:form.method||"cash",transaction_date:form.date||new Date().toISOString().slice(0,10),reference:form.reference||null,notes:form.note||null});if(r.error)throw r.error;
       } else if(page==="expenses"){
+        const amountError=validatePositiveAmount(form.amount,"Le montant de la dépense");if(amountError)throw new Error(amountError);if(!String(form.description||"").trim())throw new Error("La description de la dépense est obligatoire.");
         const r=await supabase.from("expenses").insert({company_id:companyId,expense_number:form.number||"EXP-"+Date.now(),category:form.category,description:form.description,amount:Number(form.amount),expense_date:form.date||new Date().toISOString().slice(0,10),payment_method:form.method||null,notes:form.note||null});if(r.error)throw r.error;
       } else {
         const clean=lines.filter(x=>x.product_id&&x.quantity!=="");
         if(!clean.length)throw new Error("Ajoutez au moins une ligne valide.");
+        if(page==="returns"){const returnError=validateReturnLines(clean);if(returnError)throw new Error(returnError);}
         if(page==="transfers"){
           const validationError=validateTransferDraft(form.source,form.dest,clean);
           if(validationError)throw new Error(validationError);
