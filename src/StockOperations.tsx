@@ -52,38 +52,38 @@ export default function StockOperations({page,companyId,defaultWarehouseId:assig
       const empty:any={data:[],error:null};
       const transferScope=(query:any)=>warehouseIds.length?query.or("source_warehouse_id.in.("+warehouseIds.join(",")+"),destination_warehouse_id.in.("+warehouseIds.join(",")+")"):query.eq("id","00000000-0000-0000-0000-000000000000");
       if(page==="locations"){
-        const r=warehouseIds.length?await supabase.from("storage_locations").select("*, warehouses(name)").eq("company_id",companyId).in("warehouse_id",warehouseIds).order("warehouse_id").order("code"):empty;
+        const r=warehouseIds.length?await fetchAllRows(supabase.from("storage_locations").select("*, warehouses(name)").eq("company_id",companyId).in("warehouse_id",warehouseIds).order("warehouse_id").order("code").order("id")):empty;
         if(r.error)throw r.error;const locationData=r.data??[];const parentNames=new Map(locationData.map((x:any)=>[x.id,x.name]));setRows(locationData.map((x:any)=>({...x,parent:{name:parentNames.get(x.parent_id)||null}})));
       } else if(page==="lots"){
         const [r,loc]=warehouseIds.length?await Promise.all([
-          supabase.from("stock_lots").select("*, product:products!stock_lots_product_id_fkey(name,sku), warehouses(name), location:storage_locations!stock_lots_location_id_fkey(name,code), suppliers(name)").eq("company_id",companyId).in("warehouse_id",warehouseIds).order("expiry_date",{ascending:true,nullsFirst:false}).limit(300),
-          supabase.from("storage_locations").select("id,warehouse_id,code,name").eq("company_id",companyId).in("warehouse_id",warehouseIds).eq("is_active",true).order("code")
+          fetchAllRows(supabase.from("stock_lots").select("*, product:products!stock_lots_product_id_fkey(name,sku), warehouses(name), location:storage_locations!stock_lots_location_id_fkey(name,code), suppliers(name)").eq("company_id",companyId).in("warehouse_id",warehouseIds).order("expiry_date",{ascending:true,nullsFirst:false}).order("id")),
+          fetchAllRows(supabase.from("storage_locations").select("id,warehouse_id,code,name").eq("company_id",companyId).in("warehouse_id",warehouseIds).eq("is_active",true).order("code").order("id"))
         ]):[empty,empty];
         if(r.error)throw r.error;if(loc.error)throw loc.error;setRows(r.data??[]);setLocationRows(loc.data??[]);
       } else if(page==="categories"){
-        const r=await supabase.from("product_categories").select("*").eq("company_id",companyId).order("name").limit(200);if(r.error)throw r.error;setRows(r.data??[]);
+        const r=await fetchAllRows(supabase.from("product_categories").select("*").eq("company_id",companyId).order("name").order("id"));if(r.error)throw r.error;setRows(r.data??[]);
       } else if(page==="transfers"){
-        const r=warehouseIds.length?await transferScope(supabase.from("stock_transfers").select("*, source:warehouses!stock_transfers_source_warehouse_id_fkey(name), destination:warehouses!stock_transfers_destination_warehouse_id_fkey(name), stock_transfer_items(id,product_id,quantity,received_quantity,products:products!stock_transfer_items_company_product_fk(name,sku))").eq("company_id",companyId)).order("created_at",{ascending:false}).limit(100):empty;
+        const r=warehouseIds.length?await fetchAllRows(transferScope(supabase.from("stock_transfers").select("*, source:warehouses!stock_transfers_source_warehouse_id_fkey(name), destination:warehouses!stock_transfers_destination_warehouse_id_fkey(name), stock_transfer_items(id,product_id,quantity,received_quantity,products:products!stock_transfer_items_company_product_fk(name,sku))").eq("company_id",companyId)).order("created_at",{ascending:false}).order("id")):empty;
         if(r.error)throw r.error;setRows(r.data??[]);
       } else if(page==="inventory"){
-        const r=warehouseIds.length?await supabase.from("inventory_counts").select("*, warehouses(name), inventory_count_items!inventory_count_items_company_count_fk(count_id,product_id,expected_quantity,counted_quantity,difference,products:products!inventory_count_items_company_product_fk(name,sku))").eq("company_id",companyId).in("warehouse_id",warehouseIds).order("created_at",{ascending:false}).limit(100):empty;
+        const r=warehouseIds.length?await fetchAllRows(supabase.from("inventory_counts").select("*, warehouses(name), inventory_count_items!inventory_count_items_company_count_fk(count_id,product_id,expected_quantity,counted_quantity,difference,products:products!inventory_count_items_company_product_fk(name,sku))").eq("company_id",companyId).in("warehouse_id",warehouseIds).order("created_at",{ascending:false}).order("id")):empty;
         if(r.error)throw r.error;setRows(r.data??[]);
       } else if(page==="returns"){
-        const r=warehouseIds.length?await supabase.from("stock_returns").select("*, warehouses(name), customers(name), suppliers(name)").eq("company_id",companyId).in("warehouse_id",warehouseIds).order("created_at",{ascending:false}).limit(100):empty;
+        const r=warehouseIds.length?await fetchAllRows(supabase.from("stock_returns").select("*, warehouses(name), customers(name), suppliers(name)").eq("company_id",companyId).in("warehouse_id",warehouseIds).order("created_at",{ascending:false}).order("id")):empty;
         if(r.error)throw r.error;setRows(r.data??[]);
       } else if(page==="payments"){
         let q:any=supabase.from("payment_transactions").select("*, sales(invoice_number), purchase_orders(order_number)").eq("company_id",companyId);
         if(!isAdmin){const filters=[currentUserId?"created_by.eq."+currentUserId:"created_by.eq.00000000-0000-0000-0000-000000000000"];const saleIds=sales.map((x:any)=>x.id).filter(Boolean);const poIds=purchases.map((x:any)=>x.id).filter(Boolean);if(saleIds.length)filters.push("sale_id.in.("+saleIds.join(",")+")");if(poIds.length)filters.push("purchase_order_id.in.("+poIds.join(",")+")");q=q.or(filters.join(","));}
-        const r=await q.order("transaction_date",{ascending:false}).limit(200);if(r.error)throw r.error;setRows(r.data??[]);
+        const r=await fetchAllRows(q.order("transaction_date",{ascending:false}).order("id"));if(r.error)throw r.error;setRows(r.data??[]);
       } else if(page==="expenses"){
         let q:any=supabase.from("expenses").select("*").eq("company_id",companyId);
         if(!isAdmin)q=q.eq("created_by",currentUserId||"00000000-0000-0000-0000-000000000000");
-        const r=await q.order("expense_date",{ascending:false}).limit(200);if(r.error)throw r.error;setRows(r.data??[]);
+        const r=await fetchAllRows(q.order("expense_date",{ascending:false}).order("id"));if(r.error)throw r.error;setRows(r.data??[]);
       } else {
         const [b,m,tr]=warehouseIds.length?await Promise.all([
           fetchAllRows(supabase.from("stock_balances").select("product_id,warehouse_id,quantity_on_hand").eq("company_id",companyId).in("warehouse_id",warehouseIds).order("product_id").order("warehouse_id")),
           fetchAllRows(supabase.from("stock_movements").select("movement_type,quantity,created_at").eq("company_id",companyId).in("warehouse_id",warehouseIds).gte("created_at",start+"T00:00:00").lte("created_at",end+"T23:59:59").order("created_at",{ascending:false}).order("id")),
-          transferScope(supabase.from("stock_transfers").select("status").eq("company_id",companyId)).gte("transfer_date",start).lte("transfer_date",end).limit(300)
+          fetchAllRows(transferScope(supabase.from("stock_transfers").select("status").eq("company_id",companyId)).gte("transfer_date",start).lte("transfer_date",end).order("transfer_date").order("id"))
         ]):[empty,empty,empty];
         for(const x of [b,m,tr])if(x.error)throw x.error;setReport({balances:b.data??[],movements:m.data??[],transfers:tr.data??[]});
       }
