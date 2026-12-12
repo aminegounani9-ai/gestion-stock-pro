@@ -13,7 +13,7 @@
 :root[data-theme=dark] .app-shell :is(.secondary-btn,.icon-btn){background:var(--gsp-surface-muted);border-color:var(--gsp-border);color:var(--gsp-text)}
 .app-shell{min-width:0}
 .app-shell>.sidebar{position:fixed!important;z-index:90!important;inset-block:12px!important;inset-inline-start:12px!important;width:min(292px,calc(100vw - 24px))!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;border:1px solid #94a3b830!important;border-radius:22px!important;box-shadow:var(--gsp-shell-shadow)!important;transform:translateX(calc(-100% - 28px));transition:transform 240ms cubic-bezier(.2,.7,.25,1)!important;padding:16px 14px!important;overflow:hidden!important}
-:root[dir=rtl] .app-shell>.sidebar{transform:translateX(calc(100% + 28px))}
+.app-shell[dir=rtl]>.sidebar{transform:translateX(calc(100% + 28px))}
 .app-shell.gsp-sidebar-open>.sidebar{transform:translateX(0)!important}
 .app-shell>.sidebar .sidebar-navigation{overflow-y:auto!important;min-height:0!important}
 .app-shell>.main-area{width:100%;min-width:0}
