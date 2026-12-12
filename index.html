@@ -6,12 +6,11 @@
     <script>
       (function () {
         try {
-          var mode = localStorage.getItem("gsp_theme_mode") || "system";
           var accent = localStorage.getItem("gsp_theme_accent") || "blue";
-          var dark = mode === "dark" || (mode === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-          document.documentElement.dataset.theme = dark ? "dark" : "light";
+          localStorage.setItem("gsp_theme_mode", "light");
+          document.documentElement.dataset.theme = "light";
           document.documentElement.dataset.themeAccent = accent;
-          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+          document.documentElement.style.colorScheme = "light";
         } catch (_) {}
       })();
     </script>
