@@ -27,6 +27,7 @@ import "./v22-visual-consistency.css";
 import "./v23-dark-theme-consistency.css";
 import "./v24-organization-ux.css";
 import "./v25-user-access-ux.css";
+import "./v26-mobile-assistant-polish.css";
 
 const root = document.getElementById("root");
 if (root) {
