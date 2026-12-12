@@ -65,3 +65,35 @@ Le contrôle Supabase Preview des PR est désactivé/non disponible dans la conf
 Les versions V58 à V63 sont fusionnées dans `main`. Le dernier commit a été déployé avec succès dans l’environnement Cloudflare Pages de production. Les contrôles CI et les builds associés sont réussis.
 
 Cette acceptation couvre la livraison technique et le déploiement du périmètre visuel. Elle ne prétend pas remplacer une recette fonctionnelle E2E complète ni une remédiation de sécurité/base de données.
+
+
+## 7. Recette complémentaire V65 — 12 décembre 2026
+
+### Vérifications statiques complémentaires
+
+- Le sélecteur de langue conserve les trois langues `fr`, `en` et `ar`.
+- Le changement de langue met à jour les attributs `lang` et `dir` du document HTML ; l'arabe sélectionne `dir="rtl"`.
+- Le conteneur applicatif porte lui aussi la direction RTL.
+- Les classes `app-shell` et `page-content` ciblées par la feuille `v63-rtl-polish.css` sont présentes dans le rendu React.
+- Les champs e-mail, URL, numériques et dates sont explicitement conservés en LTR dans la couche CSS V63.
+- Le dépôt contient des tests unitaires couvrant notamment les validations commerciales, les mouvements et valorisations de stock, les plages de rapports, l'import/export, la portée des affectations et l'audit des migrations.
+
+### Vérifications CI sur le commit MAIN V64
+
+Le workflow `Build verification` associé au commit `c96fd5980b89a73559b441205729cac8f08689f8` a terminé avec succès :
+- Unit tests : success.
+- Migration filename audit : success.
+- TypeScript validation : success.
+- Production build : success.
+
+Le workflow `GSP deployment monitor` associé au même commit a également terminé avec succès.
+
+### Limites de cette recette
+
+- Le contrôle HTTP externe n'a pas pu être exécuté depuis l'environnement d'audit : la résolution DNS du domaine Cloudflare a échoué depuis ce runner. Cela ne constitue pas un échec du déploiement ; le statut de production est confirmé indépendamment par l'API Cloudflare Pages.
+- Aucun navigateur interactif authentifié n'est disponible dans cette session pour tester les parcours avec un compte réel. Les interactions, droits par rôle, formulaires connectés à Supabase, impressions et scans QR/barcodes ne sont donc pas certifiés par cette recette.
+- La validation RTL est une inspection du code et des sélecteurs, pas une validation visuelle pixel par pixel sur appareil réel.
+
+### Conclusion complémentaire
+
+La livraison technique et le déploiement Cloudflare de MAIN sont confirmés. Le RTL est relié à l'état de langue de l'application et les sélecteurs de V63 correspondent aux conteneurs existants. La recette fonctionnelle interactive et visuelle authentifiée reste à exécuter dans un environnement navigateur avec des comptes de test autorisés.
