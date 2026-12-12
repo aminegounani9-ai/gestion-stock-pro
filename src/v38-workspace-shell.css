@@ -1,0 +1,77 @@
+/* V38 — Global workspace shell refinement.
+   Presentation-only: navigation, company switching, preferences and notifications keep existing behavior. */
+.app-shell .sidebar{background:linear-gradient(180deg,#fff 0%,#fbfcff 100%);border-inline-end:1px solid #e5eaf1}
+.app-shell .brand{min-height:76px;padding:17px 18px;border-bottom:1px solid #edf1f6}
+.app-shell .brand>div,.app-shell .user-mini>div:nth-child(2){min-width:0}
+.app-shell .brand b{color:#172554;font-size:14px;font-weight:850;letter-spacing:-.25px}
+.app-shell .brand small{color:#8190a7;font-size:8px;font-weight:750;letter-spacing:.12em}
+.app-shell .sidebar-navigation{gap:19px;padding:14px 12px 18px}
+.app-shell .nav-group{gap:5px}
+.app-shell .nav-group-title{padding:0 12px 7px;color:#8996aa;font-size:9px;font-weight:850;letter-spacing:.12em}
+.app-shell .sidebar .nav-item{min-height:42px;margin:0;border:1px solid transparent;border-radius:10px;color:#52627b;transition:background .16s ease,border-color .16s ease,color .16s ease}
+.app-shell .sidebar .nav-item:hover{border-color:#e5ebf5;background:#f5f7fb;color:#244b9a}
+.app-shell .sidebar .nav-item.active{border-color:#dce6f8;background:linear-gradient(100deg,#edf3ff,#f5f8ff);color:#244f9b;box-shadow:inset 3px 0 #4169cf}
+.app-shell .sidebar .nav-item.active svg{color:#315eca}
+.app-shell .sidebar-bottom{gap:8px;border-top:1px solid #e9edf4;background:linear-gradient(180deg,#fff,#fbfcff)}
+.app-shell .help-card{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:3px 8px;padding:12px;border:1px solid #e2eaf5;border-radius:12px;background:linear-gradient(135deg,#f5f8ff,#f0f7fb);color:#31527e;text-decoration:none}
+.app-shell .help-card svg{grid-row:span 2;color:#4169cf}
+.app-shell .help-card b{font-size:11px;font-weight:800}
+.app-shell .help-card span{color:#7b8ba2;font-size:9px}
+.app-shell .user-mini{min-width:0;padding:11px 9px 3px;border-top:1px solid #edf1f6}
+.app-shell .user-mini b{overflow:hidden;color:#253a59;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.app-shell .user-mini small{overflow:hidden;color:#8795aa;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.app-shell .main-area{min-width:0}
+.app-shell .topbar{border-bottom:1px solid rgba(225,232,241,.9);background:rgba(255,255,255,.94);box-shadow:0 5px 18px rgba(23,37,84,.025);backdrop-filter:blur(16px)}
+.app-shell .top-company-select,.app-shell .mobile-company-switch{min-height:38px;border:1px solid #e0e7f1;border-radius:10px;background:#fff;color:#344965}
+.app-shell .top-company-select{max-width:220px;padding-inline:10px}
+.app-shell .mobile-company-switch{padding:0 10px}
+.app-shell .mobile-company-switch select{min-width:0;border:0;background:transparent;color:inherit}
+.app-shell .breadcrumbs{min-width:0;color:#8795aa;font-size:10px}
+.app-shell .breadcrumbs b{color:#344965;font-weight:800}
+.app-shell .top-actions{align-items:center;gap:8px}
+.app-shell .top-actions .icon-btn,.app-shell .top-actions .language-trigger{border:1px solid #e5eaf2;border-radius:10px;background:#fff;color:#526782;transition:background .16s ease,border-color .16s ease,color .16s ease}
+.app-shell .top-actions .icon-btn:hover,.app-shell .top-actions .language-trigger:hover{border-color:#cddaf0;background:#f4f7fc;color:#315eca}
+.app-shell .gsp-preference-control{min-height:36px;gap:7px;padding:0 9px;border:1px solid #e5eaf2;border-radius:10px;background:#fff;color:#61728b;font-size:10px}
+.app-shell .gsp-preference-control select{min-width:0;border:0;background:transparent;color:#344965;font-size:10px}
+.app-shell .notification-popover{border:1px solid #e1e8f1;border-radius:15px;box-shadow:0 22px 65px rgba(15,29,57,.2)}
+.app-shell .notification-popover-head{border-bottom:1px solid #edf1f6}
+.app-shell .notification-popover-head b{color:#1e3657;font-size:13px}
+.app-shell .notification-popover-head small,.app-shell .notification-item-copy small{color:#8190a7}
+.app-shell .notification-item-copy b{color:#344965}
+.app-shell .notification-item{border-bottom:1px solid #f0f3f7}
+.app-shell .notification-item:hover{background:#f6f8fc}
+.app-shell .gsp-notification-action{border:1px solid #e1e8f1;border-radius:8px;background:#fff;color:#526782}
+.app-shell .gsp-notification-action:hover:not(:disabled){border-color:#cddaf0;background:#f4f7fc;color:#315eca}
+.app-shell .gsp-notification-action.is-danger{border-color:#f0d9d9;color:#b94c4c}
+.app-shell :is(.demo-session-badge,.demo-tour-trigger,.demo-session-action){border-radius:9px}
+.app-shell :is(button,a,input,select):focus-visible{outline:3px solid rgba(65,105,207,.3);outline-offset:2px}
+:root[data-theme="dark"] .app-shell .sidebar{border-color:#33415b;background:linear-gradient(180deg,#111c32,#101a2d)}
+:root[data-theme="dark"] .app-shell .brand{border-color:#33415b}
+:root[data-theme="dark"] .app-shell .brand b,:root[data-theme="dark"] .app-shell .user-mini b,:root[data-theme="dark"] .app-shell .breadcrumbs b{color:#e8edf7}
+:root[data-theme="dark"] .app-shell .brand small,:root[data-theme="dark"] .app-shell .user-mini small,:root[data-theme="dark"] .app-shell .breadcrumbs{color:#9eacc2}
+:root[data-theme="dark"] .app-shell .nav-group-title{color:#8292aa}
+:root[data-theme="dark"] .app-shell .sidebar .nav-item{color:#b8c5d9}
+:root[data-theme="dark"] .app-shell .sidebar .nav-item:hover{border-color:#40516d;background:#1b2940;color:#e8edf7}
+:root[data-theme="dark"] .app-shell .sidebar .nav-item.active{border-color:#405b87;background:linear-gradient(100deg,#263b5c,#1b2940);color:#e8edf7;box-shadow:inset 3px 0 #7fa3ed}
+:root[data-theme="dark"] .app-shell .sidebar .nav-item.active svg{color:#a9c2f5}
+:root[data-theme="dark"] .app-shell .sidebar-bottom{border-color:#33415b;background:linear-gradient(180deg,#111c32,#101a2d)}
+:root[data-theme="dark"] .app-shell .help-card{border-color:#40516d;background:linear-gradient(135deg,#1b2940,#17243a);color:#dce5f3}
+:root[data-theme="dark"] .app-shell .help-card svg{color:#9bb5f0}
+:root[data-theme="dark"] .app-shell .help-card span{color:#a4b0c5}
+:root[data-theme="dark"] .app-shell .user-mini{border-color:#33415b}
+:root[data-theme="dark"] .app-shell .topbar{border-color:#33415b;background:rgba(17,28,50,.94);box-shadow:0 5px 20px rgba(0,0,0,.16)}
+:root[data-theme="dark"] .app-shell .top-company-select,:root[data-theme="dark"] .app-shell .mobile-company-switch,:root[data-theme="dark"] .app-shell .gsp-preference-control,:root[data-theme="dark"] .app-shell .top-actions .icon-btn,:root[data-theme="dark"] .app-shell .top-actions .language-trigger{border-color:#40516d;background:#1b2940;color:#dce5f3}
+:root[data-theme="dark"] .app-shell .mobile-company-switch select,:root[data-theme="dark"] .app-shell .gsp-preference-control select{color:#e8edf7}
+:root[data-theme="dark"] .app-shell .top-actions .icon-btn:hover,:root[data-theme="dark"] .app-shell .top-actions .language-trigger:hover{border-color:#627fae;background:#263751;color:#fff}
+:root[data-theme="dark"] .app-shell .notification-popover{border-color:#33415b;background:#151f33;color:#e8edf7}
+:root[data-theme="dark"] .app-shell .notification-popover-head{border-color:#33415b}
+:root[data-theme="dark"] .app-shell .notification-popover-head b,:root[data-theme="dark"] .app-shell .notification-item-copy b{color:#e8edf7}
+:root[data-theme="dark"] .app-shell .notification-popover-head small,:root[data-theme="dark"] .app-shell .notification-item-copy small{color:#a4b0c5}
+:root[data-theme="dark"] .app-shell .notification-item{border-color:#33415b}
+:root[data-theme="dark"] .app-shell .notification-item:hover{background:#1b2940}
+:root[data-theme="dark"] .app-shell .gsp-notification-action{border-color:#40516d;background:#202e45;color:#dce5f3}
+:root[data-theme="dark"] .app-shell .gsp-notification-action.is-danger{border-color:#704343;background:#3b2428;color:#f1b7b7}
+:root[data-theme="dark"] .app-shell .notification-empty{color:#a4b0c5}
+@media(max-width:760px){.app-shell .sidebar{border-top:1px solid #e5eaf1;box-shadow:0 -8px 28px rgba(23,37,84,.07)}.app-shell .sidebar-navigation{gap:4px;padding:2px 0}.app-shell .sidebar .nav-item{border:1px solid transparent;min-height:50px}.app-shell .topbar{gap:8px}.app-shell .gsp-preference-control{min-height:34px}.app-shell .notification-popover{border-radius:13px}:root[data-theme="dark"] .app-shell .sidebar{border-color:#33415b;background:#101a2d;box-shadow:0 -8px 28px rgba(0,0,0,.3)}}
+@media(max-width:420px){.app-shell .top-actions{gap:5px}.app-shell .gsp-preference-control{padding-inline:7px}.app-shell .top-company-select{max-width:150px}}
+@media(prefers-reduced-motion:reduce){.app-shell .sidebar .nav-item,.app-shell .top-actions .icon-btn,.app-shell .gsp-preference-control,.app-shell .notification-item{transition:none!important}}
