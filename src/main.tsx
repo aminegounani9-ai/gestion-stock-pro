@@ -52,6 +52,7 @@ import "./v50-sales-customers.css";
 import "./v51-lots-expiry.css";
 import "./v52-reports-analytics.css";
 import "./v53-users-permissions.css";
+import "./v54-settings-organization.css";
 
 const root = document.getElementById("root");
 if (root) {
