@@ -31,6 +31,7 @@ import "./v26-mobile-assistant-polish.css";
 import "./v27-stock-operations-dark.css";
 import "./v28-global-search-import-export.css";
 import "./v29-ai-assistant-polish.css";
+import "./v30-warehouse-floorplan.css";
 
 const root = document.getElementById("root");
 if (root) {
