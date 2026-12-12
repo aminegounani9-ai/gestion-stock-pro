@@ -57,6 +57,7 @@ import "./v55-global-accessibility-responsive.css";
 import "./v59-warehouse-workflows.css";
 import "./v58-finance-operations.css";
 import "./v61-sales-customers.css";
+import "./v62-catalog-products.css";
 import "./v60-purchases-suppliers.css";
 
 const root = document.getElementById("root");
@@ -103,8 +104,6 @@ if (typeof window !== "undefined" && "orientation" in screen) {
     try {
       await orientation.lock("portrait-primary");
     } catch (error) {
-      // Retry on the next user interaction; browser/platform policy may block
-      // an automatic lock during initial page load.
       console.info("Portrait orientation lock will retry after user interaction.", error);
     }
   };
