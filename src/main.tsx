@@ -36,6 +36,7 @@ import "./v31-spare-parts-dashboard.css";
 import "./v32-project-management-dark.css";
 import "./v33-professional-reports.css";
 import "./v34-equipment-dark.css";
+import "./v35-owner-center-dark.css";
 
 const root = document.getElementById("root");
 if (root) {

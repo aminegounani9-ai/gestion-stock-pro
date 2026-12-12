@@ -1,0 +1,212 @@
+/* V35 — Owner control center dark theme and administrative table polish.
+   CSS-only: owner tools, audit data, user state, infrastructure checks and cleanup actions are unchanged. */
+.owner-center {
+  min-width: 0;
+  gap: 20px;
+}
+.owner-center :is(button, input, select, textarea):focus-visible {
+  outline: 3px solid rgba(99, 132, 207, .34);
+  outline-offset: 2px;
+}
+.owner-refresh,
+.owner-export-row button,
+.owner-pagination button,
+.owner-cleanup-actions button,
+.owner-user-actions button {
+  min-height: 38px;
+  touch-action: manipulation;
+}
+.owner-table-wrap { scrollbar-width: thin; }
+.owner-table td { overflow-wrap: anywhere; }
+.owner-table tbody tr { transition: background .14s ease; }
+.owner-user-toolbar input { min-height: 42px; }
+.owner-infra-grid article { min-height: 104px; }
+.owner-warning,
+.owner-alert { line-height: 1.55; }
+.owner-denied { max-width: 680px; margin-inline: auto; }
+:root[data-theme="dark"] .owner-center {
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .owner-center .owner-hero {
+  border: 1px solid #334b70;
+  background: linear-gradient(125deg, #101c36, #1d315e 62%, #284a88);
+  box-shadow: none;
+}
+:root[data-theme="dark"] .owner-center .owner-stats article,
+:root[data-theme="dark"] .owner-center .owner-card,
+:root[data-theme="dark"] .owner-center .owner-infra-grid article,
+:root[data-theme="dark"] .owner-center .owner-denied {
+  border-color: #33415b;
+  background: #151f33;
+  color: #e8edf7;
+  box-shadow: none;
+}
+:root[data-theme="dark"] .owner-center .owner-stats article span,
+:root[data-theme="dark"] .owner-center .owner-card-head p,
+:root[data-theme="dark"] .owner-center .owner-setup-note,
+:root[data-theme="dark"] .owner-center .owner-export-all-label,
+:root[data-theme="dark"] .owner-center .owner-infra-grid article span,
+:root[data-theme="dark"] .owner-center .owner-infra-grid article small,
+:root[data-theme="dark"] .owner-center .owner-infra-foot,
+:root[data-theme="dark"] .owner-center .owner-pagination {
+  color: #a4b0c5;
+}
+:root[data-theme="dark"] .owner-center .owner-stats article strong,
+:root[data-theme="dark"] .owner-center .owner-card-head h2,
+:root[data-theme="dark"] .owner-center .owner-infra-columns h3,
+:root[data-theme="dark"] .owner-center .owner-infra-grid article strong,
+:root[data-theme="dark"] .owner-center .owner-export-row > b {
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .owner-center .owner-count {
+  border: 1px solid #40516d;
+  background: #263751;
+  color: #c8d8f4;
+}
+:root[data-theme="dark"] .owner-center .owner-filters label {
+  color: #bdc9dc;
+}
+:root[data-theme="dark"] .owner-center .owner-filters :is(input, select),
+:root[data-theme="dark"] .owner-center .owner-user-toolbar input {
+  border-color: #40516d;
+  background: #202e45;
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .owner-center .owner-filters :is(input, select)::placeholder,
+:root[data-theme="dark"] .owner-center .owner-user-toolbar input::placeholder {
+  color: #8998b2;
+}
+:root[data-theme="dark"] .owner-center .owner-export-row {
+  border-color: #33415b;
+}
+:root[data-theme="dark"] .owner-center .owner-export-row button,
+:root[data-theme="dark"] .owner-center .owner-pagination button,
+:root[data-theme="dark"] .owner-center .owner-delete-muted {
+  border-color: #40516d;
+  background: #202e45;
+  color: #dce5f3;
+}
+:root[data-theme="dark"] .owner-center .owner-export-row button:hover,
+:root[data-theme="dark"] .owner-center .owner-pagination button:hover {
+  border-color: #627fae;
+  background: #263751;
+  color: #fff;
+}
+:root[data-theme="dark"] .owner-center .owner-export-all {
+  border-color: #315eca !important;
+  background: linear-gradient(135deg, #244d94, #315eca) !important;
+  color: #fff !important;
+}
+:root[data-theme="dark"] .owner-center .owner-table-wrap {
+  border-color: #33415b;
+  background: #151f33;
+}
+:root[data-theme="dark"] .owner-center .owner-table th {
+  border-color: #33415b;
+  background: #1b2940;
+  color: #a4b0c5;
+}
+:root[data-theme="dark"] .owner-center .owner-table td {
+  border-color: #33415b;
+  color: #dce5f3;
+}
+:root[data-theme="dark"] .owner-center .owner-table tbody tr:hover {
+  background: #1b2940;
+}
+:root[data-theme="dark"] .owner-center .owner-id { color: #a4b0c5; }
+:root[data-theme="dark"] .owner-center .owner-action {
+  border: 1px solid #40516d;
+  background: #263751;
+  color: #c8d8f4;
+}
+:root[data-theme="dark"] .owner-center .owner-action.delete,
+:root[data-theme="dark"] .owner-center .owner-user-actions button.is-danger {
+  border-color: #704343;
+  background: #3b2428;
+  color: #f1b7b7;
+}
+:root[data-theme="dark"] .owner-center .owner-action.update {
+  border-color: #70562f;
+  background: #3b3020;
+  color: #f1d09b;
+}
+:root[data-theme="dark"] .owner-center .owner-severity {
+  border: 1px solid #315b49;
+  background: #18382d;
+  color: #b6d7c5;
+}
+:root[data-theme="dark"] .owner-center .owner-severity.failed,
+:root[data-theme="dark"] .owner-center .owner-severity.critical {
+  border-color: #704343;
+  background: #3b2428;
+  color: #f1b7b7;
+}
+:root[data-theme="dark"] .owner-center .owner-severity.building {
+  border-color: #70562f;
+  background: #3b3020;
+  color: #f1d09b;
+}
+:root[data-theme="dark"] .owner-center .owner-alert.error,
+:root[data-theme="dark"] .owner-center .owner-warning,
+:root[data-theme="dark"] .owner-center .owner-delete-danger {
+  border-color: #704343;
+  background: #3b2428;
+  color: #f1b7b7;
+}
+:root[data-theme="dark"] .owner-center .owner-alert.success,
+:root[data-theme="dark"] .owner-center .owner-health-pill.ok {
+  border-color: #315b49;
+  background: #18382d;
+  color: #b6d7c5;
+}
+:root[data-theme="dark"] .owner-center .owner-health-pill.down {
+  border: 1px solid #704343;
+  background: #3b2428;
+  color: #f1b7b7;
+}
+:root[data-theme="dark"] .owner-center .owner-infra {
+  border-color: #33415b;
+}
+:root[data-theme="dark"] .owner-center .owner-infra-foot {
+  border-color: #33415b;
+}
+:root[data-theme="dark"] .owner-center .owner-user-toolbar > span,
+:root[data-theme="dark"] .owner-center .owner-user-email,
+:root[data-theme="dark"] .owner-center .owner-user-membership small {
+  color: #a4b0c5;
+}
+:root[data-theme="dark"] .owner-center .owner-user-membership b { color: #dce5f3; }
+:root[data-theme="dark"] .owner-center .owner-user-state.is-active {
+  border: 1px solid #315b49;
+  background: #18382d;
+  color: #b6d7c5;
+}
+:root[data-theme="dark"] .owner-center .owner-user-state.is-disabled {
+  border: 1px solid #704343;
+  background: #3b2428;
+  color: #f1b7b7;
+}
+:root[data-theme="dark"] .owner-center .owner-user-actions button {
+  border-color: #40516d;
+  background: #202e45;
+  color: #dce5f3;
+}
+:root[data-theme="dark"] .owner-center .owner-user-actions button:hover:not(:disabled) {
+  border-color: #627fae;
+  background: #263751;
+}
+@media (max-width: 760px) {
+  .owner-center { gap: 14px; }
+  .owner-center .owner-card { padding: 15px; }
+  .owner-center .owner-table-wrap { max-width: 100%; }
+  .owner-center .owner-export-row button { min-height: 42px; }
+  .owner-center .owner-cleanup-actions button { min-height: 42px; }
+  .owner-center .owner-user-actions { min-width: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .owner-center .owner-table tbody tr,
+  .owner-center .owner-export-row button,
+  .owner-center .owner-pagination button {
+    transition: none !important;
+  }
+}
