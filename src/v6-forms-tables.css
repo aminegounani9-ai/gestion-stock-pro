@@ -1,0 +1,190 @@
+/*
+ * Gestion Stock Pro — Forms, tables and dialogs refinement V6.
+ * Visual-only layer: existing form state, validation, submission and table data remain unchanged.
+ */
+:root {
+  --gsp-control-height: 44px;
+  --gsp-control-radius: 11px;
+}
+.form-grid {
+  gap: 18px;
+  align-items: start;
+}
+.form-grid > label,
+.ops-fields > label,
+.auth-form > label,
+.setup-card > label {
+  min-width: 0;
+  color: var(--gsp-text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.form-grid input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.form-grid select,
+.form-grid textarea,
+.ops-fields input,
+.ops-fields select,
+.ops-fields textarea,
+.auth-form input,
+.setup-card input,
+.modal-card input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.modal-card select,
+.modal-card textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--gsp-control-height);
+  padding: 10px 13px;
+  border: 1px solid var(--gsp-border);
+  border-radius: var(--gsp-control-radius);
+  background: var(--gsp-surface);
+  color: var(--gsp-text);
+  font: inherit;
+  font-size: 12px;
+  box-shadow: inset 0 1px 1px rgb(23 37 84 / 2%);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+.form-grid textarea,
+.modal-card textarea { min-height: 92px; resize: vertical; }
+.form-grid :is(input,select,textarea):hover,
+.ops-fields :is(input,select,textarea):hover,
+.modal-card :is(input,select,textarea):hover { border-color: color-mix(in srgb, var(--gsp-accent) 32%, var(--gsp-border)); }
+.form-grid :is(input,select,textarea):focus,
+.ops-fields :is(input,select,textarea):focus,
+.auth-form input:focus,
+.setup-card input:focus,
+.modal-card :is(input,select,textarea):focus {
+  outline: 0;
+  border-color: var(--gsp-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gsp-accent) 13%, transparent);
+}
+.form-grid :is(input,select,textarea):disabled,
+.modal-card :is(input,select,textarea):disabled {
+  opacity: .65;
+  cursor: not-allowed;
+  background: var(--gsp-surface-muted);
+}
+.form-grid input::placeholder,
+.form-grid textarea::placeholder,
+.modal-card input::placeholder,
+.modal-card textarea::placeholder { color: var(--gsp-text-muted); opacity: .72; }
+
+.modal-backdrop {
+  padding: clamp(10px, 2.5vw, 28px);
+  background: rgb(10 20 42 / 62%);
+  backdrop-filter: blur(9px);
+}
+.modal-card {
+  width: min(680px, 100%);
+  max-height: min(92dvh, 900px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--gsp-border);
+  border-radius: 20px;
+  background: var(--gsp-surface);
+  color: var(--gsp-text);
+  box-shadow: var(--gsp-shadow-modal);
+}
+.modal-head {
+  position: sticky;
+  top: -1px;
+  z-index: 2;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--gsp-border);
+  background: var(--gsp-surface);
+}
+.modal-head h2 { color: var(--gsp-text); letter-spacing: -.35px; }
+.modal-head p { color: var(--gsp-text-muted); }
+.modal-actions {
+  position: sticky;
+  bottom: -1px;
+  z-index: 2;
+  margin-top: 18px;
+  padding: 14px 0 2px;
+  border-top: 1px solid var(--gsp-border);
+  background: var(--gsp-surface);
+}
+.modal-actions button { min-height: 43px; border-radius: 11px; }
+
+.table-wrap {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--gsp-border);
+  border-radius: 15px;
+  background: var(--gsp-surface);
+  box-shadow: var(--gsp-shadow-card);
+  scrollbar-color: color-mix(in srgb, var(--gsp-text-muted) 35%, transparent) transparent;
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--gsp-text);
+  font-variant-numeric: tabular-nums;
+}
+.table-wrap th {
+  padding: 14px 15px;
+  border-bottom: 1px solid var(--gsp-border);
+  background: var(--gsp-surface-muted);
+  color: var(--gsp-text-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .045em;
+  text-align: start;
+  white-space: nowrap;
+}
+.table-wrap td {
+  padding: 13px 15px;
+  border-bottom: 1px solid color-mix(in srgb, var(--gsp-border) 72%, transparent);
+  color: var(--gsp-text);
+  font-size: 11px;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+.table-wrap tbody tr:last-child td { border-bottom: 0; }
+.table-wrap tbody tr { transition: background-color 130ms ease; }
+.table-wrap tbody tr:nth-child(even) { background: color-mix(in srgb, var(--gsp-surface-muted) 48%, transparent); }
+.table-wrap tbody tr:hover { background: var(--gsp-accent-soft); }
+.table-wrap td small { color: var(--gsp-text-muted); }
+.table-wrap :is(button,a) { border-radius: 9px; }
+
+:root[data-theme="dark"] .form-grid input,
+:root[data-theme="dark"] .form-grid select,
+:root[data-theme="dark"] .form-grid textarea,
+:root[data-theme="dark"] .ops-fields input,
+:root[data-theme="dark"] .ops-fields select,
+:root[data-theme="dark"] .ops-fields textarea,
+:root[data-theme="dark"] .auth-form input,
+:root[data-theme="dark"] .setup-card input,
+:root[data-theme="dark"] .modal-card input,
+:root[data-theme="dark"] .modal-card select,
+:root[data-theme="dark"] .modal-card textarea {
+  background: var(--gsp-surface-muted);
+  color: var(--gsp-text);
+  border-color: var(--gsp-border);
+}
+:root[data-theme="dark"] .modal-head,
+:root[data-theme="dark"] .modal-actions { background: var(--gsp-surface); border-color: var(--gsp-border); }
+:root[data-theme="dark"] .table-wrap { background: var(--gsp-surface); border-color: var(--gsp-border); }
+:root[data-theme="dark"] .table-wrap th { background: var(--gsp-surface-muted); color: var(--gsp-text-muted); }
+:root[data-theme="dark"] .table-wrap td { color: var(--gsp-text); border-color: var(--gsp-border); }
+:root[data-theme="dark"] .table-wrap tbody tr:nth-child(even) { background: color-mix(in srgb, var(--gsp-surface-muted) 60%, transparent); }
+:root[data-theme="dark"] .table-wrap tbody tr:hover { background: var(--gsp-accent-soft); }
+
+@media (max-width: 760px) {
+  .form-grid { gap: 13px; }
+  .modal-card { width: 100%; max-height: calc(100dvh - 16px); border-radius: 17px; }
+  .modal-head { padding-bottom: 12px; }
+  .table-wrap { border-radius: 12px; }
+  .table-wrap th { padding: 11px 10px; font-size: 9px; }
+  .table-wrap td { padding: 11px 10px; font-size: 10px; }
+}
+@media (max-width: 420px) {
+  .modal-backdrop { padding: 7px; place-items: end center; }
+  .modal-card { max-height: calc(100dvh - 12px); border-radius: 16px 16px 10px 10px; }
+  .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .modal-actions button { min-height: 44px; padding-inline: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .form-grid *, .modal-card *, .table-wrap * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
