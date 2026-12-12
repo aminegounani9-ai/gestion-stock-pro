@@ -1,0 +1,42 @@
+/* V62 — Product catalogue and category surfaces. Presentation only. */
+.page-content:has(.product-filters)>.panel{border-radius:17px;box-shadow:0 8px 28px rgba(24,39,75,.045)}
+.page-content:has(.product-filters)>.panel .panel-head{padding:19px 21px;gap:18px}
+.page-content:has(.product-filters)>.panel .panel-head h3{font-size:1rem;font-weight:800;letter-spacing:-.025em}
+.page-content:has(.product-filters)>.panel .panel-head p{font-size:.74rem;font-weight:600}
+.product-filters{gap:9px}
+.product-filters>select,.product-filters .table-search{height:39px;border-radius:10px;font-size:.76rem}
+.product-filters>select{padding-inline:12px}
+.product-filters .table-search{width:min(300px,100%);padding-inline:11px}
+.product-filters .table-search input{font-size:.76rem}
+.page-content:has(.product-filters) table{min-width:790px}
+.page-content:has(.product-filters) thead th{height:45px;padding:13px 14px;font-size:.67rem;letter-spacing:.065em}
+.page-content:has(.product-filters) tbody td{padding:14px;font-size:.78rem;line-height:1.4}
+.page-content:has(.product-filters) .product-cell{gap:12px}
+.page-content:has(.product-filters) .product-thumb{width:42px;height:42px;flex-basis:42px;border-radius:12px}
+.page-content:has(.product-filters) .product-cell b{font-size:.8rem;max-width:300px}
+.page-content:has(.product-filters) .product-cell small{font-size:.69rem}
+.page-content:has(.product-filters) .sku{padding:5px 8px;border-radius:7px;font-size:.68rem}
+.page-content:has(.product-filters) .status-pill{min-height:25px;padding:5px 9px;font-size:.68rem;font-weight:800}
+.page-content:has(.product-filters) .member-actions{gap:6px}
+.page-content:has(.product-filters) .member-actions .ops-icon-btn{width:35px;height:35px;border-radius:10px}
+.modal-card:has(.form-grid) .form-grid label{font-size:.75rem;font-weight:700}
+.modal-card:has(.form-grid) .form-grid input:not([type=checkbox]),.modal-card:has(.form-grid) .form-grid select{min-height:43px;border-radius:10px;font-size:.82rem}
+.modal-card:has(.form-grid) .check-field{min-height:46px;border-radius:10px;font-size:.78rem}
+@media(max-width:760px){
+ .page-content:has(.product-filters)>.panel .panel-head{padding:15px;gap:13px}
+ .product-filters{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+ .product-filters>select,.product-filters .table-search{width:100%;max-width:none}
+ .page-content:has(.product-filters) table{min-width:790px}
+ .page-content:has(.product-filters) tbody td{padding:12px 10px}
+ .modal-card:has(.form-grid) .form-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .modal-card:has(.form-grid) .form-grid .span-2{grid-column:1/-1}
+}
+@media(max-width:390px){
+ .page-content:has(.product-filters) .product-cell b{max-width:170px}
+}
+@media(prefers-reduced-motion:reduce){
+ .page-content:has(.product-filters) tbody tr{transition:none!important}
+}
+:root[data-theme=dark] .page-content:has(.product-filters)>.panel{box-shadow:none}
+:root[data-theme=dark] .page-content:has(.product-filters) .product-thumb{background:rgba(99,136,220,.13);border-color:rgba(99,136,220,.2)}
+:root[data-theme=dark] .modal-card:has(.form-grid) .form-grid input:not([type=checkbox]),:root[data-theme=dark] .modal-card:has(.form-grid) .form-grid select{background:var(--gsp-color-surface,#151e2d);color:var(--gsp-color-content,#e7edf7)}
