@@ -1,0 +1,199 @@
+/* V29 — AI assistant theme, accessibility and compact viewport polish.
+   CSS-only; conversation, speech and AI service behavior remain unchanged. */
+.stock-ai-fab {
+  width: 62px;
+  height: 62px;
+  min-width: 48px;
+  min-height: 48px;
+  box-shadow: 0 12px 32px rgba(36, 72, 184, .28), 0 0 0 5px rgba(49, 87, 200, .07);
+}
+.stock-ai-panel {
+  width: min(420px, calc(100vw - 32px));
+  border-color: #dce5f0;
+  box-shadow: 0 26px 84px rgba(17, 38, 75, .24);
+}
+.stock-ai-head { min-height: 78px; }
+.stock-ai-head-action,
+.stock-ai-tool,
+.stock-ai-send,
+.stock-ai-speak {
+  min-width: 40px;
+  min-height: 40px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.stock-ai-head-action {
+  width: 40px;
+  height: 40px;
+}
+.stock-ai-message { max-width: 96%; }
+.stock-ai-bubble {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.stock-ai-welcome {
+  border-color: #e0e8f2;
+  box-shadow: 0 4px 14px rgba(29, 49, 80, .045);
+}
+.stock-ai-welcome p { font-size: 12px; }
+.stock-ai-controls {
+  align-items: flex-end;
+  padding: 12px 13px 8px;
+}
+.stock-ai-controls textarea {
+  min-height: 42px;
+  max-height: 120px;
+  font-size: 12px;
+}
+.stock-ai-tool,
+.stock-ai-send {
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+}
+.stock-ai-error {
+  border: 1px solid #f1d1cf;
+  line-height: 1.6;
+}
+.stock-ai-panel :is(button, textarea):focus-visible {
+  outline: 3px solid rgba(75, 112, 207, .32);
+  outline-offset: 2px;
+}
+.stock-ai-messages {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+@media (max-width: 760px) {
+  .stock-ai-fab {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    width: 56px;
+    height: 56px;
+  }
+  [dir="rtl"] .stock-ai-fab {
+    right: auto;
+    left: max(14px, env(safe-area-inset-left));
+  }
+  .stock-ai-panel {
+    right: 10px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    width: calc(100vw - 20px);
+    height: min(680px, calc(100dvh - 104px - env(safe-area-inset-bottom)));
+    min-height: min(420px, calc(100dvh - 104px));
+    max-height: calc(100dvh - 96px - env(safe-area-inset-bottom));
+    border-radius: 18px;
+  }
+  [dir="rtl"] .stock-ai-panel {
+    right: auto;
+    left: 10px;
+  }
+  .stock-ai-head { padding-inline: 13px; }
+  .stock-ai-messages { padding: 14px 12px; }
+  .stock-ai-controls { gap: 6px; padding-inline: 10px; }
+  .stock-ai-hint { padding-bottom: max(9px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 420px) {
+  .stock-ai-panel {
+    right: 7px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    width: calc(100vw - 14px);
+    height: calc(100dvh - 88px - env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 88px - env(safe-area-inset-bottom));
+    min-height: 340px;
+    border-radius: 15px;
+  }
+  [dir="rtl"] .stock-ai-panel { right: auto; left: 7px; }
+  .stock-ai-head { height: 68px; flex-basis: 68px; }
+  .stock-ai-head-copy b { font-size: 13px; }
+  .stock-ai-head-copy span { font-size: 9px; }
+  .stock-ai-message { max-width: 100%; }
+  .stock-ai-bubble { padding: 9px 10px; font-size: 11px; }
+  .stock-ai-controls textarea { font-size: 11px; }
+}
+:root[data-theme="dark"] .stock-ai-panel {
+  border-color: #33415b;
+  background: #111c32;
+  box-shadow: 0 26px 84px rgba(0, 0, 0, .42);
+}
+:root[data-theme="dark"] .stock-ai-head {
+  background: linear-gradient(115deg, #101c36, #1d315e 68%, #284aa5);
+}
+:root[data-theme="dark"] .stock-ai-messages { background: #111c32; }
+:root[data-theme="dark"] .stock-ai-welcome {
+  border-color: #33415b;
+  background: #1b2940;
+  box-shadow: none;
+}
+:root[data-theme="dark"] .stock-ai-welcome > b { color: #e8edf7; }
+:root[data-theme="dark"] .stock-ai-welcome p { color: #bdc9dc; }
+:root[data-theme="dark"] .stock-ai-welcome small { color: #8998b2; }
+:root[data-theme="dark"] .stock-ai-welcome-icon {
+  background: #263b5b;
+  color: #c8d8f4;
+}
+:root[data-theme="dark"] .stock-ai-message-avatar {
+  border: 1px solid #40516d;
+  background: #263751;
+  color: #c8d8f4;
+}
+:root[data-theme="dark"] .stock-ai-message:not(.user) .stock-ai-bubble {
+  border-color: #33415b;
+  background: #1b2940;
+  color: #dce5f3;
+}
+:root[data-theme="dark"] .stock-ai-message.user .stock-ai-bubble {
+  border-color: #315eca;
+  background: #315eca;
+  color: #fff;
+}
+:root[data-theme="dark"] .stock-ai-speak {
+  background: #263751;
+  color: #c8d8f4;
+}
+:root[data-theme="dark"] .stock-ai-typing { color: #a4b0c5; }
+:root[data-theme="dark"] .stock-ai-typing span { background: #9bb5f0; }
+:root[data-theme="dark"] .stock-ai-error {
+  border-color: #704343;
+  background: #3b2428;
+  color: #f1b7b7;
+}
+:root[data-theme="dark"] .stock-ai-controls,
+:root[data-theme="dark"] .stock-ai-hint {
+  border-color: #33415b;
+  background: #151f33;
+}
+:root[data-theme="dark"] .stock-ai-controls {
+  border-top: 1px solid #33415b;
+}
+:root[data-theme="dark"] .stock-ai-controls textarea {
+  border-color: #40516d;
+  background: #202e45;
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .stock-ai-controls textarea::placeholder { color: #8998b2; }
+:root[data-theme="dark"] .stock-ai-tool {
+  background: #263751;
+  color: #dce5f3;
+}
+:root[data-theme="dark"] .stock-ai-tool.muted { color: #8998b2; }
+:root[data-theme="dark"] .stock-ai-tool.active {
+  background: #3b2428;
+  color: #f1b7b7;
+}
+:root[data-theme="dark"] .stock-ai-send:disabled {
+  background: #33415b;
+  color: #8998b2;
+}
+:root[data-theme="dark"] .stock-ai-hint { color: #8998b2; }
+@media (prefers-reduced-motion: reduce) {
+  .stock-ai-fab,
+  .stock-ai-fab-icon,
+  .stock-ai-fab-pulse,
+  .stock-ai-panel,
+  .stock-ai-typing span,
+  .stock-ai-tool.active {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
