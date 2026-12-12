@@ -1,0 +1,121 @@
+/* V21 — responsive shell hardening
+   Presentation-only safeguards for narrow viewports, safe areas and long content. */
+:root {
+  --gsp-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --gsp-safe-top: env(safe-area-inset-top, 0px);
+}
+html, body, #root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+}
+body {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+.app-shell, .main-area, .page-content, .topbar, .top-actions,
+.panel, .modal-card, .form-grid, .ops-wrap, .ops-form {
+  min-width: 0;
+}
+.page-content, .panel, .modal-card, .empty-state,
+.stat-card, .simple-row, .product-cell {
+  overflow-wrap: anywhere;
+}
+.table-wrap {
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.table-wrap table {
+  max-width: 100%;
+}
+button, input, select, textarea {
+  touch-action: manipulation;
+}
+input, select, textarea {
+  max-width: 100%;
+}
+.modal-backdrop {
+  padding-top: max(12px, var(--gsp-safe-top));
+  padding-bottom: max(12px, var(--gsp-safe-bottom));
+}
+.modal-card {
+  max-height: min(90vh, 900px);
+  max-height: min(90dvh, 900px);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 760px) {
+  .app-shell {
+    min-height: 100dvh;
+    padding-bottom: calc(66px + var(--gsp-safe-bottom));
+  }
+  .sidebar {
+    padding-bottom: calc(5px + var(--gsp-safe-bottom));
+    height: calc(64px + var(--gsp-safe-bottom));
+    min-height: calc(64px + var(--gsp-safe-bottom));
+  }
+  .sidebar nav {
+    min-height: 54px;
+    padding-inline: 2px;
+    scroll-padding-inline: 12px;
+    overscroll-behavior-inline: contain;
+  }
+  .nav-item {
+    min-width: 46px;
+    flex: 0 0 auto;
+  }
+  .main-area {
+    min-height: calc(100dvh - 66px - var(--gsp-safe-bottom));
+  }
+  .page-content {
+    padding-bottom: max(25px, var(--gsp-safe-bottom));
+  }
+  .topbar {
+    padding-top: var(--gsp-safe-top);
+  }
+  .modal-backdrop {
+    place-items: center;
+    padding-inline: max(10px, env(safe-area-inset-left, 0px));
+  }
+  .modal-card {
+    width: 100%;
+    max-height: calc(100dvh - 24px - var(--gsp-safe-top) - var(--gsp-safe-bottom));
+  }
+  .form-grid, .ops-fields {
+    min-width: 0;
+  }
+  .form-grid > *, .ops-fields > * {
+    min-width: 0;
+  }
+}
+@media (max-width: 390px) {
+  .topbar {
+    gap: 8px;
+  }
+  .top-actions {
+    min-width: 0;
+  }
+  .page-heading {
+    min-width: 0;
+  }
+  .page-heading h1 {
+    overflow-wrap: anywhere;
+  }
+  .modal-actions {
+    flex-wrap: wrap;
+  }
+  .modal-actions > * {
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .table-wrap, .sidebar nav {
+    scroll-behavior: auto;
+  }
+}
+@media (forced-colors: active) {
+  .nav-item.active, .primary-btn, .secondary-btn, .modal-card {
+    border: 1px solid ButtonText;
+  }
+}
