@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import AppErrorBoundary from "./AppErrorBoundary";
 import "./styles.css";
+import "./v65-floating-navigation-theme.css";
 import "./v2-foundation.css";
 import "./v3-design.css";
 import "./v4-premium-design.css";
