@@ -42,6 +42,7 @@ import "./v39-auth-onboarding.css";
 import "./v40-control-finance-org-dark.css";
 import "./v41-rtl-mobile-navigation.css";
 import "./v42-error-loading-states.css";
+import "./v44-design-system.css";
 
 const root = document.getElementById("root");
 if (root) {
