@@ -6,30 +6,30 @@
 }
 .stock-operations-shell > .panel {
   overflow: hidden;
-  border: 1px solid var(--v44-outline, #e5ebf3);
+  border: 1px solid var(--gsp-color-outline, #e5ebf3);
   border-radius: 16px;
-  background: var(--v44-surface, #fff);
+  background: var(--gsp-color-surface, #fff);
   box-shadow: 0 4px 16px rgba(24, 45, 76, .035);
 }
 .stock-operations-shell > .panel:first-child {
   padding: clamp(18px, 2.4vw, 26px);
-  background: linear-gradient(135deg, var(--v44-surface, #fff), var(--v44-canvas, #f7f9fc));
+  background: linear-gradient(135deg, var(--gsp-color-surface, #fff), var(--gsp-color-canvas, #f7f9fc));
 }
 .stock-operations-shell .panel-head {
   align-items: center;
   gap: 14px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--v44-outline, #e7edf4);
+  border-bottom: 1px solid var(--gsp-color-outline, #e7edf4);
 }
 .stock-operations-shell .panel-head h3 {
-  color: var(--v44-content, #17243b);
+  color: var(--gsp-color-content, #17243b);
   font-size: 15px;
   font-weight: 760;
   letter-spacing: -.25px;
 }
 .stock-operations-shell .panel-head p {
   margin-top: 4px;
-  color: var(--v44-content-muted, #77859a);
+  color: var(--gsp-color-content-muted, #77859a);
   font-size: 11px;
 }
 .stock-operations-shell .ops-kpis {
@@ -41,20 +41,20 @@
 .stock-operations-shell .ops-kpi {
   min-width: 0;
   padding: 16px;
-  border: 1px solid var(--v44-outline, #e5ebf3);
+  border: 1px solid var(--gsp-color-outline, #e5ebf3);
   border-radius: 13px;
-  background: var(--v44-surface, #fff);
+  background: var(--gsp-color-surface, #fff);
   box-shadow: 0 2px 8px rgba(24,45,76,.025);
 }
 .stock-operations-shell .ops-kpi span {
-  color: var(--v44-content-muted, #77859a);
+  color: var(--gsp-color-content-muted, #77859a);
   font-size: 10px;
   font-weight: 650;
 }
 .stock-operations-shell .ops-kpi strong {
   display: block;
   margin-top: 7px;
-  color: var(--v44-content, #17243b);
+  color: var(--gsp-color-content, #17243b);
   font-size: clamp(19px, 2vw, 25px);
   font-weight: 780;
   font-variant-numeric: tabular-nums;
@@ -67,30 +67,30 @@
 }
 .stock-operations-shell .ops-comparison-row {
   padding: 12px 14px;
-  border: 1px solid var(--v44-outline, #e7edf4);
+  border: 1px solid var(--gsp-color-outline, #e7edf4);
   border-radius: 11px;
-  background: var(--v44-surface, #fff);
+  background: var(--gsp-color-surface, #fff);
 }
 .stock-operations-shell .ops-comparison-track {
   overflow: hidden;
   border-radius: 99px;
-  background: var(--v44-canvas, #eef2f7);
+  background: var(--gsp-color-canvas, #eef2f7);
 }
 .stock-operations-shell .ops-report-note,
 .stock-operations-shell .ops-readonly {
   padding: 10px 13px;
-  border: 1px solid var(--v44-outline, #e5ebf3);
+  border: 1px solid var(--gsp-color-outline, #e5ebf3);
   border-radius: 10px;
-  background: var(--v44-canvas, #f7f9fc);
-  color: var(--v44-content-muted, #77859a);
+  background: var(--gsp-color-canvas, #f7f9fc);
+  color: var(--gsp-color-content-muted, #77859a);
   font-size: 11px;
   line-height: 1.6;
 }
 .stock-operations-shell .table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--v44-outline, #e5ebf3);
+  border: 1px solid var(--gsp-color-outline, #e5ebf3);
   border-radius: 12px;
-  background: var(--v44-surface, #fff);
+  background: var(--gsp-color-surface, #fff);
   scrollbar-width: thin;
 }
 .stock-operations-shell table {
@@ -103,8 +103,8 @@
   top: 0;
   z-index: 1;
   padding: 13px 14px;
-  background: var(--v44-canvas, #f5f8fc);
-  color: var(--v44-content-muted, #718096);
+  background: var(--gsp-color-canvas, #f5f8fc);
+  color: var(--gsp-color-content-muted, #718096);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: .55px;
@@ -113,18 +113,18 @@
 }
 .stock-operations-shell tbody td {
   padding: 13px 14px;
-  border-top: 1px solid var(--v44-outline, #edf1f6);
-  color: var(--v44-content, #34445d);
+  border-top: 1px solid var(--gsp-color-outline, #edf1f6);
+  color: var(--gsp-color-content, #34445d);
   font-size: 11px;
   vertical-align: middle;
 }
 .stock-operations-shell tbody tr { transition: background .14s ease; }
-.stock-operations-shell tbody tr:hover { background: var(--v44-canvas, #f8faff); }
+.stock-operations-shell tbody tr:hover { background: var(--gsp-color-canvas, #f8faff); }
 .stock-operations-shell tbody td small {
   display: block;
   max-width: 280px;
   margin-top: 5px;
-  color: var(--v44-content-muted, #8290a4);
+  color: var(--gsp-color-content-muted, #8290a4);
   line-height: 1.5;
 }
 .stock-operations-shell .status-pill {
@@ -132,10 +132,10 @@
   align-items: center;
   min-height: 24px;
   padding: 4px 9px;
-  border: 1px solid var(--v44-outline, #e5ebf3);
+  border: 1px solid var(--gsp-color-outline, #e5ebf3);
   border-radius: 99px;
-  background: var(--v44-canvas, #f7f9fc);
-  color: var(--v44-content-muted, #64748b);
+  background: var(--gsp-color-canvas, #f7f9fc);
+  color: var(--gsp-color-content-muted, #64748b);
   font-size: 9px;
   font-weight: 750;
   white-space: nowrap;
@@ -157,29 +157,29 @@
 }
 .stock-operations-shell .ops-lines {
   overflow-x: auto;
-  border: 1px solid var(--v44-outline, #e5ebf3);
+  border: 1px solid var(--gsp-color-outline, #e5ebf3);
   border-radius: 12px;
 }
 .stock-operations-shell .ops-lines-head {
-  background: var(--v44-canvas, #f5f8fc);
-  color: var(--v44-content-muted, #718096);
+  background: var(--gsp-color-canvas, #f5f8fc);
+  color: var(--gsp-color-content-muted, #718096);
   font-size: 10px;
   font-weight: 750;
 }
 .stock-operations-shell .ops-line {
-  border-top: 1px solid var(--v44-outline, #edf1f6);
+  border-top: 1px solid var(--gsp-color-outline, #edf1f6);
 }
 .stock-operations-shell .ops-fieldset,
 .stock-operations-shell fieldset {
   min-width: 0;
-  border-color: var(--v44-outline, #e5ebf3);
+  border-color: var(--gsp-color-outline, #e5ebf3);
   border-radius: 12px;
 }
 .stock-operations-shell .ops-fields {
   gap: 14px;
 }
 .stock-operations-shell label {
-  color: var(--v44-content, #34445d);
+  color: var(--gsp-color-content, #34445d);
   font-size: 11px;
   font-weight: 650;
 }
@@ -187,41 +187,41 @@
 .stock-operations-shell select,
 .stock-operations-shell textarea {
   min-height: 40px;
-  border: 1px solid var(--v44-outline, #dce4ee);
+  border: 1px solid var(--gsp-color-outline, #dce4ee);
   border-radius: 9px;
-  background: var(--v44-control, #fff);
-  color: var(--v44-content, #17243b);
+  background: var(--gsp-color-surface, #fff);
+  color: var(--gsp-color-content, #17243b);
   font-size: 12px;
 }
 .stock-operations-shell input:focus,
 .stock-operations-shell select:focus,
 .stock-operations-shell textarea:focus {
-  border-color: var(--v44-brand, #3975d7);
+  border-color: var(--gsp-color-brand, #3975d7);
   box-shadow: 0 0 0 3px rgba(57,117,215,.12);
   outline: none;
 }
 .stock-operations-shell .ops-icon-btn {
   min-width: 32px;
   min-height: 32px;
-  border: 1px solid var(--v44-outline, #e5ebf3);
+  border: 1px solid var(--gsp-color-outline, #e5ebf3);
   border-radius: 8px;
-  background: var(--v44-surface, #fff);
+  background: var(--gsp-color-surface, #fff);
 }
 .stock-operations-shell .ops-empty {
   display: grid;
   min-height: 110px;
   place-items: center;
-  color: var(--v44-content-muted, #8492a6);
+  color: var(--gsp-color-content-muted, #8492a6);
   font-size: 12px;
 }
 .stock-operations-shell .modal-card.ops-form {
   max-width: 900px;
-  border: 1px solid var(--v44-outline, #e5ebf3);
+  border: 1px solid var(--gsp-color-outline, #e5ebf3);
   border-radius: 18px;
   box-shadow: 0 24px 70px rgba(15,30,55,.22);
 }
 .stock-operations-shell .modal-head {
-  border-bottom: 1px solid var(--v44-outline, #e5ebf3);
+  border-bottom: 1px solid var(--gsp-color-outline, #e5ebf3);
 }
 .warehouse-map-module {
   display: grid;
@@ -287,9 +287,9 @@
   gap: 13px;
   min-width: 0;
   padding: 16px;
-  border: 1px solid var(--v44-outline, #e5ebf3);
+  border: 1px solid var(--gsp-color-outline, #e5ebf3);
   border-radius: 13px;
-  background: var(--v44-surface, #fff);
+  background: var(--gsp-color-surface, #fff);
   box-shadow: 0 3px 12px rgba(25,45,75,.035);
 }
 .warehouse-map-module .wm-kpis > div > svg {
@@ -304,11 +304,11 @@
 .warehouse-map-module .wm-kpis span {
   display: grid;
   gap: 4px;
-  color: var(--v44-content-muted, #718096);
+  color: var(--gsp-color-content-muted, #718096);
   font-size: 10px;
 }
 .warehouse-map-module .wm-kpis b {
-  color: var(--v44-content, #17243b);
+  color: var(--gsp-color-content, #17243b);
   font-size: 21px;
   font-weight: 780;
   font-variant-numeric: tabular-nums;
@@ -316,9 +316,9 @@
 .warehouse-map-module .wm-panel {
   overflow: hidden;
   padding: clamp(16px, 2vw, 22px);
-  border: 1px solid var(--v44-outline, #e5ebf3);
+  border: 1px solid var(--gsp-color-outline, #e5ebf3);
   border-radius: 16px;
-  background: var(--v44-surface, #fff);
+  background: var(--gsp-color-surface, #fff);
   box-shadow: 0 4px 16px rgba(25,45,75,.035);
 }
 .warehouse-map-module .wm-toolbar {
@@ -335,21 +335,21 @@
   display: inline-flex;
   gap: 3px;
   padding: 3px;
-  border: 1px solid var(--v44-outline, #e5ebf3);
+  border: 1px solid var(--gsp-color-outline, #e5ebf3);
   border-radius: 10px;
-  background: var(--v44-canvas, #f5f8fc);
+  background: var(--gsp-color-canvas, #f5f8fc);
 }
 .warehouse-map-module .wm-view-switch button {
   min-height: 32px;
   padding: 6px 11px;
   border-radius: 7px;
-  color: var(--v44-content-muted, #718096);
+  color: var(--gsp-color-content-muted, #718096);
   font-size: 10px;
   font-weight: 700;
 }
 .warehouse-map-module .wm-view-switch button.active {
-  background: var(--v44-surface, #fff);
-  color: var(--v44-brand, #2f68c4);
+  background: var(--gsp-color-surface, #fff);
+  color: var(--gsp-color-brand, #2f68c4);
   box-shadow: 0 1px 4px rgba(20,40,70,.12);
 }
 .warehouse-map-module .wm-search {
@@ -359,10 +359,10 @@
   min-height: 42px;
   margin: 15px 0;
   padding: 0 13px;
-  border: 1px solid var(--v44-outline, #e5ebf3);
+  border: 1px solid var(--gsp-color-outline, #e5ebf3);
   border-radius: 10px;
-  background: var(--v44-canvas, #f8faff);
-  color: var(--v44-content-muted, #718096);
+  background: var(--gsp-color-canvas, #f8faff);
+  color: var(--gsp-color-content-muted, #718096);
 }
 .warehouse-map-module .wm-search input {
   width: 100%;
@@ -370,7 +370,7 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--v44-content, #17243b);
+  color: var(--gsp-color-content, #17243b);
   font-size: 12px;
 }
 .warehouse-map-module .wm-tree {
@@ -382,7 +382,7 @@
 .warehouse-map-module .wm-tree-node .wm-tree-node {
   margin-inline-start: 25px;
   padding-inline-start: 12px;
-  border-inline-start: 1px dashed var(--v44-outline, #d9e2ed);
+  border-inline-start: 1px dashed var(--gsp-color-outline, #d9e2ed);
 }
 .warehouse-map-module .wm-location-card {
   display: flex;
@@ -390,9 +390,9 @@
   gap: 11px;
   min-height: 58px;
   padding: 10px 13px;
-  border: 1px solid var(--v44-outline, #e5ebf3);
+  border: 1px solid var(--gsp-color-outline, #e5ebf3);
   border-radius: 11px;
-  background: var(--v44-surface, #fff);
+  background: var(--gsp-color-surface, #fff);
   transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
 }
 .warehouse-map-module .wm-location-card:hover {
@@ -407,8 +407,8 @@
   height: 25px;
   place-items: center;
   border-radius: 7px;
-  background: var(--v44-canvas, #f3f6fa);
-  color: var(--v44-content-muted, #718096);
+  background: var(--gsp-color-canvas, #f3f6fa);
+  color: var(--gsp-color-content-muted, #718096);
 }
 .warehouse-map-module .wm-location-icon {
   display: grid;
@@ -421,12 +421,12 @@
   color: #3268bd;
 }
 .warehouse-map-module .wm-location-copy { display: grid; flex: 1; min-width: 0; gap: 3px; }
-.warehouse-map-module .wm-location-copy b { color: var(--v44-content, #24344d); font-size: 11px; }
-.warehouse-map-module .wm-location-copy small { color: var(--v44-content-muted, #8290a4); font-size: 9px; }
+.warehouse-map-module .wm-location-copy b { color: var(--gsp-color-content, #24344d); font-size: 11px; }
+.warehouse-map-module .wm-location-copy small { color: var(--gsp-color-content-muted, #8290a4); font-size: 9px; }
 .warehouse-map-module .wm-capacity,
 .warehouse-map-module .wm-state {
   flex: 0 0 auto;
-  color: var(--v44-content-muted, #718096);
+  color: var(--gsp-color-content-muted, #718096);
   font-size: 10px;
 }
 .warehouse-map-module .wm-state {
@@ -439,9 +439,9 @@
 .warehouse-map-module .wm-state.inactive { background: #f1f3f6; color: #78869a; }
 .warehouse-map-module .wm-floor-canvas {
   min-height: 520px;
-  border: 1px solid var(--v44-outline, #dce5ef);
+  border: 1px solid var(--gsp-color-outline, #dce5ef);
   border-radius: 14px;
-  background: var(--v44-canvas, #f6f9fd);
+  background: var(--gsp-color-canvas, #f6f9fd);
 }
 .warehouse-map-module .wm-floor-item {
   min-width: 90px;
@@ -470,7 +470,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 13px;
-  color: var(--v44-content-muted, #718096);
+  color: var(--gsp-color-content-muted, #718096);
   font-size: 10px;
 }
 .warehouse-map-module .wm-form {
@@ -478,24 +478,24 @@
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 13px;
   padding: 18px;
-  border: 1px solid var(--v44-outline, #dce5ef);
+  border: 1px solid var(--gsp-color-outline, #dce5ef);
   border-radius: 13px;
-  background: var(--v44-canvas, #f7f9fc);
+  background: var(--gsp-color-canvas, #f7f9fc);
 }
 .warehouse-map-module .wm-form label {
   display: grid;
   gap: 6px;
-  color: var(--v44-content, #34445d);
+  color: var(--gsp-color-content, #34445d);
   font-size: 10px;
   font-weight: 700;
 }
 .warehouse-map-module .wm-form input,
 .warehouse-map-module .wm-form select {
   min-height: 39px;
-  border: 1px solid var(--v44-outline, #dce5ef);
+  border: 1px solid var(--gsp-color-outline, #dce5ef);
   border-radius: 8px;
-  background: var(--v44-control, #fff);
-  color: var(--v44-content, #17243b);
+  background: var(--gsp-color-surface, #fff);
+  color: var(--gsp-color-content, #17243b);
   font-size: 11px;
 }
 .warehouse-map-module .wm-form .wm-notes { grid-column: 1 / -1; }
@@ -520,13 +520,13 @@
   place-items: center;
   align-content: center;
   gap: 9px;
-  border: 1px dashed var(--v44-outline, #dce5ef);
+  border: 1px dashed var(--gsp-color-outline, #dce5ef);
   border-radius: 13px;
-  color: var(--v44-content-muted, #7e8da2);
+  color: var(--gsp-color-content-muted, #7e8da2);
   text-align: center;
 }
 .warehouse-map-module .wm-footnote {
-  color: var(--v44-content-muted, #7e8da2);
+  color: var(--gsp-color-content-muted, #7e8da2);
   font-size: 10px;
   line-height: 1.6;
 }
@@ -537,28 +537,28 @@
 :root[data-theme="dark"] .warehouse-map-module .wm-panel,
 :root[data-theme="dark"] .warehouse-map-module .wm-kpis > div,
 :root[data-theme="dark"] .warehouse-map-module .wm-location-card {
-  background: var(--v44-surface, #17243a);
-  border-color: var(--v44-outline, rgba(148,163,184,.16));
+  background: var(--gsp-color-surface, #17243a);
+  border-color: var(--gsp-color-outline, rgba(148,163,184,.16));
 }
 :root[data-theme="dark"] .stock-operations-shell .panel-head h3,
 :root[data-theme="dark"] .stock-operations-shell .ops-kpi strong,
 :root[data-theme="dark"] .warehouse-map-module .wm-kpis b,
 :root[data-theme="dark"] .warehouse-map-module .wm-location-copy b {
-  color: var(--v44-content, #e7edf8);
+  color: var(--gsp-color-content, #e7edf8);
 }
 :root[data-theme="dark"] .stock-operations-shell thead th,
 :root[data-theme="dark"] .stock-operations-shell .ops-lines-head,
 :root[data-theme="dark"] .warehouse-map-module .wm-search,
 :root[data-theme="dark"] .warehouse-map-module .wm-expand,
 :root[data-theme="dark"] .warehouse-map-module .wm-form {
-  background: var(--v44-canvas, #1d2d46);
+  background: var(--gsp-color-canvas, #1d2d46);
 }
 :root[data-theme="dark"] .stock-operations-shell tbody td,
 :root[data-theme="dark"] .warehouse-map-module .wm-location-copy small {
-  color: var(--v44-content, #c5d1e2);
+  color: var(--gsp-color-content, #c5d1e2);
 }
 :root[data-theme="dark"] .warehouse-map-module .wm-floor-canvas {
-  border-color: var(--v44-outline, rgba(148,163,184,.2));
+  border-color: var(--gsp-color-outline, rgba(148,163,184,.2));
   background: #1b2b43;
 }
 :root[data-theme="dark"] .warehouse-map-module .wm-floor-item {
