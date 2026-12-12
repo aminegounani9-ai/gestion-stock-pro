@@ -1,0 +1,171 @@
+/* V45 — Premium application shell and navigation refinement.
+   Presentation-only layer: preserves existing navigation items, handlers and access rules. */
+:root {
+  --v45-sidebar-width: 272px;
+  --v45-shell-bg: #f4f7fb;
+  --v45-sidebar-bg: #101d38;
+  --v45-sidebar-border: rgba(148, 163, 184, .16);
+  --v45-nav-muted: #a8b6d0;
+  --v45-nav-active: #294b9e;
+  --v45-nav-accent: #8eb5ff;
+}
+.app-shell {
+  min-height: 100dvh;
+  background: var(--v45-shell-bg);
+}
+.sidebar {
+  width: var(--v45-sidebar-width);
+  flex-basis: var(--v45-sidebar-width);
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  padding: 22px 14px 16px;
+  background: linear-gradient(180deg, #13213f 0%, var(--v45-sidebar-bg) 100%);
+  border-inline-end: 1px solid var(--v45-sidebar-border);
+}
+.brand {
+  flex: 0 0 auto;
+  min-height: 62px;
+  padding: 0 9px 18px;
+  gap: 12px;
+}
+.brand-mark {
+  flex: 0 0 42px;
+  box-shadow: 0 7px 20px rgba(49, 87, 200, .28);
+}
+.brand b {
+  font-size: 14px;
+  letter-spacing: -.25px;
+}
+.brand small {
+  font-size: 8px;
+  letter-spacing: 1.25px;
+}
+.sidebar-navigation {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, .28) transparent;
+  padding: 4px 2px 14px;
+}
+.sidebar-navigation::-webkit-scrollbar { width: 5px; }
+.sidebar-navigation::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, .28);
+  border-radius: 8px;
+}
+.nav-group { display: grid; gap: 4px; }
+.nav-group + .nav-group {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--v45-sidebar-border);
+}
+.nav-group-title {
+  padding: 0 12px 9px;
+  color: #8395b8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.35px;
+  line-height: 1.4;
+}
+.sidebar .nav-item {
+  position: relative;
+  min-height: 42px;
+  height: auto;
+  padding: 9px 12px;
+  gap: 11px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--v45-nav-muted);
+  font-size: 11.5px;
+  line-height: 1.35;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+}
+.sidebar .nav-item > svg { flex: 0 0 18px; opacity: .88; }
+.sidebar .nav-item span { min-width: 0; }
+.sidebar .nav-item:hover {
+  color: #fff;
+  background: rgba(148, 173, 220, .10);
+  border-color: rgba(148, 173, 220, .10);
+}
+.sidebar .nav-item.active {
+  color: #fff;
+  background: linear-gradient(100deg, rgba(54, 91, 178, .96), rgba(41, 75, 158, .82));
+  border-color: rgba(142, 181, 255, .20);
+  box-shadow: 0 5px 14px rgba(4, 12, 30, .16), inset 3px 0 var(--v45-nav-accent);
+  font-weight: 700;
+}
+.sidebar .nav-item.active > svg { opacity: 1; color: #dbeafe; }
+.sidebar-bottom {
+  flex: 0 0 auto;
+  padding-top: 8px;
+  background: linear-gradient(180deg, rgba(16,29,56,0), rgba(16,29,56,.98) 12%);
+}
+.sidebar .help-card {
+  margin: 8px 0 10px;
+  border-color: rgba(148, 163, 184, .18);
+  background: rgba(36, 57, 96, .56);
+  border-radius: 12px;
+}
+.sidebar .user-mini {
+  min-height: 54px;
+  border-color: var(--v45-sidebar-border);
+}
+.main-area { min-width: 0; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  min-height: 72px;
+  height: auto;
+  padding: 12px clamp(18px, 2.6vw, 38px);
+  backdrop-filter: saturate(160%) blur(14px);
+  background: rgba(255,255,255,.94);
+}
+.breadcrumbs {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.page-content {
+  width: min(100%, 1680px);
+  padding: clamp(20px, 2.5vw, 36px) clamp(18px, 2.6vw, 38px) 40px;
+}
+@media (min-width: 1500px) {
+  :root { --v45-sidebar-width: 286px; }
+  .sidebar { padding-inline: 16px; }
+}
+@media (max-width: 1100px) {
+  :root { --v45-sidebar-width: 244px; }
+  .topbar { padding-inline: 20px; }
+}
+@media (max-width: 760px) {
+  .sidebar {
+    position: fixed;
+    height: 100dvh;
+    min-height: 0;
+  }
+  .topbar {
+    position: sticky;
+    min-height: 60px;
+    padding: 9px 14px;
+    gap: 10px;
+  }
+  .page-content {
+    padding: 18px 14px 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar .nav-item { transition: none; }
+}
+:root[data-theme="dark"] .topbar {
+  background: rgba(17, 27, 47, .94);
+}
+:root[data-theme="dark"] .sidebar {
+  border-inline-end-color: rgba(148, 163, 184, .12);
+}
