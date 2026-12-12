@@ -62,3 +62,9 @@
 .app-shell .sidebar .nav-item.active{border-color:color-mix(in srgb,var(--gsp-accent) 28%,transparent);box-shadow:inset 3px 0 var(--gsp-accent)}
 .app-shell[dir=rtl] .sidebar .nav-item.active{box-shadow:inset -3px 0 var(--gsp-accent)}
 .app-shell .sidebar .nav-item.active svg{color:var(--gsp-accent)}
+
+@media(max-width:760px){
+  .app-shell>.sidebar .sidebar-navigation .nav-item.active{background:color-mix(in srgb,var(--gsp-accent) 22%,#14243d)!important;border-color:color-mix(in srgb,var(--gsp-accent) 35%,transparent)!important;box-shadow:inset 3px 0 var(--gsp-accent)!important}
+  .app-shell[dir=rtl]>.sidebar .sidebar-navigation .nav-item.active{box-shadow:inset -3px 0 var(--gsp-accent)!important}
+  .app-shell>.sidebar .sidebar-navigation .nav-item.active svg{color:var(--gsp-accent)!important}
+}
