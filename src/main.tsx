@@ -24,6 +24,7 @@ import "./v19-finance-returns.css";
 import "./v20-accessibility-polish.css";
 import "./v21-responsive-shell.css";
 import "./v22-visual-consistency.css";
+import "./v23-dark-theme-consistency.css";
 
 const root = document.getElementById("root");
 if (root) {
