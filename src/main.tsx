@@ -53,6 +53,7 @@ import "./v51-lots-expiry.css";
 import "./v52-reports-analytics.css";
 import "./v53-users-permissions.css";
 import "./v54-settings-organization.css";
+import "./v55-global-accessibility-responsive.css";
 
 const root = document.getElementById("root");
 if (root) {
