@@ -1,0 +1,29 @@
+/* V65 floating shell + semantic theme tokens; presentation only. */
+:root{--gsp-page:#f2f5f9;--gsp-surface:#fbfcfe;--gsp-surface-muted:#eef2f7;--gsp-text:#1d2939;--gsp-text-muted:#66758b;--gsp-border:#dfe6ef;--gsp-accent:#2876c7;--gsp-accent-soft:#e7f2ff;--gsp-shell-shadow:0 22px 70px #0f172a40}
+:root[data-theme=dark]{--gsp-page:#10141c;--gsp-surface:#1d2633;--gsp-surface-muted:#242f3d;--gsp-text:#f1f5f9;--gsp-text-muted:#a0aec0;--gsp-border:#344155;--gsp-accent:#38bdf8;--gsp-accent-soft:#12344a;--gsp-shell-shadow:0 22px 70px #0009;color-scheme:dark}
+:root[data-theme=dark] body,:root[data-theme=dark] .app-shell,:root[data-theme=dark] .main-area{background:var(--gsp-page);color:var(--gsp-text)}
+:root[data-theme=dark] .topbar{background:#171e29f5;border-color:var(--gsp-border)}
+:root[data-theme=dark] .app-shell .panel,:root[data-theme=dark] .app-shell .stat-card,:root[data-theme=dark] .app-shell .settings-card,:root[data-theme=dark] .app-shell .modal-card,:root[data-theme=dark] .app-shell .notification-popover,:root[data-theme=dark] .app-shell .table-wrap{background:var(--gsp-surface);color:var(--gsp-text);border-color:var(--gsp-border)}
+:root[data-theme=dark] .app-shell :is(input,select,textarea),:root[data-theme=dark] .app-shell .global-search,:root[data-theme=dark] .app-shell .table-search{background:var(--gsp-surface-muted);color:var(--gsp-text);border-color:var(--gsp-border);color-scheme:dark}
+:root[data-theme=dark] .app-shell :is(input,select,textarea)::placeholder{color:#a0aec0}
+:root[data-theme=dark] .app-shell .table-wrap :is(th,td){border-color:var(--gsp-border)}
+:root[data-theme=dark] .app-shell .table-wrap th{background:var(--gsp-surface-muted);color:var(--gsp-text-muted)}
+:root[data-theme=dark] .app-shell .table-wrap td,:root[data-theme=dark] .app-shell :is(.page-heading h1,.panel-head h3,.stat-value,.modal-head h2,.breadcrumbs b){color:var(--gsp-text)}
+:root[data-theme=dark] .app-shell :is(.page-heading p,.panel-head p,.eyebrow,.breadcrumbs,.stat-card>span,.stat-card small){color:var(--gsp-text-muted)}
+:root[data-theme=dark] .app-shell :is(.secondary-btn,.icon-btn){background:var(--gsp-surface-muted);border-color:var(--gsp-border);color:var(--gsp-text)}
+.app-shell{min-width:0}
+.app-shell>.sidebar{position:fixed!important;z-index:90!important;inset-block:12px!important;inset-inline-start:12px!important;width:min(292px,calc(100vw - 24px))!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;border:1px solid #94a3b830!important;border-radius:22px!important;box-shadow:var(--gsp-shell-shadow)!important;transform:translateX(calc(-100% - 28px));transition:transform 240ms cubic-bezier(.2,.7,.25,1)!important;padding:16px 14px!important;overflow:hidden!important}
+:root[dir=rtl] .app-shell>.sidebar{transform:translateX(calc(100% + 28px))}
+.app-shell.gsp-sidebar-open>.sidebar{transform:translateX(0)!important}
+.app-shell>.sidebar .sidebar-navigation{overflow-y:auto!important;min-height:0!important}
+.app-shell>.main-area{width:100%;min-width:0}
+.gsp-sidebar-overlay{position:fixed;inset:0;z-index:89;border:0;border-radius:0;background:#080f1c7a;backdrop-filter:blur(3px);animation:gsp-overlay-in 160ms ease-out}
+.gsp-sidebar-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 8px 12px;color:#9aaccb;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.gsp-sidebar-close{display:grid;place-items:center;width:34px;height:34px;border:1px solid #ffffff24;border-radius:10px;background:#ffffff12;color:#eaf1ff;cursor:pointer}
+.gsp-menu-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-height:42px;padding:0 13px;border:1px solid var(--gsp-border);border-radius:12px;background:var(--gsp-surface);color:var(--gsp-text);box-shadow:0 4px 14px #0f172a10;font:700 12px/1 inherit;cursor:pointer;transition:transform 150ms ease,background 150ms ease}
+.gsp-menu-trigger:hover{background:var(--gsp-accent-soft);border-color:var(--gsp-accent);transform:translateY(-1px)}
+.gsp-menu-trigger:focus-visible,.gsp-sidebar-close:focus-visible{outline:2px solid var(--gsp-accent);outline-offset:3px}
+:root[data-theme=dark] .gsp-menu-trigger{background:#1d2633;color:#f1f5f9;border-color:#344155}
+@keyframes gsp-overlay-in{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){.app-shell>.sidebar{inset:8px!important;width:min(340px,calc(100vw - 16px))!important;max-height:calc(100dvh - 16px)!important;border-radius:20px!important}.gsp-menu-trigger{min-width:42px;min-height:42px;padding:0 11px}.topbar{gap:8px!important}}
+@media(prefers-reduced-motion:reduce){.app-shell>.sidebar,.gsp-menu-trigger,.gsp-sidebar-overlay{transition:none!important;animation:none!important}}
