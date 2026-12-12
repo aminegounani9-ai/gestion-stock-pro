@@ -1,0 +1,28 @@
+/* V41 — RTL and mobile navigation indicator correction.
+   Visual-only: navigation targets, active page state and interactions are unchanged. */
+[dir="rtl"] .app-shell .sidebar .nav-item.active {
+  box-shadow: inset -3px 0 #4169cf;
+}
+:root[data-theme="dark"][dir="rtl"] .app-shell .sidebar .nav-item.active {
+  box-shadow: inset -3px 0 #7fa3ed;
+}
+@media (max-width: 760px) {
+  .app-shell .sidebar .nav-item.active,
+  [dir="rtl"] .app-shell .sidebar .nav-item.active,
+  :root[data-theme="dark"] .app-shell .sidebar .nav-item.active,
+  :root[data-theme="dark"][dir="rtl"] .app-shell .sidebar .nav-item.active {
+    box-shadow: inset 0 3px #4169cf;
+  }
+  :root[data-theme="dark"] .app-shell .sidebar .nav-item.active {
+    box-shadow: inset 0 3px #7fa3ed;
+  }
+  .app-shell .sidebar .nav-item.active {
+    border-color: #dce6f8;
+  }
+  :root[data-theme="dark"] .app-shell .sidebar .nav-item.active {
+    border-color: #405b87;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .sidebar .nav-item.active { transition: none !important; }
+}
