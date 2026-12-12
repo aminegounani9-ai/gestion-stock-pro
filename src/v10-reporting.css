@@ -1,0 +1,98 @@
+/*
+ * Gestion Stock Pro — Reporting and import/export presentation V10.
+ * Visual-only refinement. Export/import data handling and report calculations remain unchanged.
+ */
+.app-shell .module-report-toolbar { display:flex; justify-content:flex-end; gap:10px; margin-block:12px 18px; }
+.app-shell .module-report-toolbar .primary-btn { min-height:42px; padding-inline:16px; border-radius:11px; font-weight:750; }
+.app-shell .professional-report-backdrop {
+ position:fixed; inset:0; z-index:1200; display:grid; place-items:center;
+ padding:clamp(10px,3vw,28px); background:rgb(12 22 48 / 58%); backdrop-filter:blur(8px);
+}
+.app-shell .professional-module-report {
+ width:min(1080px,100%); max-height:min(92dvh,980px); overflow:auto;
+ display:grid; gap:18px; padding:clamp(16px,2.4vw,26px);
+ border:1px solid var(--gsp-border); border-radius:20px; background:var(--gsp-surface);
+ color:var(--gsp-text); box-shadow:var(--gsp-shadow-modal);
+}
+.app-shell .professional-report-head {
+ position:sticky; top:-1px; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:14px;
+ padding:4px 0 14px; border-bottom:1px solid var(--gsp-border); background:var(--gsp-surface);
+}
+.app-shell .professional-report-head > div { display:grid; gap:5px; min-width:0; }
+.app-shell .professional-report-head b { color:var(--gsp-text); font-size:15px; }
+.app-shell .professional-report-head small { color:var(--gsp-text-muted); font-size:11px; }
+.app-shell .professional-module-report > .form-grid {
+ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) auto; align-items:end; gap:12px;
+ padding:14px; border:1px solid var(--gsp-border); border-radius:14px; background:var(--gsp-surface-muted);
+}
+.app-shell .professional-module-report > .form-grid label { display:grid; gap:7px; color:var(--gsp-text-muted); font-size:11px; font-weight:750; }
+.app-shell .professional-module-report > .form-grid input {
+ width:100%; min-height:42px; padding:8px 11px; border:1px solid var(--gsp-border); border-radius:10px;
+ background:var(--gsp-surface); color:var(--gsp-text);
+}
+.app-shell .professional-module-report > .form-grid :is(input,button):focus-visible { outline:3px solid color-mix(in srgb,var(--gsp-accent) 22%,transparent); outline-offset:2px; }
+.app-shell .professional-report-kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.app-shell .professional-report-kpis article {
+ display:grid; gap:9px; min-width:0; padding:15px; border:1px solid var(--gsp-border);
+ border-radius:14px; background:var(--gsp-surface); box-shadow:var(--gsp-shadow-card);
+}
+.app-shell .professional-report-kpis small { color:var(--gsp-text-muted); font-size:10px; font-weight:750; }
+.app-shell .professional-report-kpis b { overflow-wrap:anywhere; color:var(--gsp-text); font-size:clamp(15px,2vw,21px); }
+.app-shell .professional-report-table-section { display:grid; gap:10px; min-width:0; }
+.app-shell .professional-report-table-section h3 { margin:0; color:var(--gsp-text); font-size:13px; font-weight:800; }
+.app-shell .professional-report-table-wrap {
+ max-width:100%; overflow:auto; border:1px solid var(--gsp-border); border-radius:12px; background:var(--gsp-surface);
+}
+.app-shell .professional-report-table-wrap table { width:100%; min-width:560px; border-collapse:separate; border-spacing:0; font-size:11px; }
+.app-shell .professional-report-table-wrap th {
+ position:sticky; top:0; z-index:1; padding:11px 12px; background:var(--gsp-surface-muted);
+ color:var(--gsp-text-muted); text-align:start; font-size:10px; font-weight:800; white-space:nowrap;
+}
+.app-shell .professional-report-table-wrap td { padding:10px 12px; border-top:1px solid var(--gsp-border); color:var(--gsp-text); white-space:nowrap; }
+.app-shell .professional-report-table-wrap tr:hover td { background:color-mix(in srgb,var(--gsp-accent-soft) 45%,var(--gsp-surface)); }
+.app-shell .professional-report-table-wrap > small { display:block; padding:10px 12px; color:var(--gsp-text-muted); }
+.app-shell .professional-report-actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; }
+.app-shell .professional-report-actions button { min-height:42px; border-radius:10px; }
+.app-shell .report-error { padding:11px 13px; border:1px solid color-mix(in srgb,var(--gsp-danger) 28%,var(--gsp-border)); border-radius:10px; background:color-mix(in srgb,var(--gsp-danger) 7%,var(--gsp-surface)); color:var(--gsp-danger); }
+.app-shell .excel-modal { width:min(760px,100%); max-height:min(92dvh,900px); overflow:auto; display:grid; gap:17px; }
+.app-shell .excel-modal .modal-head { position:sticky; top:-1px; z-index:2; background:var(--gsp-surface); }
+.app-shell .excel-label { display:grid; gap:8px; color:var(--gsp-text-muted); font-size:11px; font-weight:750; }
+.app-shell .excel-label select { width:100%; min-height:44px; padding:9px 12px; border:1px solid var(--gsp-border); border-radius:10px; background:var(--gsp-surface); color:var(--gsp-text); }
+.app-shell .excel-fields { display:grid; gap:11px; padding:15px; border:1px solid var(--gsp-border); border-radius:13px; background:var(--gsp-surface-muted); }
+.app-shell .excel-fields > b { color:var(--gsp-text); font-size:11px; }
+.app-shell .excel-fields > div { display:flex; flex-wrap:wrap; gap:7px; }
+.app-shell .excel-fields span { padding:6px 9px; border:1px solid var(--gsp-border); border-radius:8px; background:var(--gsp-surface); color:var(--gsp-text-muted); font-size:10px; }
+.app-shell .excel-fields span.required { border-color:color-mix(in srgb,var(--gsp-accent) 34%,var(--gsp-border)); background:var(--gsp-accent-soft); color:var(--gsp-accent); font-weight:800; }
+.app-shell .excel-note { padding:12px 14px; border-inline-start:3px solid var(--gsp-info); border-radius:8px; background:var(--gsp-surface-muted); color:var(--gsp-text-muted); font-size:11px; line-height:1.7; }
+.app-shell .excel-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.app-shell .excel-action-btn { min-width:0; min-height:88px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; padding:12px; border:1px solid var(--gsp-border); border-radius:13px; background:var(--gsp-surface); color:var(--gsp-text); font-size:11px; font-weight:800; transition:border-color 150ms ease,transform 150ms ease,box-shadow 150ms ease; }
+.app-shell .excel-action-btn:hover:not(:disabled) { transform:translateY(-2px); border-color:var(--gsp-accent); box-shadow:var(--gsp-shadow-card); }
+.app-shell .excel-action-btn:disabled { opacity:.55; cursor:not-allowed; }
+.app-shell .excel-template-btn svg { color:var(--gsp-info); }
+.app-shell .excel-export-btn svg { color:var(--gsp-success); }
+.app-shell .excel-import-btn svg { color:var(--gsp-accent); }
+.app-shell .excel-result,.app-shell .excel-errors { display:flex; align-items:flex-start; gap:10px; padding:12px 14px; border:1px solid var(--gsp-border); border-radius:11px; background:var(--gsp-surface-muted); color:var(--gsp-text); font-size:11px; }
+.app-shell .excel-result svg { flex:0 0 auto; color:var(--gsp-success); }
+.app-shell .excel-errors { display:grid; border-color:color-mix(in srgb,var(--gsp-danger) 28%,var(--gsp-border)); }
+.app-shell .excel-errors > div { display:flex; align-items:center; gap:8px; color:var(--gsp-danger); font-weight:800; }
+.app-shell .excel-errors ul { max-height:190px; overflow:auto; margin:0; padding-inline-start:20px; color:var(--gsp-text-muted); line-height:1.7; }
+@media(max-width:680px) {
+ .app-shell .professional-report-backdrop { padding:8px; place-items:end center; }
+ .app-shell .professional-module-report { max-height:94dvh; border-radius:18px 18px 10px 10px; padding:15px; gap:14px; }
+ .app-shell .professional-module-report > .form-grid { grid-template-columns:1fr 1fr; }
+ .app-shell .professional-module-report > .form-grid button { grid-column:1/-1; width:100%; }
+ .app-shell .professional-report-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+ .app-shell .professional-report-kpis article:last-child { grid-column:1/-1; }
+ .app-shell .professional-report-actions { display:grid; grid-template-columns:1fr; }
+ .app-shell .professional-report-actions button { width:100%; }
+ .app-shell .excel-actions { grid-template-columns:1fr; }
+ .app-shell .excel-action-btn { min-height:58px; flex-direction:row; }
+}
+@media(max-width:390px) {
+ .app-shell .professional-module-report > .form-grid { grid-template-columns:1fr; }
+ .app-shell .professional-module-report > .form-grid button { grid-column:auto; }
+ .app-shell .professional-report-kpis { grid-template-columns:1fr 1fr; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .app-shell .excel-action-btn { transition:none !important; }
+}
