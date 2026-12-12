@@ -55,6 +55,7 @@ import "./v53-users-permissions.css";
 import "./v54-settings-organization.css";
 import "./v55-global-accessibility-responsive.css";
 import "./v58-finance-operations.css";
+import "./v60-purchases-suppliers.css";
 
 const root = document.getElementById("root");
 if (root) {
