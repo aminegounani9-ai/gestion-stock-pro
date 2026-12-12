@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Download, FileSpreadsheet, Upload, X, AlertCircle, CheckCircle2 } from "lucide-react";
 import * as XLSX from "xlsx";
 import { fetchAllRows } from "./lib/fetchAllRows.mjs";
+import { parseImportBoolean, validateImportHeadersAndKeys } from "./lib/importExportValidation.mjs";
 import { supabase } from "./lib/supabase";
 
 type Lang = "fr" | "en" | "ar";
@@ -49,7 +50,7 @@ const words = {
 const clean=(v:any)=>v===undefined||v===null||String(v).trim()===""?null:v;
 const fileName=(s:string)=>s.toLowerCase().replace(/[^a-z0-9_-]+/g,"_");
 const boolFields=new Set(["is_active","is_default","track_lots","track_serial_numbers","is_repairable","shelf_life_control"]);
-const parseBoolean=(value:any,field:string)=>{const normalized=String(value).trim().toLowerCase();if(["true","1","yes","oui","vrai"].includes(normalized))return true;if(["false","0","no","non","faux"].includes(normalized))return false;throw new Error("Valeur booléenne invalide: "+field+" ("+value+"). Utilisez true/false.");};
+
 const numericFields=new Set(["purchase_price","sale_price","min_stock","max_stock","reorder_quantity","lead_time_days","weight","volume","shelf_life_months","safety_stock","reorder_point","purchase_pack_quantity","warranty_months" ,"capacity"]);
 const normalize=(v:any)=>String(v??"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\s-]+/g,"_");
 
@@ -110,7 +111,7 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
    const wb=XLSX.read(await file.arrayBuffer(),{type:"array"}),sheet=wb.Sheets.Data||wb.Sheets[wb.SheetNames[0]];if(!sheet)throw new Error("Feuille Data introuvable");
    const raw=XLSX.utils.sheet_to_json<Record<string,any>>(sheet,{defval:"",raw:false});if(!raw.length)throw new Error("Aucune ligne à importer");
    const rows=raw.map(row=>Object.fromEntries(Object.entries(row).map(([k,v])=>[normalize(k),v])));
-   const allowed=new Set(ds.fields.map(f=>f.key));const headers=Object.keys(rows[0]||{});const unknown=headers.filter(h=>!allowed.has(h));if(unknown.length)throw new Error(t.invalid+" : "+unknown.join(", "));const missing=ds.fields.filter(f=>f.required&&!headers.includes(f.key)).map(f=>f.key);if(missing.length)throw new Error("Colonnes obligatoires absentes: "+missing.join(", "));const seenKeys=new Set<string>();for(let i=0;i<rows.length;i++){const keyValue=String(rows[i][ds.key]??"").trim().toLowerCase();if(!keyValue)continue;if(seenKeys.has(keyValue))throw new Error("Clé en double dans le fichier (lignes "+(i+2)+"): "+keyValue);seenKeys.add(keyValue);}
+   validateImportHeadersAndKeys(rows,ds.fields,ds.key,t.invalid);
    const refs=await refsFor();
    const lookup=(table:string,field:string,value:any,parentField?:string,parentValue?:any)=>{
     if(!value)return null;const matches=(refs[table]||[]).filter((x:any)=>String(x[field]??"").trim().toLowerCase()===String(value).trim().toLowerCase()&&(!parentField||!parentValue||x[parentField]===parentValue));
@@ -135,7 +136,7 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
     const r=rows[i],line=i+2;try{
      for(const f of ds.fields)if(f.required&&!value(r,f.key))throw new Error("Champ obligatoire: "+f.key);
      const p:any={company_id:companyId};
-     for(const f of ds.fields){if(["category_name","parent_category","management_code","service_code","site_code","unit_code","unit_codes","equipment_tag","warehouse_code","location_code","parent_code","initial_quantity"].includes(f.key))continue;if(ds.id==="spare_parts"&&!["sku","name","unit","purchase_price","min_stock"].includes(f.key))continue;const v=value(r,f.key);if(v!==null){if(boolFields.has(f.key))p[f.key]=parseBoolean(v,f.key);else if(numericFields.has(f.key)){const n=Number(String(v).replace(",","."));if(!Number.isFinite(n))throw new Error("Valeur numérique invalide: "+f.key);p[f.key]=n;}else p[f.key]=v;}}
+     for(const f of ds.fields){if(["category_name","parent_category","management_code","service_code","site_code","unit_code","unit_codes","equipment_tag","warehouse_code","location_code","parent_code","initial_quantity"].includes(f.key))continue;if(ds.id==="spare_parts"&&!["sku","name","unit","purchase_price","min_stock"].includes(f.key))continue;const v=value(r,f.key);if(v!==null){if(boolFields.has(f.key))p[f.key]=parseImportBoolean(v,f.key);else if(numericFields.has(f.key)){const n=Number(String(v).replace(",","."));if(!Number.isFinite(n))throw new Error("Valeur numérique invalide: "+f.key);p[f.key]=n;}else p[f.key]=v;}}
      let id:string|null=null;
      if(ds.id==="categories"){
       const parent=value(r,"parent_category");if(parent){p.parent_id=lookup("product_categories","name",parent);if(!p.parent_id)throw new Error("Catégorie parente introuvable: "+parent);}
