@@ -1,0 +1,70 @@
+/* V18 — Control Center command workspace refinement.
+   CSS-only: notification, request and procurement workflows remain unchanged. */
+.control-center-module{gap:20px}
+.control-center-module .cc-hero{position:relative;overflow:hidden;min-height:124px;padding:25px 28px;border-color:#dce6f3;background:radial-gradient(circle at 92% 8%,rgba(99,102,241,.11),transparent 34%),linear-gradient(118deg,#fff 0%,#f4f8ff 62%,#eef5ff 100%)}
+.control-center-module .cc-hero:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,#315eca,#6366f1,#0f9d91);opacity:.8}
+.control-center-module .cc-hero-icon{width:54px;height:54px;flex-basis:54px;border-radius:16px;box-shadow:0 9px 22px rgba(49,94,202,.2)}
+.control-center-module .cc-hero h2{letter-spacing:-.55px}
+.control-center-module .cc-hero p{max-width:680px;line-height:1.65}
+.control-center-module .cc-refresh{position:relative;z-index:1;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.control-center-module .cc-refresh:hover:not(:disabled){transform:rotate(22deg);border-color:#a9bee4;background:#f5f8ff}
+.control-center-module .cc-stats{gap:12px}
+.control-center-module .cc-stat{position:relative;min-height:88px;overflow:hidden;border-color:#e3eaf3;box-shadow:0 5px 18px rgba(31,54,88,.045);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.control-center-module .cc-stat:after{content:"";position:absolute;inset:0 0 auto;height:2px;background:currentColor;opacity:.22}
+.control-center-module .cc-stat:hover{transform:translateY(-2px);border-color:#c7d7ee;box-shadow:0 10px 22px rgba(31,54,88,.09)}
+.control-center-module .cc-stat small{font-weight:700;line-height:1.45}
+.control-center-module .cc-stat b{font-size:25px;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.control-center-module .cc-panel{min-width:0;border:1px solid #e5ebf3;border-radius:16px;box-shadow:0 7px 22px rgba(31,54,88,.045)}
+.control-center-module .cc-panel>.panel-head{gap:12px;padding-bottom:13px;border-bottom:1px solid #edf1f6}
+.control-center-module .cc-panel .panel-head h3{color:#263e5f;letter-spacing:-.15px}
+.control-center-module .cc-panel .panel-head p{line-height:1.5}
+.control-center-module .cc-notice{min-width:0;gap:12px;padding:13px 5px;border-bottom-color:#edf1f6}
+.control-center-module .cc-notice:last-child,.control-center-module .cc-queue-row:last-child{border-bottom:0}
+.control-center-module .cc-notice.unread{border:1px solid #e3ebfa;margin:5px -7px;padding:12px;border-radius:11px;background:linear-gradient(100deg,#f1f6ff,#fbfdff)}
+.control-center-module .cc-notice-icon{width:35px;height:35px;flex-basis:35px;border:1px solid #e2eaf6}
+.control-center-module .cc-notice-copy{gap:5px;min-height:40px;cursor:pointer}
+.control-center-module .cc-notice-copy b{font-size:11px;line-height:1.5}
+.control-center-module .cc-notice-copy small{line-height:1.55}
+.control-center-module .cc-notice-copy time{font-variant-numeric:tabular-nums}
+.control-center-module .cc-read{width:32px;height:32px;flex:0 0 32px;border-radius:9px;transition:background .15s ease,transform .15s ease}
+.control-center-module .cc-read:hover{transform:scale(1.06);background:#eaf7ef}
+.control-center-module .cc-queue-row{min-width:0;gap:12px;padding:13px 5px;border-bottom-color:#edf1f6;border-radius:9px;transition:background .14s ease}
+.control-center-module button.cc-queue-row:hover{background:#f6f9fe}
+.control-center-module .cc-queue-row b{font-size:11px;line-height:1.5}
+.control-center-module .cc-queue-row small{line-height:1.5;overflow-wrap:anywhere}
+.control-center-module .cc-queue-row time{flex:0 0 auto;font-variant-numeric:tabular-nums}
+.control-center-module .cc-priority{min-width:72px;padding:6px 8px;border:1px solid rgba(100,116,139,.1);letter-spacing:.15px}
+.control-center-module .cc-empty{min-height:130px;border:1px dashed #dce5f0;border-radius:12px;background:#fafcff;line-height:1.6}
+.control-center-module .cc-error{border:1px solid #f3d5d5;line-height:1.55}
+.control-center-module .cc-footnote{padding:10px 12px;border:1px solid #e8edf4;border-radius:10px;background:#fafbfd;line-height:1.6}
+.control-center-module :is(button,a):focus-visible{outline:3px solid rgba(66,112,207,.3);outline-offset:3px}
+@media(max-width:1100px){
+ .control-center-module .cc-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ .control-center-module{gap:14px}
+ .control-center-module .cc-hero{align-items:flex-start;gap:12px;padding:18px 15px}
+ .control-center-module .cc-hero-icon{width:43px;height:43px;flex-basis:43px;border-radius:13px}
+ .control-center-module .cc-hero h2{font-size:19px}
+ .control-center-module .cc-hero p{font-size:11px}
+ .control-center-module .cc-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .control-center-module .cc-stat{grid-template-columns:32px minmax(0,1fr);column-gap:8px;min-height:78px;padding:10px}
+ .control-center-module .cc-stat>span{width:31px;height:31px}
+ .control-center-module .cc-stat b{font-size:21px}
+ .control-center-module .cc-panel{padding:13px!important}
+ .control-center-module .cc-panel>.panel-head{align-items:flex-start;flex-wrap:wrap}
+ .control-center-module .cc-notice{align-items:flex-start}
+ .control-center-module .cc-queue-row{flex-wrap:wrap;gap:7px}
+ .control-center-module .cc-queue-row>span:nth-child(2){flex-basis:calc(100% - 90px)}
+ .control-center-module .cc-queue-row time{margin-inline-start:auto}
+}
+@media(max-width:390px){
+ .control-center-module .cc-stats{grid-template-columns:minmax(0,1fr)}
+ .control-center-module .cc-hero{padding:15px 12px}
+ .control-center-module .cc-hero-icon{display:none}
+ .control-center-module .cc-queue-row time{width:100%;margin-inline-start:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .control-center-module .cc-stat,.control-center-module .cc-refresh,.control-center-module .cc-read,.control-center-module .cc-queue-row{transition:none}
+ .control-center-module .cc-stat:hover,.control-center-module .cc-refresh:hover:not(:disabled),.control-center-module .cc-read:hover{transform:none}
+}
