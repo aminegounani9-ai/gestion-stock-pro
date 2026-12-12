@@ -47,6 +47,7 @@ import "./v45-layout-navigation.css";
 import "./v46-dashboard.css";
 import "./v47-stock-warehouse.css";
 import "./v48-catalog-products.css";
+import "./v49-purchases-suppliers.css";
 
 const root = document.getElementById("root");
 if (root) {
