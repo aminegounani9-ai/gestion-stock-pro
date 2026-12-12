@@ -1,0 +1,121 @@
+/*
+ * Gestion Stock Pro — Product directory and warehouse UX V11.
+ * Presentation-only layer. Existing search, filters, inventory, permissions and persistence are untouched.
+ */
+.app-shell .product-filters { gap:10px; align-items:center; }
+.app-shell .product-filters > select,
+.app-shell .product-filters .table-search {
+ min-height:42px; border:1px solid var(--gsp-border); border-radius:11px;
+ background:var(--gsp-surface); color:var(--gsp-text);
+}
+.app-shell .product-filters > select { padding:0 13px; font-size:11px; font-weight:700; }
+.app-shell .product-filters .table-search { min-width:min(260px,100%); padding-inline:12px; }
+.app-shell .product-filters .table-search input { min-height:40px; color:var(--gsp-text); font-size:12px; }
+.app-shell .product-filters :is(select,input):focus-visible {
+ outline:0; border-color:var(--gsp-accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--gsp-accent) 14%,transparent);
+}
+.app-shell .product-cell { min-width:190px; gap:11px; }
+.app-shell .product-cell > div { min-width:0; display:grid; gap:4px; }
+.app-shell .product-cell b { color:var(--gsp-text); font-size:12px; font-weight:750; white-space:normal; }
+.app-shell .product-cell small { color:var(--gsp-text-muted); font-size:10px; overflow-wrap:anywhere; }
+.app-shell .product-thumb {
+ width:38px; height:38px; flex:0 0 38px; border:1px solid color-mix(in srgb,var(--gsp-accent) 12%,var(--gsp-border));
+ border-radius:11px; background:var(--gsp-accent-soft); color:var(--gsp-accent);
+}
+.app-shell .sku { border:1px solid var(--gsp-border); border-radius:7px; background:var(--gsp-surface-muted); color:var(--gsp-text-muted); font-weight:750; }
+.app-shell .simple-list { gap:0; }
+.app-shell .simple-row {
+ min-width:0; min-height:66px; gap:12px; padding:12px 8px;
+ border-bottom:1px solid var(--gsp-border); border-radius:9px;
+ transition:background-color 150ms ease,border-color 150ms ease;
+}
+.app-shell .simple-row:hover { background:color-mix(in srgb,var(--gsp-accent-soft) 38%,var(--gsp-surface)); }
+.app-shell .simple-row > div { min-width:0; }
+.app-shell .simple-row b { color:var(--gsp-text); font-size:12px; font-weight:750; overflow-wrap:anywhere; }
+.app-shell .simple-row small { color:var(--gsp-text-muted); font-size:10px; overflow-wrap:anywhere; }
+.app-shell .simple-row .list-icon {
+ width:38px; height:38px; flex:0 0 38px; border:1px solid var(--gsp-border);
+ border-radius:11px; background:var(--gsp-accent-soft); color:var(--gsp-accent);
+}
+.app-shell .simple-row .status-pill { flex:0 0 auto; }
+.app-shell .warehouse-map-module { min-width:0; gap:18px; }
+.app-shell .wm-hero {
+ border:1px solid var(--gsp-border); border-radius:18px;
+ background:linear-gradient(120deg,var(--gsp-surface),color-mix(in srgb,var(--gsp-accent-soft) 48%,var(--gsp-surface)));
+ box-shadow:var(--gsp-shadow-card);
+}
+.app-shell .wm-hero h2 { color:var(--gsp-text); letter-spacing:-.35px; }
+.app-shell .wm-hero p,.app-shell .wm-hero>div>span { color:var(--gsp-text-muted); }
+.app-shell .wm-hero-icon { border:1px solid color-mix(in srgb,var(--gsp-accent) 18%,var(--gsp-border)); background:var(--gsp-accent-soft); color:var(--gsp-accent); }
+.app-shell .wm-refresh { border:1px solid var(--gsp-border); border-radius:10px; background:var(--gsp-surface); color:var(--gsp-text-muted); }
+.app-shell .wm-kpis > div {
+ min-width:0; border-color:var(--gsp-border); border-radius:14px;
+ background:var(--gsp-surface); box-shadow:var(--gsp-shadow-card);
+}
+.app-shell .wm-kpis svg { flex:0 0 auto; color:var(--gsp-accent); }
+.app-shell .wm-kpis span { min-width:0; color:var(--gsp-text-muted); }
+.app-shell .wm-kpis b { color:var(--gsp-text); font-variant-numeric:tabular-nums; }
+.app-shell .wm-panel { min-width:0; border-color:var(--gsp-border); }
+.app-shell .wm-toolbar { flex-wrap:wrap; }
+.app-shell .wm-toolbar>div:first-child { min-width:180px; flex:1 1 220px; }
+.app-shell .wm-toolbar h3 { color:var(--gsp-text); }
+.app-shell .wm-toolbar p { color:var(--gsp-text-muted); }
+.app-shell .wm-actions { flex-wrap:wrap; }
+.app-shell .wm-actions select {
+ min-height:40px; max-width:100%; border:1px solid var(--gsp-border); border-radius:10px;
+ background:var(--gsp-surface); color:var(--gsp-text); padding:0 10px;
+}
+.app-shell .wm-view-switch { padding:3px; border:1px solid var(--gsp-border); border-radius:10px; background:var(--gsp-surface-muted); }
+.app-shell .wm-view-switch button { min-height:34px; border-radius:8px; color:var(--gsp-text-muted); font-size:10px; font-weight:750; }
+.app-shell .wm-view-switch button.active { background:var(--gsp-surface); color:var(--gsp-accent); box-shadow:var(--gsp-shadow-card); }
+.app-shell .wm-search { min-height:44px; border-color:var(--gsp-border); border-radius:11px; background:var(--gsp-surface); color:var(--gsp-text-muted); }
+.app-shell .wm-search input { min-width:0; color:var(--gsp-text); }
+.app-shell .wm-search:focus-within { border-color:var(--gsp-accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--gsp-accent) 12%,transparent); }
+.app-shell .wm-location-card {
+ min-width:0; border-color:var(--gsp-border); border-radius:12px;
+ background:var(--gsp-surface); box-shadow:0 1px 2px rgb(15 23 42 / 3%);
+}
+.app-shell .wm-location-card:hover { border-color:color-mix(in srgb,var(--gsp-accent) 38%,var(--gsp-border)); box-shadow:var(--gsp-shadow-hover); }
+.app-shell .wm-location-icon { flex:0 0 34px; background:var(--gsp-accent-soft); color:var(--gsp-accent); }
+.app-shell .wm-location-copy b { color:var(--gsp-text); }
+.app-shell .wm-location-copy small { color:var(--gsp-text-muted); overflow-wrap:anywhere; }
+.app-shell .wm-capacity { background:var(--gsp-surface-muted); color:var(--gsp-text-muted); font-variant-numeric:tabular-nums; }
+.app-shell .wm-form { border-color:var(--gsp-border); border-radius:14px; background:var(--gsp-surface-muted); }
+.app-shell .wm-form label { color:var(--gsp-text-muted); }
+.app-shell .wm-form :is(input,select,textarea) {
+ min-height:41px; border:1px solid var(--gsp-border); border-radius:10px;
+ background:var(--gsp-surface); color:var(--gsp-text);
+}
+.app-shell .wm-form :is(input,select,textarea):focus-visible {
+ outline:0; border-color:var(--gsp-accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--gsp-accent) 13%,transparent);
+}
+:root[data-theme="dark"] .app-shell .product-thumb,
+:root[data-theme="dark"] .app-shell .simple-row .list-icon,
+:root[data-theme="dark"] .app-shell .wm-hero-icon { border-color:var(--gsp-border); }
+:root[data-theme="dark"] .app-shell .wm-hero { background:linear-gradient(120deg,var(--gsp-surface),color-mix(in srgb,var(--gsp-accent-soft) 65%,var(--gsp-surface))); }
+:root[data-theme="dark"] .app-shell .wm-location-card { background:var(--gsp-surface); }
+@media(max-width:760px) {
+ .app-shell .product-filters { width:100%; display:grid; grid-template-columns:minmax(0,1fr); }
+ .app-shell .product-filters>select,.app-shell .product-filters .table-search { width:100%; min-width:0; }
+ .app-shell .wm-kpis { grid-template-columns:1fr; gap:9px; }
+ .app-shell .wm-kpis>div { min-height:62px; }
+ .app-shell .wm-toolbar { align-items:stretch; }
+ .app-shell .wm-actions { display:grid; grid-template-columns:1fr; width:100%; }
+ .app-shell .wm-actions select,.app-shell .wm-actions .primary-btn { width:100%; min-width:0; }
+ .app-shell .wm-view-switch { display:grid; grid-template-columns:1fr 1fr; }
+ .app-shell .wm-location-card { flex-wrap:wrap; gap:8px; padding:10px; }
+ .app-shell .wm-location-copy { flex:1 1 calc(100% - 90px); }
+ .app-shell .wm-capacity { margin-inline-start:40px; }
+ .app-shell .wm-state { margin-inline-start:auto; }
+ .app-shell .wm-form { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:460px) {
+ .app-shell .wm-form { grid-template-columns:1fr; }
+ .app-shell .wm-hero { align-items:flex-start; padding:15px; }
+ .app-shell .wm-location-card { align-items:center; }
+ .app-shell .wm-capacity { margin-inline-start:0; }
+ .app-shell .wm-tree-node.depth-1,.app-shell .wm-tree-node.depth-2,.app-shell .wm-tree-node.depth-3,.app-shell .wm-tree-node.depth-4 { margin-inline-start:12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .app-shell .simple-row,.app-shell .wm-location-card,.app-shell .wm-view-switch button { transition:none!important; }
+}

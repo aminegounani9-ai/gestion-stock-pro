@@ -12,6 +12,7 @@ import "./v7-navigation.css";
 import "./v8-data-surfaces.css";
 import "./v9-operations.css";
 import "./v10-reporting.css";
+import "./v11-catalog-warehouse.css";
 
 const root = document.getElementById("root");
 if (root) {
