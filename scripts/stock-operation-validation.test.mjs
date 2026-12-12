@@ -24,6 +24,17 @@ test("transfer receipts cannot exceed remaining quantity or reference foreign li
   assert.match(validateTransferReceipt([{ item_id: "i1", quantity: 0 }], items), /supérieure à zéro/);
 });
 
+test("transfer receipt validation rejects corrupt transfer quantities and duplicate transfer item ids", () => {
+  assert.match(validateTransferReceipt([{ item_id: "i1", quantity: 1 }], [{ id: "i1", quantity: "NaN" }]), /prévue.*invalide/);
+  assert.match(validateTransferReceipt([{ item_id: "i1", quantity: 1 }], [{ id: "i1", quantity: 2, received_quantity: -1 }]), /déjà réceptionnée.*invalide/);
+  assert.match(validateTransferReceipt([{ item_id: "i1", quantity: 1 }], [{ id: "i1", quantity: 2 }, { id: "i1", quantity: 2 }]), /dupliquée/);
+  assert.match(validateTransferReceipt([{ item_id: "i1", quantity: 1 }], []), /indisponibles/);
+});
+
+test("transfer receipt validation rejects duplicate receipt lines in one operation", () => {
+  const items = [{ id: "i1", quantity: 10, received_quantity: 0 }];
+  assert.match(validateTransferReceipt([{ item_id: "i1", quantity: 2 }, { item_id: "i1", quantity: 3 }], items), /une seule fois/);
+});
 
 test("validates return quantities, duplicate products and unit costs", () => {
   assert.equal(validateReturnLines([{ product_id: "p1", quantity: "2", unit_price: "4.5" }]), null);
@@ -31,11 +42,13 @@ test("validates return quantities, duplicate products and unit costs", () => {
   assert.match(validateReturnLines([{ product_id: "p1", quantity: "1" }, { product_id: "p1", quantity: "2" }]), /une seule fois/);
   assert.match(validateReturnLines([{ product_id: "p1", quantity: "1", unit_price: "-1" }]), /prix unitaire/);
 });
+
 test("requires strictly positive payment and expense amounts", () => {
   assert.equal(validatePositiveAmount("0.01"), null);
   assert.match(validatePositiveAmount("0"), /strictement supérieur à zéro/);
   assert.match(validatePositiveAmount("NaN"), /strictement supérieur à zéro/);
 });
+
 test("validates optional non-negative values and lot date order", () => {
   assert.equal(validateOptionalNonNegative("0"), null);
   assert.match(validateOptionalNonNegative("-0.1"), /positif ou nul/);
