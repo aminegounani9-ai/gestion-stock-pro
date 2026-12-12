@@ -1,0 +1,72 @@
+/*
+ * Gestion Stock Pro — V44 Premium Design System
+ * Central semantic token bridge for progressive module adoption.
+ * Presentation-only: no application logic, data, permissions or API behavior.
+ */
+
+:root {
+  /* Brand and semantic colors */
+  --gsp-color-brand: var(--gsp-royal, #315ECA);
+  --gsp-color-brand-strong: var(--gsp-navy, #172554);
+  --gsp-color-accent: var(--gsp-accent, #315ECA);
+  --gsp-color-accent-soft: var(--gsp-accent-soft, #EAF0FF);
+  --gsp-color-success: var(--gsp-success, #16A36A);
+  --gsp-color-warning: var(--gsp-warning, #E9A23B);
+  --gsp-color-danger: var(--gsp-danger, #DC5555);
+  --gsp-color-info: var(--gsp-info, #4385DB);
+
+  /* Surfaces and content */
+  --gsp-color-canvas: var(--gsp-page, #F7F8FC);
+  --gsp-color-surface: var(--gsp-surface, #FFFFFF);
+  --gsp-color-surface-subtle: var(--gsp-surface-muted, #F4F6FA);
+  --gsp-color-content: var(--gsp-text, #172554);
+  --gsp-color-content-muted: var(--gsp-text-muted, #66738C);
+  --gsp-color-outline: var(--gsp-border, #E7EAF1);
+
+  /* Consistent shape, spacing and elevation */
+  --gsp-radius-control: var(--gsp-radius-sm, 9px);
+  --gsp-radius-card: var(--gsp-radius-md, 13px);
+  --gsp-radius-panel: var(--gsp-radius-lg, 18px);
+  --gsp-radius-overlay: var(--gsp-radius-xl, 22px);
+  --gsp-space-1: 4px;
+  --gsp-space-2: 8px;
+  --gsp-space-3: 12px;
+  --gsp-space-4: 16px;
+  --gsp-space-5: 20px;
+  --gsp-space-6: 24px;
+  --gsp-space-8: 32px;
+  --gsp-space-10: 40px;
+  --gsp-elevation-card: var(--gsp-shadow-card, 0 2px 5px rgb(23 37 84 / 3%), 0 12px 30px -22px rgb(23 37 84 / 24%));
+  --gsp-elevation-hover: var(--gsp-shadow-hover, 0 12px 28px -18px rgb(23 37 84 / 30%));
+  --gsp-elevation-overlay: var(--gsp-shadow-modal, 0 28px 80px -30px rgb(12 22 48 / 55%));
+
+  /* Interaction and typography */
+  --gsp-motion-standard: 160ms;
+  --gsp-motion-emphasis: 220ms;
+  --gsp-motion-ease: var(--gsp-ease, cubic-bezier(.2,.7,.25,1));
+  --gsp-font-family: "Manrope", "DM Sans", system-ui, sans-serif;
+  --gsp-font-size-xs: 10px;
+  --gsp-font-size-sm: 12px;
+  --gsp-font-size-md: 14px;
+  --gsp-font-size-lg: 16px;
+  --gsp-focus-outline: var(--gsp-focus-color, #315ECA);
+  --gsp-focus-shadow: var(--gsp-focus-ring, 0 0 0 3px rgb(49 94 202 / 22%));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --gsp-color-canvas: var(--gsp-v23-page, #0D1424);
+  --gsp-color-surface: var(--gsp-v23-surface, #151F33);
+  --gsp-color-surface-subtle: var(--gsp-v23-raised, #1B2940);
+  --gsp-color-content: var(--gsp-v23-text, #E8EDF7);
+  --gsp-color-content-muted: var(--gsp-v23-muted, #A4B0C5);
+  --gsp-color-outline: var(--gsp-v23-border, #33415B);
+}
+
+/* Respect operating-system accessibility preferences across new consumers. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gsp-motion-standard: 0ms;
+    --gsp-motion-emphasis: 0ms;
+  }
+}
