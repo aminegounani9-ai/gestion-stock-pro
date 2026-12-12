@@ -1,0 +1,43 @@
+/* V20 — Cross-application accessibility and interaction consistency.
+   Focus visibility, contrast affordances and motion preferences only. */
+:root{
+  --gsp-focus-ring:0 0 0 3px rgba(49,94,202,.22);
+  --gsp-focus-color:#315eca;
+}
+:where(button,a,input,select,textarea,[role="button"],[tabindex]):focus-visible{
+  outline:2px solid var(--gsp-focus-color,#315eca);
+  outline-offset:3px;
+  box-shadow:var(--gsp-focus-ring,0 0 0 3px rgba(49,94,202,.22));
+}
+:where(button,a,[role="button"]):focus:not(:focus-visible){
+  outline:none;
+}
+:where(input,select,textarea):disabled,
+:where(button,[role="button"]):disabled{
+  cursor:not-allowed;
+}
+::selection{background:rgba(49,94,202,.18);color:inherit}
+:where(button,a,input,select,textarea){-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+@media(forced-colors:active){
+  :where(button,a,input,select,textarea,[role="button"],[tabindex]):focus-visible{
+    outline:2px solid Highlight;
+    outline-offset:3px;
+    box-shadow:none;
+  }
+  :where(button,a,[role="button"]){forced-color-adjust:auto}
+}
+@media(hover:none){
+  :where(button,a,[role="button"]){touch-action:manipulation}
+}
+.dark{
+  --gsp-focus-ring:0 0 0 3px rgba(147,180,255,.28);
+  --gsp-focus-color:#9bb8ff;
+}
