@@ -56,7 +56,7 @@
   border-color:#dce7fb!important;color:#2452a4!important;
   box-shadow:inset 3px 0 #4779d6,0 4px 12px rgba(45,91,166,.055)!important;
 }
-.app-shell[dir="rtl]>.sidebar .sidebar-navigation .nav-item.active{box-shadow:inset -3px 0 #4779d6,0 4px 12px rgba(45,91,166,.055)!important}
+.app-shell[dir="rtl"]>.sidebar .sidebar-navigation .nav-item.active{box-shadow:inset -3px 0 #4779d6,0 4px 12px rgba(45,91,166,.055)!important}
 .app-shell>.sidebar .sidebar-navigation .nav-item.active svg{color:#3568bd!important}
 .app-shell>.sidebar .sidebar-navigation .nav-item.active span{font-weight:800!important}
 .app-shell>.sidebar .nav-dot{width:6px!important;height:6px!important;border-radius:50%!important;background:#36b58a!important;box-shadow:0 0 0 3px #e1f7ee!important}
