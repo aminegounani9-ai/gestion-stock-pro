@@ -1,0 +1,187 @@
+/* V54 — Settings and organization workspace polish.
+   Presentation only: company settings, branding, notification preferences and organization workflows are unchanged. */
+:root{
+  --gsp-settings-gap:18px;
+}
+.notification-preferences,
+.platform-companies-panel,
+.white-label-panel,
+.org-management-shell>.panel{
+  border:1px solid var(--gsp-color-outline,#e5eaf2);
+  border-radius:16px;
+  background:var(--gsp-color-surface,#fff);
+  box-shadow:0 8px 24px rgba(24,39,75,.045);
+}
+.notification-preferences>.panel-head,
+.platform-companies-panel>.panel-head,
+.white-label-panel>.panel-head,
+.org-management-shell>.panel>.panel-head{
+  align-items:center;
+  gap:14px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--gsp-color-outline,#e5eaf2);
+}
+.notification-preferences .notification-setting-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  min-height:66px;
+  padding:13px 15px;
+  border:1px solid var(--gsp-color-outline,#e5eaf2);
+  border-radius:12px;
+  background:var(--gsp-color-canvas,#f7f9fc);
+}
+.notification-preferences .notification-setting-row>span{display:grid;gap:4px}
+.notification-preferences .notification-setting-row b,
+.platform-company-row b{color:var(--gsp-color-content,#243047);font-size:12px;font-weight:800}
+.notification-preferences .notification-setting-row small,
+.notification-push-help,
+.platform-company-note{color:var(--gsp-color-content-muted,#748095);font-size:11px;line-height:1.65}
+.notification-preferences input[type=checkbox]{
+  width:19px;height:19px;flex:0 0 auto;accent-color:var(--gsp-color-brand,#3157c8);
+}
+.platform-company-create{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  gap:12px;
+  padding:16px;
+  border:1px solid var(--gsp-color-outline,#e5eaf2);
+  border-radius:13px;
+  background:var(--gsp-color-canvas,#f7f9fc);
+}
+.platform-company-create label,
+.white-label-panel .form-grid>label{
+  display:grid;gap:7px;color:var(--gsp-color-content-muted,#748095);
+  font-size:11px;font-weight:700;
+}
+.platform-company-create input,
+.white-label-panel .form-grid input:not([type=color]):not([type=file]){
+  width:100%;min-height:42px;padding:0 12px;
+  border:1px solid var(--gsp-color-outline,#e5eaf2);border-radius:9px;
+  background:var(--gsp-color-surface,#fff);color:var(--gsp-color-content,#243047);
+}
+.platform-company-list{display:grid;gap:8px;margin-top:14px}
+.platform-company-row{
+  display:flex;align-items:center;gap:12px;min-width:0;
+  padding:12px 14px;border:1px solid var(--gsp-color-outline,#e5eaf2);
+  border-radius:11px;background:var(--gsp-color-surface,#fff);
+}
+.platform-company-row>div{display:grid;gap:3px;min-width:0;flex:1}
+.platform-company-row small{color:var(--gsp-color-content-muted,#748095);font-size:10px}
+.platform-company-row .workspace-icon{
+  display:grid;place-items:center;width:36px;height:36px;flex:0 0 auto;
+  border-radius:10px;background:color-mix(in srgb,var(--gsp-color-brand,#3157c8) 10%,white);
+  color:var(--gsp-color-brand,#3157c8);
+}
+.white-label-panel .form-grid{gap:15px}
+.white-label-panel .white-label-color input[type=color]{
+  width:100%;height:42px;padding:4px;border:1px solid var(--gsp-color-outline,#e5eaf2);
+  border-radius:9px;background:var(--gsp-color-surface,#fff);
+}
+.white-label-panel input[type=file]{
+  min-height:42px;max-width:100%;padding:8px;
+  border:1px dashed var(--gsp-color-outline,#cbd5e1);border-radius:9px;
+  background:var(--gsp-color-canvas,#f7f9fc);color:var(--gsp-color-content,#243047);
+}
+.white-label-logo-preview{
+  display:flex;align-items:center;gap:12px;min-width:0;padding:12px 14px;
+  border:1px solid var(--gsp-color-outline,#e5eaf2);border-radius:11px;
+  background:var(--gsp-color-canvas,#f7f9fc);color:var(--gsp-color-content-muted,#748095);
+  font-size:11px;
+}
+.white-label-logo-preview img{width:48px;height:48px;object-fit:contain;border-radius:9px;background:white}
+.white-label-domain-help{
+  display:grid;gap:7px;padding:13px 15px;border:1px solid var(--gsp-color-outline,#e5eaf2);
+  border-radius:11px;background:var(--gsp-color-canvas,#f7f9fc);
+  color:var(--gsp-color-content,#344158);font-size:11px;line-height:1.65;
+}
+.white-label-domain-help small{color:var(--gsp-color-content-muted,#748095)}
+.org-management-shell{gap:18px;min-width:0}
+.org-management-shell>.panel{padding:clamp(15px,2vw,22px)}
+.org-management-shell .org-tabs{
+  display:flex;gap:7px;flex-wrap:wrap;padding:6px;
+  border:1px solid var(--gsp-color-outline,#e5eaf2);border-radius:12px;
+  background:var(--gsp-color-canvas,#f7f9fc);
+}
+.org-management-shell .org-tabs button{
+  min-height:38px;padding:8px 13px;border:1px solid transparent;border-radius:9px;
+  color:var(--gsp-color-content-muted,#748095);font-size:11px;font-weight:750;
+}
+.org-management-shell .org-tabs button.active{
+  border-color:var(--gsp-color-outline,#dce5f2);
+  background:var(--gsp-color-surface,#fff);color:var(--gsp-color-brand,#3157c8);
+  box-shadow:0 3px 10px rgba(29,53,88,.06);
+}
+.org-management-shell .org-assignment-toolbar,
+.org-management-shell .org-multi-scope-field,
+.org-management-shell .org-management-scope-picker,
+.org-management-shell .org-project-permissions{
+  border-color:var(--gsp-color-outline,#e5eaf2);border-radius:12px;
+}
+.org-management-shell .org-scope-choice{
+  border-color:var(--gsp-color-outline,#e5eaf2);border-radius:10px;
+  background:var(--gsp-color-surface,#fff);
+}
+.org-management-shell .org-scope-choice:has(input:checked){
+  border-color:color-mix(in srgb,var(--gsp-color-brand,#3157c8) 42%,white);
+  background:color-mix(in srgb,var(--gsp-color-brand,#3157c8) 7%,white);
+}
+.org-management-shell :is(input,select,textarea,button):focus-visible,
+.notification-preferences :is(input,button):focus-visible,
+.platform-companies-panel :is(input,button):focus-visible,
+.white-label-panel :is(input,button):focus-visible{
+  outline:3px solid color-mix(in srgb,var(--gsp-color-brand,#3157c8) 28%,transparent);
+  outline-offset:2px;
+}
+:root[data-theme=dark] :is(.notification-preferences,.platform-companies-panel,.white-label-panel,.org-management-shell>.panel){
+  border-color:var(--gsp-color-outline,#33415b);background:var(--gsp-color-surface,#151f33);color:var(--gsp-color-content,#e8edf7);
+  box-shadow:none;
+}
+:root[data-theme=dark] :is(.notification-preferences,.platform-companies-panel,.white-label-panel,.org-management-shell)>.panel-head{
+  border-color:var(--gsp-color-outline,#33415b);
+}
+:root[data-theme=dark] .notification-preferences .notification-setting-row,
+:root[data-theme=dark] .platform-company-create,
+:root[data-theme=dark] .white-label-logo-preview,
+:root[data-theme=dark] .white-label-domain-help{
+  border-color:var(--gsp-color-outline,#33415b);background:var(--gsp-color-canvas,#1b2940);color:var(--gsp-color-content,#dce5f3);
+}
+:root[data-theme=dark] .notification-preferences .notification-setting-row b,
+:root[data-theme=dark] .platform-company-row b{color:var(--gsp-color-content,#e8edf7)}
+:root[data-theme=dark] .platform-company-row,
+:root[data-theme=dark] .white-label-panel .form-grid input:not([type=color]):not([type=file]),
+:root[data-theme=dark] .platform-company-create input{
+  border-color:var(--gsp-color-outline,#40516d);background:var(--gsp-color-surface,#151f33);color:var(--gsp-color-content,#e8edf7);
+}
+:root[data-theme=dark] .platform-company-row .workspace-icon{background:#263751;color:#c8d8f4}
+:root[data-theme=dark] .white-label-panel input[type=file]{border-color:#40516d;background:#1b2940;color:#dce5f3}
+:root[data-theme=dark] .org-management-shell .org-tabs,
+:root[data-theme=dark] .org-management-shell .org-assignment-toolbar,
+:root[data-theme=dark] .org-management-shell .org-multi-scope-field,
+:root[data-theme=dark] .org-management-shell .org-management-scope-picker,
+:root[data-theme=dark] .org-management-shell .org-project-permissions{
+  border-color:#33415b;background:#1b2940;color:#dce5f3;
+}
+:root[data-theme=dark] .org-management-shell .org-scope-choice{border-color:#40516d;background:#202e45;color:#dce5f3}
+:root[data-theme=dark] .org-management-shell .org-scope-choice:has(input:checked){border-color:#7898d0;background:#263b5c}
+@media(max-width:760px){
+  .org-management-shell{gap:13px}
+  .org-management-shell>.panel{padding:13px}
+  .platform-company-create{grid-template-columns:minmax(0,1fr)}
+  .platform-company-create button{width:100%;justify-content:center}
+  .platform-company-row{align-items:flex-start;flex-wrap:wrap}
+  .platform-company-row .status-pill{margin-left:48px}
+  .notification-preferences .notification-setting-row{align-items:flex-start;padding:12px}
+  .white-label-panel .form-grid{grid-template-columns:minmax(0,1fr)}
+  .white-label-panel .form-grid>.span-2{grid-column:1}
+  .org-management-shell .org-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .org-management-shell .org-tabs::-webkit-scrollbar{display:none}
+  .org-management-shell .org-tabs button{flex:0 0 auto;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){
+  .org-management-shell *,.notification-preferences *,.platform-companies-panel *,.white-label-panel *{
+    scroll-behavior:auto!important;transition:none!important;animation:none!important;
+  }
+}
