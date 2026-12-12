@@ -1,0 +1,119 @@
+/*
+ * Gestion Stock Pro — Data surfaces V8.
+ * Consistent search, filters, directory rows and empty states.
+ * Presentation-only: no query, filter, sorting, permission or data behavior changes.
+ */
+.app-shell .panel {
+  border-color: var(--gsp-border, #E7EAF1);
+  box-shadow: var(--gsp-shadow-card, 0 2px 5px rgb(23 37 84 / 3%), 0 12px 30px -22px rgb(23 37 84 / 24%));
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.app-shell .panel-head {
+  flex-wrap: wrap;
+  align-items: center;
+  padding-bottom: 13px;
+  border-bottom: 1px solid color-mix(in srgb, var(--gsp-border, #E7EAF1) 78%, transparent);
+}
+.app-shell .panel-head > div:first-child { min-width: 150px; }
+.app-shell .panel-head h3 { color: var(--gsp-text, #172554); letter-spacing: -.02em; }
+.app-shell .panel-head p { color: var(--gsp-text-muted, #66738C); }
+.app-shell .product-filters { min-width: min(100%, 320px); justify-content: flex-end; }
+.app-shell .product-filters > select,
+.app-shell .table-search {
+  min-height: 40px;
+  border: 1px solid var(--gsp-border, #E7EAF1);
+  border-radius: 11px;
+  background: var(--gsp-surface-muted, #F4F6FA);
+  color: var(--gsp-text, #172554);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+.app-shell .product-filters > select { max-width: 100%; }
+.app-shell .table-search { width: min(260px, 100%); height: 40px; }
+.app-shell .table-search input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--gsp-text, #172554);
+  font-size: 12px;
+}
+.app-shell .table-search input::placeholder { color: var(--gsp-text-muted, #66738C); opacity: .8; }
+.app-shell .product-filters > select:focus-visible,
+.app-shell .table-search:focus-within {
+  border-color: var(--gsp-accent, #315ECA);
+  background: var(--gsp-surface, #fff);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gsp-accent, #315ECA) 15%, transparent);
+  outline: none;
+}
+.app-shell .simple-list { gap: 2px; }
+.app-shell .simple-row {
+  min-width: 0;
+  padding: 12px 10px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--gsp-border, #E7EAF1);
+  border-radius: 11px;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.app-shell .simple-row:last-child { border-bottom-color: transparent; }
+.app-shell .simple-row:hover {
+  border-color: color-mix(in srgb, var(--gsp-accent, #315ECA) 16%, var(--gsp-border, #E7EAF1));
+  background: color-mix(in srgb, var(--gsp-accent-soft, #EAF0FF) 54%, var(--gsp-surface, #fff));
+}
+.app-shell .simple-row > div { min-width: 0; }
+.app-shell .simple-row b { color: var(--gsp-text, #172554); font-size: 12px; font-weight: 750; }
+.app-shell .simple-row small { color: var(--gsp-text-muted, #66738C); font-size: 10px; }
+.app-shell .list-icon {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--gsp-accent, #315ECA) 12%, transparent);
+  border-radius: 12px;
+  background: var(--gsp-accent-soft, #EAF0FF);
+  color: var(--gsp-accent, #315ECA);
+}
+.app-shell .status-pill { border-radius: 999px; font-weight: 750; letter-spacing: .01em; }
+.app-shell .status-pill.positive { background: color-mix(in srgb, var(--gsp-success, #16A36A) 12%, var(--gsp-surface, #fff)); color: var(--gsp-success, #16A36A); }
+.app-shell .empty-state {
+  min-height: 190px;
+  padding: 30px 18px;
+  border: 1px dashed var(--gsp-border, #E7EAF1);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--gsp-surface-muted, #F4F6FA) 58%, transparent);
+}
+.app-shell .empty-icon {
+  width: 54px;
+  height: 54px;
+  border: 1px solid color-mix(in srgb, var(--gsp-accent, #315ECA) 13%, transparent);
+  border-radius: 16px;
+  background: var(--gsp-accent-soft, #EAF0FF);
+  color: var(--gsp-accent, #315ECA);
+}
+.app-shell .empty-state b { color: var(--gsp-text, #172554); font-size: 13px; }
+.app-shell .empty-state span { color: var(--gsp-text-muted, #66738C); font-size: 11px; }
+
+:root[data-theme="dark"] .app-shell .panel-head { border-bottom-color: var(--gsp-border); }
+:root[data-theme="dark"] .app-shell .product-filters > select,
+:root[data-theme="dark"] .app-shell .table-search { background: var(--gsp-surface-muted); color: var(--gsp-text); }
+:root[data-theme="dark"] .app-shell .table-search input { color: var(--gsp-text); }
+:root[data-theme="dark"] .app-shell .simple-row:hover { background: color-mix(in srgb, var(--gsp-accent-soft) 65%, var(--gsp-surface)); }
+:root[data-theme="dark"] .app-shell .empty-state { background: color-mix(in srgb, var(--gsp-surface-muted) 70%, transparent); }
+
+@media (max-width: 760px) {
+  .app-shell .panel-head { align-items: stretch; gap: 12px; }
+  .app-shell .panel-head > div:first-child { min-width: 0; }
+  .app-shell .product-filters { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; min-width: 0; gap: 8px; }
+  .app-shell .product-filters > select,
+  .app-shell .table-search { width: 100%; min-width: 0; min-height: 42px; }
+  .app-shell .simple-row { gap: 9px; padding: 11px 8px; }
+  .app-shell .simple-row .ops-icon-btn { flex: 0 0 auto; }
+  .app-shell .empty-state { min-height: 160px; padding: 24px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .panel,
+  .app-shell .product-filters > select,
+  .app-shell .table-search,
+  .app-shell .simple-row { transition: none !important; }
+}

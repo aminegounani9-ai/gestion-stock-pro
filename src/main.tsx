@@ -9,6 +9,7 @@ import "./v4-premium-design.css";
 import "./v5-dashboard.css";
 import "./v6-forms-tables.css";
 import "./v7-navigation.css";
+import "./v8-data-surfaces.css";
 
 const root = document.getElementById("root");
 if (root) {
