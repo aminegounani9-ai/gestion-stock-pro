@@ -1,14 +1,18 @@
-const CACHE_NAME = "stock-project-management-shell-v13";
+const CACHE_NAME = "stock-project-management-shell-v14";
 const APP_SHELL = ["/", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+  );
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+    )
   );
   self.clients.claim();
 });
@@ -18,15 +22,15 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  // Always prefer the newest deployed app shell and hashed JS/CSS assets.
-  // Fall back to the last cached response only when the network is unavailable.
+  // Keep navigation and hashed bundles network-first so a deployment cannot
+  // leave an installed PWA pointing at JavaScript from an older release.
   if (request.mode === "navigate" || url.pathname.startsWith("/assets/") || url.pathname === "/manifest.webmanifest") {
     event.respondWith(
       fetch(request).then((response) => {
         if (response.ok) {
           const copy = response.clone();
           const cacheKey = request.mode === "navigate" ? "/" : request;
-          caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
+          void caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
         }
         return response;
       }).catch(async () => {
@@ -36,7 +40,6 @@ self.addEventListener("fetch", (event) => {
     );
   }
 });
-
 
 self.addEventListener("push", (event) => {
   let payload = {};
