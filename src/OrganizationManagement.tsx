@@ -264,7 +264,7 @@ export default function OrganizationManagement({ companyId, members, currentUser
   const childType=kind==="management"?"site":kind==="site"?"service":kind==="service"?"unit":kind==="unit"?"equipment":null;
   const childOptions:Row[]=childType==="site"?sites:childType==="service"?services:childType==="unit"?units:childType==="equipment"?equipment:[];
   const childTitle=childType==="site"?"Sites à rattacher":childType==="service"?"Services à rattacher":childType==="unit"?"Unités à rattacher":"Équipements à rattacher";
-  return <div className="ops-wrap" dir={lang==="ar"?"rtl":"ltr"}>
+  return <div className="ops-wrap org-management-shell" dir={lang==="ar"?"rtl":"ltr"}>
     <section className="panel">
       <div className="panel-head"><div><h3>{t.title}</h3><p>{t.intro}</p></div><div className="row-actions"><button className="secondary-btn" type="button" onClick={()=>void refresh()}><RefreshCw size={14}/> {t.refresh}</button><button className="primary-btn" type="button" onClick={()=>{setEditingId(null);setForm({});setSelectedChildIds([]);setSelectedManagementServiceIds([]);setFormOpen(true);}}><Plus size={15}/>{t.add} {scopeLabels[kind].toLowerCase()}</button></div></div>
       <div className="org-tabs">{tabs.map(([id,label])=><button type="button" key={id} className={kind===id?"active":""} onClick={()=>{setKind(id);setForm({});setEditingId(null);setSelectedChildIds([]);setSelectedManagementServiceIds([])}}>{label} <span>{scopeRows[id].length}</span></button>)}</div>
