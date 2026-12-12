@@ -32,3 +32,22 @@
 .gsp-header-context span{color:var(--gsp-text-muted);font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gsp-header-context strong{color:var(--gsp-text);font-size:14px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:760px){.gsp-header-context{display:none}}
+
+
+/* On phones the legacy compact bottom-nav rules must not leak into the drawer. */
+@media(max-width:760px){
+  .app-shell>.sidebar{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:14px 12px!important;background:linear-gradient(180deg,#14243d 0%,#1b3150 55%,#14243d 100%)!important}
+  .app-shell>.sidebar>.brand{display:flex!important;flex:0 0 auto!important;padding:0 6px 12px!important}
+  .app-shell>.sidebar .sidebar-navigation{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;overflow-x:hidden!important;overflow-y:auto!important;padding:6px 2px 12px!important;scroll-snap-type:none!important}
+  .app-shell>.sidebar .nav-group{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;width:100%!important}
+  .app-shell>.sidebar .nav-group-title{display:block!important;padding:8px 10px 4px!important;color:#9aaccb!important;font-size:9px!important;font-weight:800!important;letter-spacing:1.2px!important}
+  .app-shell>.sidebar .sidebar-navigation .nav-item{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:44px!important;margin:0!important;padding:0 12px!important;gap:11px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:#dbe7f7!important;font-size:12px!important;white-space:normal!important;box-shadow:none!important}
+  .app-shell>.sidebar .sidebar-navigation .nav-item span{flex:1 1 auto!important;font-size:12px!important}
+  .app-shell>.sidebar .sidebar-navigation .nav-item svg{width:18px!important;height:18px!important;flex:0 0 18px!important;color:#b5c9e6!important}
+  .app-shell>.sidebar .sidebar-navigation .nav-item.active{background:#ffffff18!important;border-color:#ffffff20!important;color:#fff!important;box-shadow:inset 3px 0 #60a5fa!important}
+  .app-shell[dir=rtl]>.sidebar .sidebar-navigation .nav-item.active{box-shadow:inset -3px 0 #60a5fa!important}
+  .app-shell>.sidebar .sidebar-navigation .nav-item.active svg{color:#93c5fd!important}
+  .app-shell>.sidebar>.sidebar-bottom{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;gap:7px!important;padding:10px 4px 2px!important;border-top:1px solid #ffffff20!important}
+  .app-shell>.sidebar .sidebar-bottom .help-card{display:flex!important}
+  .app-shell>.sidebar .sidebar-bottom .user-mini{display:flex!important}
+}
