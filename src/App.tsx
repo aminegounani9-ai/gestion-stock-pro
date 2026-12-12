@@ -601,19 +601,58 @@ export default function App() {
 
   useEffect(() => {
     if (!supabase) { setLoading(false); return; }
-    supabase.auth.getSession().then(async ({data}) => {
-      setSession(data.session);
-      if (data.session?.user) {
-        try { await loadCompanies(data.session.user.id); } catch (e:any) { flash("error",e.message); }
-      }
+    let active = true;
+    // Never leave the production app on an endless boot spinner when Auth or
+    // workspace initialization is slow/unreachable. The app can still show
+    // its sign-in/recovery screen while the request finishes in the background.
+    const bootTimeout = window.setTimeout(() => {
+      if (!active) return;
+      console.error("[Gestion Stock Pro] Startup exceeded 20 seconds; releasing the loading screen.");
       setLoading(false);
-    });
+      flash(
+        "error",
+        lang === "ar"
+          ? "الاتصال بالخادم يستغرق وقتاً طويلاً. تحقق من الإنترنت ثم أعد تحميل الصفحة."
+          : lang === "en"
+            ? "Server connection is taking too long. Check your connection and reload the page."
+            : "La connexion au serveur prend trop de temps. Vérifiez votre connexion puis actualisez la page."
+      );
+    }, 20000);
+
+    supabase.auth.getSession()
+      .then(async ({data}) => {
+        if (!active) return;
+        setSession(data.session);
+        if (data.session?.user) {
+          try {
+            await loadCompanies(data.session.user.id);
+          } catch (e:any) {
+            if (active) flash("error", e?.message || "Impossible de charger votre espace de travail.");
+          }
+        }
+      })
+      .catch((e:any) => {
+        if (active) {
+          console.error("[Gestion Stock Pro] Supabase Auth startup failed:", e);
+          flash("error", e?.message || "Impossible d'initialiser la connexion.");
+        }
+      })
+      .finally(() => {
+        window.clearTimeout(bootTimeout);
+        if (active) setLoading(false);
+      });
+
     const {data:{subscription}} = supabase.auth.onAuthStateChange((_event,next) => {
+      if (!active) return;
       setSession(next);
       if (!next) { setCompanies([]); setCompany(null); setProducts([]); setModulePermissions({});setHasProjectAccess(false); }
     });
-    return () => subscription.unsubscribe();
-  }, [loadCompanies]);
+    return () => {
+      active = false;
+      window.clearTimeout(bootTimeout);
+      subscription.unsubscribe();
+    };
+  }, [loadCompanies, lang]);
 
   useEffect(()=>{if(!company||!session?.user?.id)return;void loadNotifications();const timer=window.setInterval(()=>void loadNotifications(),30000);return()=>window.clearInterval(timer)},[company?.id,session?.user?.id,loadNotifications]);
 
