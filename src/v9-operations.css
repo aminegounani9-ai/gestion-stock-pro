@@ -1,0 +1,188 @@
+/*
+ * Gestion Stock Pro — Operations workflow refinement V9.
+ * Presentation-only layer for existing stock-operation forms and line editors.
+ * Does not alter form state, validation, permissions, queries or persistence.
+ */
+.app-shell .ops-wrap { gap: 22px; }
+.app-shell .ops-wrap > .panel { min-width: 0; }
+.app-shell .ops-form { gap: 20px; }
+.app-shell .ops-fields {
+  gap: 16px 18px;
+  align-items: start;
+}
+.app-shell .ops-fields > label {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  color: var(--gsp-text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.app-shell .ops-fields input,
+.app-shell .ops-fields select,
+.app-shell .ops-fields textarea,
+.app-shell .ops-line input,
+.app-shell .ops-line select {
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 9px 12px;
+  border: 1px solid var(--gsp-border);
+  border-radius: 10px;
+  background: var(--gsp-surface);
+  color: var(--gsp-text);
+  font: inherit;
+  font-size: 12px;
+  box-shadow: inset 0 1px 1px rgb(23 37 84 / 2%);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+.app-shell .ops-fields input:hover,
+.app-shell .ops-fields select:hover,
+.app-shell .ops-fields textarea:hover,
+.app-shell .ops-line input:hover,
+.app-shell .ops-line select:hover { border-color: color-mix(in srgb, var(--gsp-accent) 34%, var(--gsp-border)); }
+.app-shell .ops-fields :is(input,select,textarea):focus-visible,
+.app-shell .ops-line :is(input,select):focus-visible {
+  outline: 0;
+  border-color: var(--gsp-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gsp-accent) 14%, transparent);
+}
+.app-shell .ops-fields :is(input,select,textarea):disabled,
+.app-shell .ops-line :is(input,select):disabled {
+  opacity: .62;
+  cursor: not-allowed;
+  background: var(--gsp-surface-muted);
+}
+.app-shell .ops-wide { grid-column: 1 / -1; }
+.app-shell .ops-lines {
+  min-width: 0;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--gsp-border);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--gsp-surface-muted) 44%, var(--gsp-surface));
+}
+.app-shell .ops-lines-head {
+  padding: 0 3px 7px;
+  color: var(--gsp-text-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .035em;
+}
+.app-shell .ops-line {
+  min-width: 0;
+  gap: 10px;
+  align-items: center;
+}
+.app-shell .ops-line input,
+.app-shell .ops-line select { min-height: 42px; }
+.app-shell .ops-add-line {
+  min-height: 40px;
+  justify-self: start;
+  padding: 0 13px;
+  border: 1px solid color-mix(in srgb, var(--gsp-accent) 28%, var(--gsp-border));
+  border-radius: 10px;
+  background: var(--gsp-accent-soft);
+  color: var(--gsp-accent);
+  font-size: 11px;
+  font-weight: 750;
+}
+.app-shell .ops-add-line:hover { filter: brightness(.98); }
+.app-shell .ops-actions {
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+.app-shell .ops-actions :is(button,.primary-btn,.secondary-btn) {
+  min-height: 44px;
+  border-radius: 11px;
+  font-weight: 750;
+}
+.app-shell .ops-readonly {
+  padding: 11px 13px;
+  border: 1px solid var(--gsp-border);
+  border-radius: 10px;
+  background: var(--gsp-surface-muted);
+  color: var(--gsp-text-muted);
+  font-size: 11px;
+}
+.app-shell .ops-empty {
+  min-height: 150px;
+  padding: 28px 16px;
+  color: var(--gsp-text-muted);
+}
+.app-shell .ops-period {
+  gap: 12px;
+  align-items: end;
+}
+.app-shell .ops-period label {
+  gap: 7px;
+  color: var(--gsp-text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.app-shell .ops-period input {
+  min-height: 42px;
+  border: 1px solid var(--gsp-border);
+  border-radius: 10px;
+  background: var(--gsp-surface);
+  color: var(--gsp-text);
+  padding: 8px 11px;
+}
+.app-shell .ops-kpi {
+  border-color: var(--gsp-border);
+  border-radius: 14px;
+  background: var(--gsp-surface);
+  box-shadow: var(--gsp-shadow-card);
+}
+:root[data-theme="dark"] .app-shell .ops-fields input,
+:root[data-theme="dark"] .app-shell .ops-fields select,
+:root[data-theme="dark"] .app-shell .ops-fields textarea,
+:root[data-theme="dark"] .app-shell .ops-line input,
+:root[data-theme="dark"] .app-shell .ops-line select,
+:root[data-theme="dark"] .app-shell .ops-period input {
+  border-color: var(--gsp-border);
+  background: var(--gsp-surface-muted);
+  color: var(--gsp-text);
+}
+:root[data-theme="dark"] .app-shell .ops-lines {
+  border-color: var(--gsp-border);
+  background: color-mix(in srgb, var(--gsp-surface-muted) 68%, var(--gsp-surface));
+}
+:root[data-theme="dark"] .app-shell .ops-readonly {
+  border-color: var(--gsp-border);
+  background: var(--gsp-surface-muted);
+}
+@media (max-width: 760px) {
+  .app-shell .ops-wrap { gap: 16px; }
+  .app-shell .ops-fields { grid-template-columns: minmax(0, 1fr) !important; gap: 13px; }
+  .app-shell .ops-wide { grid-column: auto; }
+  .app-shell .ops-lines { padding: 12px; gap: 10px; }
+  .app-shell .ops-lines-head { display: none; }
+  .app-shell .ops-line {
+    grid-template-columns: minmax(0, 1fr) minmax(78px, .55fr) 36px !important;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid var(--gsp-border);
+    border-radius: 11px;
+    background: var(--gsp-surface);
+  }
+  .app-shell .ops-line > :first-child { grid-column: 1 / -1; }
+  .app-shell .ops-line input,
+  .app-shell .ops-line select { min-height: 42px; }
+  .app-shell .ops-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .app-shell .ops-actions button { width: 100%; }
+  .app-shell .ops-period { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 420px) {
+  .app-shell .ops-period { grid-template-columns: minmax(0, 1fr); }
+  .app-shell .ops-lines { padding: 9px; }
+  .app-shell .ops-line { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .ops-fields *,
+  .app-shell .ops-line *,
+  .app-shell .ops-add-line { transition: none !important; }
+}
