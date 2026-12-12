@@ -1,0 +1,438 @@
+/* V28 — Global search and Excel exchange workspace.
+   Presentation-only; search commands and import/export processing remain unchanged. */
+.command-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(16vh, 150px) 18px 24px;
+  background: rgba(10, 20, 38, .58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.command-palette {
+  display: grid;
+  grid-template-rows: auto minmax(120px, 1fr) auto;
+  width: min(680px, 100%);
+  max-height: min(680px, 76dvh);
+  overflow: hidden;
+  border: 1px solid rgba(216, 226, 240, .9);
+  border-radius: 20px;
+  background: #fff;
+  color: #172554;
+  box-shadow: 0 30px 100px rgba(5, 18, 38, .34);
+  animation: command-enter .16s ease-out;
+}
+@keyframes command-enter {
+  from { opacity: 0; transform: translateY(-8px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.command-input-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 70px;
+  padding: 0 18px;
+  border-bottom: 1px solid #e8edf4;
+  color: #52709b;
+}
+.command-input-row > svg { flex: 0 0 auto; }
+.command-input-row input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #1b2c49;
+  font: inherit;
+  font-size: 15px;
+}
+.command-input-row input::placeholder { color: #98a5b8; }
+.command-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f7f9fc;
+  color: #60728b;
+  cursor: pointer;
+}
+.command-close:hover { border-color: #cbd8e9; background: #edf3fb; color: #315eca; }
+.command-results {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  overscroll-behavior: contain;
+}
+.command-group { display: grid; gap: 4px; }
+.command-group + .command-group { margin-top: 7px; }
+.command-group-label {
+  padding: 9px 11px 5px;
+  color: #8492a7;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.command-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: #243a5a;
+  text-align: start;
+  cursor: pointer;
+  transition: background .13s ease, border-color .13s ease, transform .13s ease;
+}
+.command-result:hover {
+  border-color: #e0e8f4;
+  background: #f7f9fd;
+}
+.command-result.is-active {
+  border-color: #cbdaf0;
+  background: #edf4ff;
+  box-shadow: inset 3px 0 #4169cf;
+}
+.command-result-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e1e9f4;
+  border-radius: 11px;
+  background: #f4f7fc;
+  color: #4269a8;
+}
+.command-result.is-active .command-result-icon {
+  border-color: #d4e1f4;
+  background: #fff;
+  color: #315eca;
+}
+.command-result-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.command-result-copy b {
+  overflow: hidden;
+  color: #263a58;
+  font-size: 12px;
+  font-weight: 760;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.command-result-copy small {
+  overflow: hidden;
+  color: #8290a5;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.command-result-enter { flex: 0 0 auto; color: #91a0b5; opacity: 0; }
+.command-result.is-active .command-result-enter { color: #4169b5; opacity: 1; }
+.command-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 48px 18px;
+  color: #8a98ad;
+  text-align: center;
+}
+.command-empty svg { color: #9aabc2; }
+.command-empty b { color: #344966; font-size: 13px; }
+.command-empty span { max-width: 42ch; font-size: 11px; line-height: 1.6; }
+.command-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 17px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-top: 1px solid #e8edf4;
+  background: #fafbfd;
+  color: #7c8ba1;
+  font-size: 10px;
+}
+.command-footer > span { display: inline-flex; align-items: center; gap: 5px; }
+.command-footer kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid #dce4ef;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: #fff;
+  color: #5b6f8b;
+  font: 700 9px/1 inherit;
+}
+.command-palette :is(button, input):focus-visible {
+  outline: 3px solid rgba(65, 105, 207, .3);
+  outline-offset: 2px;
+}
+.excel-modal {
+  width: min(940px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #dce5f0;
+  border-radius: 20px;
+  box-shadow: 0 28px 90px rgba(13, 29, 53, .32);
+}
+.excel-modal > .modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin: 0;
+  padding: 20px 22px;
+  border-bottom: 1px solid #e8edf4;
+  background: linear-gradient(110deg, #fbfcff, #f2f6fc);
+}
+.excel-modal .modal-head h2 {
+  margin: 4px 0;
+  color: #1c3152;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+.excel-modal .modal-head p {
+  margin: 6px 0 0;
+  color: #74839a;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.excel-label {
+  margin: 18px 22px;
+  color: #465b78;
+  font-size: 11px;
+}
+.excel-label select {
+  min-height: 44px;
+  border-color: #dce5f0;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.excel-fields {
+  margin: 16px 22px;
+  border-color: #e0e8f2;
+  border-radius: 13px;
+  background: #f7f9fd;
+}
+.excel-fields > b {
+  color: #3b5272;
+  font-size: 12px;
+}
+.excel-fields span {
+  min-height: 28px;
+  border-color: #e1e8f1;
+  border-radius: 8px;
+  background: #fff;
+  color: #596b84;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.excel-fields span.required {
+  border-color: #b8cbed;
+  background: #edf4ff;
+  color: #2c559e;
+}
+.excel-note {
+  margin: 16px 22px;
+  border: 1px solid #e1e8f1;
+  border-radius: 12px;
+  background: #f7f9fc;
+  color: #5e718c;
+  font-size: 11px;
+}
+.excel-note small { color: #73839a; }
+.excel-actions {
+  margin: 18px 22px;
+  gap: 10px;
+}
+.excel-actions button {
+  flex: 1 1 190px;
+  min-height: 54px;
+  padding: 10px 14px;
+  border: 1px solid #dce5f0;
+  border-radius: 11px;
+  background: #fff;
+  color: #3c587f;
+  font-size: 11px;
+  font-weight: 750;
+  transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+}
+.excel-actions button:hover {
+  transform: translateY(-1px);
+  border-color: #b8cbea;
+  box-shadow: 0 5px 14px rgba(32, 63, 105, .07);
+}
+.excel-actions .excel-template-btn { background: #f6f9ff; color: #315eca; }
+.excel-actions .excel-export-btn { background: #f3faf8; color: #167c6f; }
+.excel-actions .excel-import-btn { background: #f6f5ff; color: #6359b7; }
+.excel-result {
+  margin: 14px 22px;
+  border-radius: 11px;
+  font-size: 11px;
+  line-height: 1.55;
+}
+.excel-errors {
+  margin: 14px 22px;
+  border-radius: 11px;
+  line-height: 1.55;
+}
+.excel-errors ul { margin: 0; padding-inline-start: 22px; }
+.excel-errors li { overflow-wrap: anywhere; }
+.excel-modal .modal-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 12px 22px;
+  border-top: 1px solid #e8edf4;
+  background: #fff;
+}
+.excel-modal :is(button, input, select):focus-visible {
+  outline: 3px solid rgba(65, 105, 207, .28);
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .command-backdrop {
+    align-items: flex-start;
+    padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+  }
+  .command-palette {
+    max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    border-radius: 16px;
+  }
+  .command-input-row { min-height: 62px; padding: 0 13px; }
+  .command-input-row input { min-height: 54px; font-size: 14px; }
+  .command-results { padding: 9px; }
+  .command-result { min-height: 56px; }
+  .command-footer { justify-content: center; gap: 10px; }
+  .excel-modal {
+    width: calc(100vw - 18px);
+    max-height: calc(100dvh - 18px);
+    border-radius: 16px;
+  }
+  .excel-modal > .modal-head { padding: 16px; }
+  .excel-label,
+  .excel-fields,
+  .excel-note,
+  .excel-actions,
+  .excel-result,
+  .excel-errors { margin-inline: 14px; }
+  .excel-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .excel-actions button { width: 100%; min-height: 48px; }
+  .excel-modal .modal-foot { padding: 11px 14px; }
+}
+:root[data-theme="dark"] .command-palette,
+:root[data-theme="dark"] .excel-modal {
+  border-color: #33415b;
+  background: #151f33;
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .command-input-row,
+:root[data-theme="dark"] .command-footer,
+:root[data-theme="dark"] .excel-modal > .modal-head,
+:root[data-theme="dark"] .excel-modal .modal-foot {
+  border-color: #33415b;
+  background: #1b2940;
+}
+:root[data-theme="dark"] .command-input-row input,
+:root[data-theme="dark"] .excel-modal .modal-head h2 {
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .command-input-row input::placeholder { color: #8998b2; }
+:root[data-theme="dark"] .command-close,
+:root[data-theme="dark"] .command-result-icon {
+  border-color: #40516d;
+  background: #263751;
+  color: #c8d8f4;
+}
+:root[data-theme="dark"] .command-group-label,
+:root[data-theme="dark"] .command-footer,
+:root[data-theme="dark"] .command-result-copy small,
+:root[data-theme="dark"] .excel-modal .modal-head p {
+  color: #a4b0c5;
+}
+:root[data-theme="dark"] .command-result { color: #dce5f3; }
+:root[data-theme="dark"] .command-result:hover,
+:root[data-theme="dark"] .command-result.is-active {
+  border-color: #536b91;
+  background: #263751;
+}
+:root[data-theme="dark"] .command-result-copy b,
+:root[data-theme="dark"] .command-empty b { color: #e8edf7; }
+:root[data-theme="dark"] .command-empty,
+:root[data-theme="dark"] .command-empty svg { color: #a4b0c5; }
+:root[data-theme="dark"] .command-footer kbd {
+  border-color: #40516d;
+  background: #263751;
+  color: #dce5f3;
+}
+:root[data-theme="dark"] .excel-label { color: #dce5f3; }
+:root[data-theme="dark"] .excel-label select {
+  border-color: #40516d;
+  background: #202e45;
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .excel-fields,
+:root[data-theme="dark"] .excel-note {
+  border-color: #33415b;
+  background: #1b2940;
+  color: #c1cde0;
+}
+:root[data-theme="dark"] .excel-fields > b { color: #e8edf7; }
+:root[data-theme="dark"] .excel-fields span {
+  border-color: #40516d;
+  background: #202e45;
+  color: #dce5f3;
+}
+:root[data-theme="dark"] .excel-fields span.required {
+  border-color: #536b91;
+  background: #263b5c;
+  color: #c8d8f4;
+}
+:root[data-theme="dark"] .excel-note small { color: #a4b0c5; }
+:root[data-theme="dark"] .excel-actions button {
+  border-color: #40516d;
+  background: #202e45;
+  color: #dce5f3;
+}
+:root[data-theme="dark"] .excel-actions .excel-template-btn { background: #203453; color: #c8d8f4; }
+:root[data-theme="dark"] .excel-actions .excel-export-btn { background: #18382d; color: #b6d7c5; }
+:root[data-theme="dark"] .excel-actions .excel-import-btn { background: #2c2a4a; color: #d1ccff; }
+:root[data-theme="dark"] .excel-result {
+  border-color: #315b49;
+  background: #162d27;
+  color: #b6d7c5;
+}
+:root[data-theme="dark"] .excel-errors {
+  border-color: #704343;
+  background: #3b2428;
+  color: #f1b7b7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .command-palette,
+  .command-result,
+  .excel-actions button { animation: none; transition: none; }
+}

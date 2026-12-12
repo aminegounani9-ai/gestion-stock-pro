@@ -29,6 +29,7 @@ import "./v24-organization-ux.css";
 import "./v25-user-access-ux.css";
 import "./v26-mobile-assistant-polish.css";
 import "./v27-stock-operations-dark.css";
+import "./v28-global-search-import-export.css";
 
 const root = document.getElementById("root");
 if (root) {
