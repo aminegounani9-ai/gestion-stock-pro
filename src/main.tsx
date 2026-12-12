@@ -51,6 +51,7 @@ import "./v49-purchases-suppliers.css";
 import "./v50-sales-customers.css";
 import "./v51-lots-expiry.css";
 import "./v52-reports-analytics.css";
+import "./v53-users-permissions.css";
 
 const root = document.getElementById("root");
 if (root) {
