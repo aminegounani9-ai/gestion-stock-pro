@@ -1,0 +1,177 @@
+/* V34 — Equipment registry and dossier dark-theme completion.
+   CSS-only: equipment records, filters, QR generation, stock relations and assignments are unchanged. */
+.equipment-module {
+  min-width: 0;
+  gap: 20px;
+}
+.equipment-module :is(button, input, select, textarea):focus-visible {
+  outline: 3px solid rgba(99, 132, 207, .35);
+  outline-offset: 2px;
+}
+.equipment-list-row,
+.equipment-part-card,
+.equipment-info-panel,
+.equipment-detail > .panel,
+.equipment-filter-panel,
+.equipment-label-panel {
+  min-width: 0;
+}
+.equipment-list-row { min-height: 72px; }
+.equipment-heading-actions button,
+.equipment-dossier-actions button { min-height: 40px; touch-action: manipulation; }
+.equipment-create-modal {
+  max-height: calc(100dvh - 24px);
+  overscroll-behavior: contain;
+}
+.equipment-create-modal .modal-head,
+.equipment-create-modal .modal-actions { position: sticky; }
+:root[data-theme="dark"] .equipment-module {
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .equipment-module .equipment-filter-panel,
+:root[data-theme="dark"] .equipment-module .equipment-label-panel,
+:root[data-theme="dark"] .equipment-module .equipment-info-panel,
+:root[data-theme="dark"] .equipment-module .equipment-detail > .panel,
+:root[data-theme="dark"] .equipment-module .equipment-list-row,
+:root[data-theme="dark"] .equipment-module .equipment-part-card,
+:root[data-theme="dark"] .equipment-module .equipment-create-modal,
+:root[data-theme="dark"] .equipment-module .equipment-create-modal .modal-head,
+:root[data-theme="dark"] .equipment-module .equipment-create-modal .modal-actions {
+  border-color: #33415b;
+  background: #151f33;
+  color: #e8edf7;
+  box-shadow: none;
+}
+:root[data-theme="dark"] .equipment-module .equipment-hero {
+  border-color: #33415b;
+  background: linear-gradient(115deg, rgba(49, 94, 202, .18), rgba(15, 157, 145, .12)), #151f33;
+}
+:root[data-theme="dark"] .equipment-module .equipment-hero-copy h2,
+:root[data-theme="dark"] .equipment-module .equipment-control-heading,
+:root[data-theme="dark"] .equipment-module .equipment-list-title,
+:root[data-theme="dark"] .equipment-module .equipment-info-panel .panel-head h3,
+:root[data-theme="dark"] .equipment-module .equipment-detail > .panel > .panel-head h3,
+:root[data-theme="dark"] .equipment-module .equipment-info-grid b,
+:root[data-theme="dark"] .equipment-module .equipment-kpi b,
+:root[data-theme="dark"] .equipment-module .equipment-part-card-head b,
+:root[data-theme="dark"] .equipment-module .equipment-part-card-grid b,
+:root[data-theme="dark"] .equipment-module .equipment-create-modal .modal-head h2 {
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .equipment-module .equipment-detail-eyebrow,
+:root[data-theme="dark"] .equipment-module .equipment-hero-copy p,
+:root[data-theme="dark"] .equipment-module .equipment-hero-copy small,
+:root[data-theme="dark"] .equipment-module .equipment-qr small,
+:root[data-theme="dark"] .equipment-module .equipment-info-grid small,
+:root[data-theme="dark"] .equipment-module .equipment-part-card-grid small,
+:root[data-theme="dark"] .equipment-module .equipment-kpi span,
+:root[data-theme="dark"] .equipment-module .equipment-info-panel .panel-head p,
+:root[data-theme="dark"] .equipment-module .equipment-detail > .panel > .panel-head p {
+  color: #a4b0c5;
+}
+:root[data-theme="dark"] .equipment-module .equipment-control-icon,
+:root[data-theme="dark"] .equipment-module .equipment-icon,
+:root[data-theme="dark"] .equipment-module .equipment-kpi svg {
+  background: #263751;
+  color: #c8d8f4;
+}
+:root[data-theme="dark"] .equipment-module .equipment-tag,
+:root[data-theme="dark"] .equipment-module .equipment-count,
+:root[data-theme="dark"] .equipment-module .equipment-selected-count {
+  border-color: #40516d;
+  background: #263751;
+  color: #c8d8f4;
+}
+:root[data-theme="dark"] .equipment-module .equipment-qr,
+:root[data-theme="dark"] .equipment-module .equipment-kpi {
+  border-color: #33415b;
+  background: #1b2940;
+}
+:root[data-theme="dark"] .equipment-module .equipment-info-panel .panel-head,
+:root[data-theme="dark"] .equipment-module .equipment-detail > .panel > .panel-head {
+  border-color: #33415b;
+  background: #1b2940;
+}
+:root[data-theme="dark"] .equipment-module .equipment-info-grid > div {
+  border-color: #33415b;
+}
+:root[data-theme="dark"] .equipment-module .equipment-filters :is(input, select),
+:root[data-theme="dark"] .equipment-module .equipment-search,
+:root[data-theme="dark"] .equipment-module .equipment-create-modal .form-grid :is(input, select, textarea) {
+  border-color: #40516d;
+  background: #202e45;
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .equipment-module .equipment-filters :is(input, select)::placeholder,
+:root[data-theme="dark"] .equipment-module .equipment-search::placeholder {
+  color: #8998b2;
+}
+:root[data-theme="dark"] .equipment-module .equipment-filter-reset {
+  border-color: #40516d;
+  background: #202e45;
+  color: #c1cde0;
+}
+:root[data-theme="dark"] .equipment-module .equipment-detail table thead th {
+  border-color: #33415b;
+  background: #1b2940;
+  color: #a4b0c5;
+}
+:root[data-theme="dark"] .equipment-module .equipment-detail table tbody td {
+  border-color: #33415b;
+  color: #dce5f3;
+}
+:root[data-theme="dark"] .equipment-module .equipment-detail table tbody tr:hover {
+  background: #1b2940;
+}
+:root[data-theme="dark"] .equipment-module .equipment-part-stock-status.in-stock {
+  border: 1px solid #315b49;
+  background: #18382d;
+  color: #b6d7c5;
+}
+:root[data-theme="dark"] .equipment-module .equipment-part-stock-status.out-stock {
+  border: 1px solid #704343;
+  background: #3b2428;
+  color: #f1b7b7;
+}
+:root[data-theme="dark"] .equipment-module .equipment-part-stock-status.unlisted {
+  border: 1px solid #70562f;
+  background: #3b3020;
+  color: #f1d09b;
+}
+:root[data-theme="dark"] .equipment-module .equipment-critical-badge {
+  border: 1px solid #704343;
+  background: #3b2428;
+  color: #f1b7b7;
+}
+:root[data-theme="dark"] .equipment-module .equipment-empty {
+  color: #a4b0c5;
+}
+:root[data-theme="dark"] .equipment-module .equipment-error {
+  border-color: #704343;
+  background: #3b2428;
+  color: #f1b7b7;
+}
+:root[data-theme="dark"] .equipment-module .equipment-focus-note {
+  border-color: #40516d;
+  background: #1b2940;
+  color: #bdc9dc;
+}
+:root[data-theme="dark"] .equipment-module .equipment-create-modal .form-grid label {
+  color: #dce5f3;
+}
+:root[data-theme="dark"] .equipment-module .equipment-create-modal .form-grid label small {
+  color: #a4b0c5;
+}
+@media (max-width: 760px) {
+  .equipment-module { gap: 14px; }
+  .equipment-create-modal {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+    border-radius: 15px;
+  }
+  .equipment-create-modal .modal-actions { padding-bottom: max(13px, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .equipment-module *,
+  .equipment-create-modal * { transition: none !important; animation: none !important; }
+}

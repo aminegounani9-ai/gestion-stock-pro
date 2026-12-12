@@ -35,6 +35,7 @@ import "./v30-warehouse-floorplan.css";
 import "./v31-spare-parts-dashboard.css";
 import "./v32-project-management-dark.css";
 import "./v33-professional-reports.css";
+import "./v34-equipment-dark.css";
 
 const root = document.getElementById("root");
 if (root) {
