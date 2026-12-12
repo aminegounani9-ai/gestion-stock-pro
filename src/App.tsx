@@ -18,7 +18,6 @@ import type { Company, Product } from "./lib/supabase";
 
 type Page = "dashboard" | "projects" | "requests" | "products" | "categories" | "stock" | "warehouses" | "suppliers" | "customers" | "purchases" | "sales" | "transfers" | "inventory" | "locations" | "lots" | "spareParts" | "returns" | "expenses" | "payments" | "reports" | "users" | "settings" | "organization" | "equipment" | "warehouseMap" | "mobileAssistant" | "controlCenter" | "ownerCenter";
 type Lang = "fr" | "en" | "ar";
-type ThemeMode = "light";
 type ThemeAccent = "blue" | "teal" | "violet";
 const tr=(lang:Lang,fr:string,en:string,ar:string)=>lang==="ar"?ar:lang==="en"?en:fr;
 const demoTourSteps: { page: Page; title: { fr:string; en:string; ar:string }; description: { fr:string; en:string; ar:string } }[] = [
@@ -159,7 +158,6 @@ export default function App() {
   const [equipmentSeed,setEquipmentSeed] = useState<string|null>(() => new URLSearchParams(window.location.search).get("equipment"));
   const [requestEquipmentId,setRequestEquipmentId]=useState<string|null>(null);
   const [lang, setLang] = useState<Lang>(() => { const saved=localStorage.getItem("gsp_lang"); return saved==="en"||saved==="ar"||saved==="fr"?saved:"fr"; });
-  const themeMode: ThemeMode = "light";
   const [themeAccent,setThemeAccent]=useState<ThemeAccent>(()=>{const saved=localStorage.getItem("gsp_theme_accent");return saved==="teal"||saved==="violet"||saved==="blue"?saved:"blue";});
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
