@@ -1,0 +1,55 @@
+/* V63 — Global RTL and bidirectional layout polish.
+   Presentation only: preserves component behavior, data and business rules. */
+[dir="rtl"] .app-shell .page-content {
+  direction: rtl;
+}
+[dir="rtl"] .app-shell .page-content :is(.page-heading,.panel-head,.section-heading,.form-grid label,.field-label,.empty-state) {
+  text-align: start;
+}
+[dir="rtl"] .app-shell .page-content :is(input:not([type="email"]):not([type="url"]):not([type="number"]):not([type="date"]):not([type="time"]),textarea,select) {
+  direction: rtl;
+  text-align: start;
+}
+[dir="rtl"] .app-shell .page-content :is(input[type="email"],input[type="url"],input[type="number"],input[type="date"],input[type="time"]) {
+  direction: ltr;
+  text-align: start;
+}
+[dir="rtl"] .app-shell .page-content :is(.table-wrap,.table-container,.data-table-wrap) {
+  direction: rtl;
+}
+[dir="rtl"] .app-shell .page-content table {
+  direction: rtl;
+  text-align: start;
+}
+[dir="rtl"] .app-shell .page-content :is(th,td) {
+  text-align: start;
+}
+[dir="rtl"] .app-shell .page-content :is(.product-cell,.member-cell,.user-cell,.supplier-cell,.customer-cell) {
+  direction: rtl;
+  text-align: start;
+}
+[dir="rtl"] .app-shell .page-content :is(.member-actions,.row-actions,.panel-actions,.table-actions) {
+  margin-inline-start: auto;
+}
+[dir="rtl"] .app-shell .page-content :is(.table-search,.search-box,.search-field) {
+  direction: rtl;
+}
+[dir="rtl"] .app-shell .page-content :is(.modal-card,.dialog-card,.drawer-panel) {
+  text-align: start;
+}
+[dir="rtl"] .app-shell .page-content :is(.form-grid,.form-row,.filter-row) {
+  direction: rtl;
+}
+@media (max-width: 760px) {
+  [dir="rtl"] .app-shell .page-content :is(.panel-head,.page-heading) {
+    text-align: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [dir="rtl"] .app-shell .page-content * {
+    scroll-behavior: auto !important;
+  }
+}
+:root[data-theme="dark"] [dir="rtl"] .app-shell .page-content :is(input,textarea,select) {
+  color-scheme: dark;
+}
