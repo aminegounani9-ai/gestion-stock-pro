@@ -3,6 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var accent = localStorage.getItem("gsp_theme_accent") || "blue";
+          localStorage.setItem("gsp_theme_mode", "light");
+          document.documentElement.dataset.theme = "light";
+          document.documentElement.dataset.themeAccent = accent;
+          document.documentElement.style.colorScheme = "light";
+        } catch (_) {}
+      })();
+    </script>
     <meta name="theme-color" content="#172554" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
