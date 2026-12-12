@@ -51,3 +51,14 @@
   .app-shell>.sidebar .sidebar-bottom .help-card{display:flex!important}
   .app-shell>.sidebar .sidebar-bottom .user-mini{display:flex!important}
 }
+
+/* User-selected accent palette, shared by navigation and focus affordances. */
+:root[data-theme-accent=blue]{--gsp-accent:#2876c7;--gsp-accent-soft:#e7f2ff}
+:root[data-theme-accent=teal]{--gsp-accent:#0f9488;--gsp-accent-soft:#d9f5ef}
+:root[data-theme-accent=violet]{--gsp-accent:#7656c9;--gsp-accent-soft:#eee9ff}
+:root[data-theme=dark][data-theme-accent=blue]{--gsp-accent:#38bdf8;--gsp-accent-soft:#12344a}
+:root[data-theme=dark][data-theme-accent=teal]{--gsp-accent:#2dd4bf;--gsp-accent-soft:#103a37}
+:root[data-theme=dark][data-theme-accent=violet]{--gsp-accent:#b49aff;--gsp-accent-soft:#30264b}
+.app-shell .sidebar .nav-item.active{border-color:color-mix(in srgb,var(--gsp-accent) 28%,transparent);box-shadow:inset 3px 0 var(--gsp-accent)}
+.app-shell[dir=rtl] .sidebar .nav-item.active{box-shadow:inset -3px 0 var(--gsp-accent)}
+.app-shell .sidebar .nav-item.active svg{color:var(--gsp-accent)}
