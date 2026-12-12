@@ -609,11 +609,12 @@ export default function App() {
       if (!active) return;
       console.error("[Gestion Stock Pro] Startup exceeded 20 seconds; releasing the loading screen.");
       setLoading(false);
+      const currentLang = document.documentElement.lang;
       flash(
         "error",
-        lang === "ar"
+        currentLang === "ar"
           ? "الاتصال بالخادم يستغرق وقتاً طويلاً. تحقق من الإنترنت ثم أعد تحميل الصفحة."
-          : lang === "en"
+          : currentLang === "en"
             ? "Server connection is taking too long. Check your connection and reload the page."
             : "La connexion au serveur prend trop de temps. Vérifiez votre connexion puis actualisez la page."
       );
@@ -652,7 +653,7 @@ export default function App() {
       window.clearTimeout(bootTimeout);
       subscription.unsubscribe();
     };
-  }, [loadCompanies, lang]);
+  }, [loadCompanies]);
 
   useEffect(()=>{if(!company||!session?.user?.id)return;void loadNotifications();const timer=window.setInterval(()=>void loadNotifications(),30000);return()=>window.clearInterval(timer)},[company?.id,session?.user?.id,loadNotifications]);
 
