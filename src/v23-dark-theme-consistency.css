@@ -1,0 +1,106 @@
+/* V23 — coherent dark-theme surfaces and contrast.
+   Uses the app's existing data-theme="dark" preference; presentation only. */
+:root[data-theme="dark"] {
+  --gsp-v23-page: #0d1424;
+  --gsp-v23-surface: #151f33;
+  --gsp-v23-raised: #1b2940;
+  --gsp-v23-border: #33415b;
+  --gsp-v23-text: #e8edf7;
+  --gsp-v23-muted: #a4b0c5;
+  --gsp-v23-hover: rgb(124 161 255 / 9%);
+}
+:root[data-theme="dark"] .app-shell,
+:root[data-theme="dark"] .main-area,
+:root[data-theme="dark"] .page-content {
+  color: var(--gsp-v23-text);
+}
+:root[data-theme="dark"] .page-heading h1,
+:root[data-theme="dark"] .panel-head h3,
+:root[data-theme="dark"] .stat-value,
+:root[data-theme="dark"] .modal-head h2,
+:root[data-theme="dark"] .breadcrumbs b {
+  color: var(--gsp-v23-text);
+}
+:root[data-theme="dark"] .page-heading p,
+:root[data-theme="dark"] .eyebrow,
+:root[data-theme="dark"] .panel-head p,
+:root[data-theme="dark"] .stat-card > span,
+:root[data-theme="dark"] .stat-card small,
+:root[data-theme="dark"] .breadcrumbs {
+  color: var(--gsp-v23-muted);
+}
+:root[data-theme="dark"] .app-shell .panel,
+:root[data-theme="dark"] .app-shell .stat-card,
+:root[data-theme="dark"] .app-shell .modal-card,
+:root[data-theme="dark"] .app-shell .settings-card,
+:root[data-theme="dark"] .app-shell .notification-popover {
+  background: var(--gsp-v23-surface);
+  border-color: var(--gsp-v23-border);
+  color: var(--gsp-v23-text);
+}
+:root[data-theme="dark"] .app-shell :is(input, select, textarea),
+:root[data-theme="dark"] .app-shell .global-search,
+:root[data-theme="dark"] .app-shell .table-search {
+  background-color: var(--gsp-v23-raised);
+  border-color: var(--gsp-v23-border);
+  color: var(--gsp-v23-text);
+}
+:root[data-theme="dark"] .app-shell :is(input, textarea)::placeholder {
+  color: #8998b2;
+  opacity: 1;
+}
+:root[data-theme="dark"] .app-shell .table-wrap {
+  border-color: var(--gsp-v23-border);
+  background: var(--gsp-v23-surface);
+}
+:root[data-theme="dark"] .app-shell .table-wrap :is(th, td) {
+  border-color: var(--gsp-v23-border);
+}
+:root[data-theme="dark"] .app-shell .table-wrap th {
+  background: var(--gsp-v23-raised);
+  color: var(--gsp-v23-muted);
+}
+:root[data-theme="dark"] .app-shell .table-wrap td {
+  color: var(--gsp-v23-text);
+}
+:root[data-theme="dark"] .app-shell .table-wrap tbody tr:hover {
+  background: var(--gsp-v23-hover);
+}
+:root[data-theme="dark"] .app-shell .secondary-btn,
+:root[data-theme="dark"] .app-shell .icon-btn {
+  background: var(--gsp-v23-raised);
+  border-color: var(--gsp-v23-border);
+  color: var(--gsp-v23-text);
+}
+:root[data-theme="dark"] .app-shell .empty-state {
+  border-color: var(--gsp-v23-border);
+  background: var(--gsp-v23-raised);
+  color: var(--gsp-v23-muted);
+}
+:root[data-theme="dark"] .app-shell .modal-backdrop {
+  background: rgb(2 6 16 / 82%);
+}
+:root[data-theme="dark"] .app-shell :is(button, a, input, select, textarea):focus-visible {
+  outline-color: #9bb8ff;
+}
+:root[data-theme="dark"] .app-shell :is(input, select, textarea):disabled {
+  background: #202d43;
+  color: #8998b2;
+  opacity: .78;
+}
+@media (max-width: 760px) {
+  :root[data-theme="dark"] .app-shell .panel {
+    background: var(--gsp-v23-surface);
+  }
+}
+@media (prefers-contrast: more) {
+  :root[data-theme="dark"] {
+    --gsp-v23-border: #71819d;
+    --gsp-v23-muted: #c4cee0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="dark"] .app-shell * {
+    scroll-behavior: auto;
+  }
+}
