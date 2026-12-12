@@ -1,0 +1,86 @@
+/*
+ * Gestion Stock Pro — Spare-parts workspace V13.
+ * Scoped visual-only refinement for the spare-parts dashboard and compatibility workspace.
+ */
+.spare-parts-mobile .sp-compat-dashboard { gap:12px; }
+.spare-parts-mobile .sp-compat-stat {
+  min-height:88px; padding:15px 16px; border-radius:14px;
+  box-shadow:0 4px 16px rgba(23,37,84,.055);
+  transition:border-color 150ms ease,transform 150ms ease,box-shadow 150ms ease;
+}
+.spare-parts-mobile .sp-compat-stat:hover { transform:translateY(-1px); box-shadow:0 8px 22px rgba(23,37,84,.09); }
+.spare-parts-mobile .sp-compat-stat span { font-size:10px; letter-spacing:.12px; }
+.spare-parts-mobile .sp-compat-stat b { font-size:25px; letter-spacing:-.5px; }
+.spare-parts-mobile .sp-compat-toolbar { padding:13px; border:1px solid var(--gsp-border,#e2e8f0); border-radius:13px; background:var(--gsp-surface-muted,#f4f6fa); }
+.spare-parts-mobile .sp-compat-toolbar>input { max-width:none; min-height:43px; border-radius:10px; }
+.spare-parts-mobile .sp-compat-filter { min-height:36px; padding:7px 11px; }
+.spare-parts-mobile .sp-compat-table { border-collapse:separate; border-spacing:0; }
+.spare-parts-mobile .sp-compat-table thead th { position:sticky; top:0; z-index:1; background:var(--gsp-surface-muted,#f4f6fa); }
+.spare-parts-mobile .sp-compat-table tbody tr { transition:background-color 140ms ease; }
+.spare-parts-mobile .sp-compat-table tbody tr:hover { background:var(--gsp-accent-soft,#edf2ff); }
+.spare-parts-mobile .sp-compat-import-toolbar { border-color:var(--gsp-border,#dce5f1); border-radius:14px; }
+.spare-parts-mobile .sp-compat-picker { border-color:var(--gsp-border,#dfe7f2); border-radius:14px; }
+.spare-parts-mobile .sp-compat-option { min-height:50px; }
+.spare-parts-mobile .sp-compat-option:focus-within { outline:2px solid var(--gsp-accent,#315eCA); outline-offset:2px; }
+.spare-parts-mobile .sp-compat-add-stock,.spare-parts-mobile .sp-compat-edit { min-height:36px; border-radius:9px; }
+.spare-parts-mobile .sp-compat-status { min-height:25px; }
+.spare-parts-mobile button:focus-visible,
+.spare-parts-mobile input:focus-visible,
+.spare-parts-mobile select:focus-visible,
+.spare-parts-mobile textarea:focus-visible { outline:2px solid var(--gsp-accent,#315eca); outline-offset:2px; }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-stat {
+  background:var(--gsp-surface,#182235); border-color:var(--gsp-border,#334155); box-shadow:none;
+}
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-stat span { color:var(--gsp-text-muted,#a6b2c5); }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-stat b { color:var(--gsp-text,#e8edf6); }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-stat-in,
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-stat-low,
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-stat-out,
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-stat-unlisted { background:var(--gsp-surface-muted,#202c40); border-color:var(--gsp-border,#334155); }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-stat-in b { color:#6bd6a2; }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-stat-low b { color:#f3c46e; }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-stat-out b { color:#ff9292; }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-stat-unlisted b { color:#c1ccdc; }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-toolbar,
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-import-toolbar,
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-picker {
+  background:var(--gsp-surface-muted,#202c40); border-color:var(--gsp-border,#334155);
+}
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-import-toolbar b,
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-picker-head b { color:var(--gsp-text,#e8edf6); }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-import-toolbar small,
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-picker-head small { color:var(--gsp-text-muted,#a6b2c5); }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-filter,
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-toolbar>input,
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-option {
+  background:var(--gsp-surface,#182235); border-color:var(--gsp-border,#334155); color:var(--gsp-text-muted,#a6b2c5);
+}
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-filter.active,
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-option.selected {
+  background:var(--gsp-accent-soft,#253b66); border-color:var(--gsp-accent,#527bd5); color:var(--gsp-text,#e8edf6);
+}
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-option span b,
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-picker-head>span { color:#b9ccff; }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-empty-hint { background:var(--gsp-surface,#182235); border-color:var(--gsp-border,#334155); color:var(--gsp-text-muted,#a6b2c5); }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-status.in { color:#8be0b4; background:#173c32; }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-status.low { color:#f5d18a; background:#49391d; }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-status.out { color:#ffaaaa; background:#48272c; }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-status.unlisted { color:#c5cfdd; background:#303d50; }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-critical { color:#ffb4c0; background:#482735; }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-normal { color:#c5cfdd; background:#303d50; }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-add-stock,
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-edit { background:#263b63; border-color:#425f98; color:#d5e2ff; }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-table thead th { background:var(--gsp-surface-muted,#202c40); color:var(--gsp-text-muted,#a6b2c5); }
+:root[data-theme="dark"] .spare-parts-mobile .sp-compat-table tbody tr:hover { background:#253652; }
+@media(max-width:760px) {
+ .spare-parts-mobile .sp-compat-dashboard { gap:8px; }
+ .spare-parts-mobile .sp-compat-stat { min-height:76px; padding:11px; }
+ .spare-parts-mobile .sp-compat-stat b { font-size:21px; }
+ .spare-parts-mobile .sp-compat-toolbar { padding:10px; }
+ .spare-parts-mobile .sp-compat-filter { min-width:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .spare-parts-mobile .sp-compat-stat,
+ .spare-parts-mobile .sp-compat-table tbody tr { transition:none!important; }
+ .spare-parts-mobile .sp-compat-stat:hover { transform:none; }
+}
