@@ -57,6 +57,7 @@ import "./v55-global-accessibility-responsive.css";
 import "./v59-warehouse-workflows.css";
 import "./v58-finance-operations.css";
 import "./v60-purchases-suppliers.css";
+import "./v62-catalog-products.css";
 
 const root = document.getElementById("root");
 if (root) {
