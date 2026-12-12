@@ -1,0 +1,38 @@
+/* V60 — Purchase and supplier workspace refinement. Presentation only. */
+.page-content:has(.simple-list) .simple-list{gap:10px}
+.page-content:has(.simple-list) .simple-row{padding:15px 16px;border-radius:14px;box-shadow:0 4px 14px rgba(15,35,70,.035)}
+.page-content:has(.simple-list) .simple-row .list-icon{width:42px;height:42px;flex-basis:42px;border-radius:13px}
+.page-content:has(.simple-list) .simple-row>div b{font-size:.82rem;letter-spacing:-.01em}
+.page-content:has(.simple-list) .simple-row>div small{font-size:.73rem;line-height:1.45}
+.page-content:has(.panel-head) .panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 21px}
+.page-content:has(.panel-head) .panel-head h3{font-size:1rem;font-weight:800;letter-spacing:-.02em}
+.page-content:has(.panel-head) .panel-head p{margin-top:5px;color:var(--gsp-color-content-muted,#748095);font-size:.78rem}
+.page-content:has(.panel-head) .panel-head .primary-btn{min-height:40px;border-radius:10px;box-shadow:0 5px 14px rgba(49,94,202,.14)}
+.page-content:has(.panel-head) .table-wrap{border-radius:14px;box-shadow:0 5px 18px rgba(15,35,70,.035)}
+.page-content:has(.panel-head) .table-wrap thead th{padding:14px 15px;font-size:.69rem;text-transform:uppercase;letter-spacing:.055em}
+.page-content:has(.panel-head) .table-wrap tbody td{padding:14px 15px;font-size:.79rem}
+.page-content:has(.panel-head) .table-wrap tbody td:first-child{font-weight:720;color:var(--gsp-color-content,#243047)}
+.page-content:has(.panel-head) .table-wrap tbody tr{transition:background .14s}
+.page-content:has(.panel-head) .table-wrap tbody tr:hover{background:color-mix(in srgb,var(--gsp-color-brand,#3157c8) 4%,transparent)}
+.page-content:has(.panel-head) .table-wrap .status-pill{min-height:24px;padding:4px 9px;font-size:.68rem;font-weight:800}
+.page-content:has(.panel-head) .table-wrap button{min-height:32px;border-radius:9px}
+.page-content:has(.panel-head) .table-wrap .ops-icon-btn{width:34px;height:34px}
+.page-content:has(.panel-head) .table-wrap td small{display:block;margin-top:4px;color:var(--gsp-color-content-muted,#748095);font-size:.7rem}
+.page-content:has(.panel-head) .table-wrap td input,
+.page-content:has(.panel-head) .table-wrap td select{min-height:36px;max-width:100%;border:1px solid var(--gsp-color-outline,#dbe3ef);border-radius:8px;padding:7px 9px;background:var(--gsp-color-surface,#fff);color:var(--gsp-color-content,#243047)}
+.page-content:has(.panel-head) .table-wrap td input:focus,
+.page-content:has(.panel-head) .table-wrap td select:focus{outline:0;border-color:var(--gsp-color-brand,#3157c8);box-shadow:0 0 0 3px rgba(49,87,200,.12)}
+.page-content:has(.panel-head) .table-wrap tfoot td{padding:13px 15px;background:var(--gsp-color-canvas,#f7f9fc);font-weight:800;font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+ .page-content:has(.panel-head) .panel-head{align-items:flex-start;padding:15px 16px}
+ .page-content:has(.panel-head) .panel-head .primary-btn{min-height:38px;padding:8px 11px;font-size:.76rem}
+ .page-content:has(.simple-list) .simple-row{padding:12px}
+ .page-content:has(.simple-list) .simple-row .list-icon{width:36px;height:36px;flex-basis:36px}
+ .page-content:has(.panel-head) .table-wrap table{min-width:720px}
+}
+@media(prefers-reduced-motion:reduce){.page-content:has(.panel-head) .table-wrap tbody tr{transition:none!important}}
+:root[data-theme=dark] .page-content:has(.panel-head) .table-wrap{box-shadow:0 8px 22px rgba(0,0,0,.13)}
+:root[data-theme=dark] .page-content:has(.panel-head) .table-wrap thead th,
+:root[data-theme=dark] .page-content:has(.panel-head) .table-wrap tfoot td{background:var(--gsp-color-canvas,#101827)}
+:root[data-theme=dark] .page-content:has(.panel-head) .table-wrap td input,
+:root[data-theme=dark] .page-content:has(.panel-head) .table-wrap td select{background:var(--gsp-color-surface,#151e2d);color:var(--gsp-color-content,#e5edf8);border-color:var(--gsp-color-outline,#303b4c)}
