@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import ModalPortal from "./ModalPortal";
 import type { FormEvent } from "react";
 import { Plus, Trash2, BarChart3, Pencil, X } from "lucide-react";
@@ -36,7 +36,7 @@ export default function StockOperations({page,companyId,defaultWarehouseId:assig
   const canTransfer=access?access.isAdmin||access.canTransfer:["owner","admin","director","manager","warehouse"].includes(role);
   const canReceive=access?access.isAdmin||access.canReceive:["owner","admin","director","manager","warehouse"].includes(role);
   const canWrite=access?(access.isAdmin||(page==="transfers"?access.canTransfer:page==="inventory"?access.canInventory:page==="locations"?(access.canCreate||access.canEdit||access.canDelete):page==="lots"?access.canReceive||access.canEdit:page==="returns"?access.canCreate||access.canIssue||access.canReceive:page==="payments"||page==="expenses"?(access.canCreate||access.canEdit):access.canCreate||access.canEdit)):((["owner","admin","director","manager"].includes(role))||(role==="warehouse"&&["transfers","inventory","returns","locations","lots"].includes(page))||(role==="sales"&&["returns","payments"].includes(page)));
-  const [rows,setRows]=useState<any[]>([]); const [locationRows,setLocationRows]=useState<any[]>([]); const [busy,setBusy]=useState(false); const [loading,setLoading]=useState(true);
+  const submitLock=useRef(false); const [rows,setRows]=useState<any[]>([]); const [locationRows,setLocationRows]=useState<any[]>([]); const [busy,setBusy]=useState(false); const [loading,setLoading]=useState(true);
   const [form,setForm]=useState<Record<string,string>>({}); const [editingId,setEditingId]=useState<string|null>(null); const [formOpen,setFormOpen]=useState(false); const [lines,setLines]=useState<Line[]>([{product_id:"",quantity:"",unit_price:""}]);
   const [start,setStart]=useState(new Date(new Date().getFullYear(),new Date().getMonth(),1).toISOString().slice(0,10));
   const [end,setEnd]=useState(new Date().toISOString().slice(0,10));
@@ -97,8 +97,7 @@ export default function StockOperations({page,companyId,defaultWarehouseId:assig
     if(!window.confirm("Approuver ce transfert ? Aucun stock ne bouge avant expedition."))return;
     setBusy(true);
     try{
-      const {error}=await supabase!.rpc("approve_stock_transfer",{p_company_id:companyId,p_transfer_id:id});
-      if(error)throw error;
+      const {error}=await supabase!.rpc("approve_stock_transfer",{p_company_id:companyId,p_transfer_id:id});      if(error)throw error;
       await load();
     }catch(e:any){window.alert(e.message)}
     finally{setBusy(false)}
@@ -142,7 +141,7 @@ export default function StockOperations({page,companyId,defaultWarehouseId:assig
   const removeLine=(i:number)=>setLines(a=>a.filter((_,n)=>n!==i));
   const reset=()=>{setForm({});setEditingId(null);setLines([{product_id:"",quantity:"",unit_price:""}])};
   async function submit(e:FormEvent){
-    e.preventDefault();if(!supabase)return;setBusy(true);
+    e.preventDefault();if(!supabase||submitLock.current)return;submitLock.current=true;setBusy(true);
     try{
       if(page==="locations"){
         const capacityError=validateOptionalNonNegative(form.capacity,"La capacité");if(capacityError)throw new Error(capacityError);const payload={warehouse_id:form.warehouse,parent_id:form.parent||null,code:form.code.trim(),name:form.name.trim(),location_type:form.location_type||"bin",capacity:form.capacity?Number(form.capacity):null,capacity_unit:form.capacity_unit||null,notes:form.note||null};
@@ -181,7 +180,7 @@ export default function StockOperations({page,companyId,defaultWarehouseId:assig
         }
       }
       reset();setFormOpen(false);setEditingId(null);await load();await onSaved();
-    }catch(e:any){window.alert(e.message)}finally{setBusy(false)}
+    }catch(e:any){window.alert(e.message)}finally{submitLock.current=false;setBusy(false)}
   }
   const productCost=products.reduce((n,p)=>n+Number(p.purchase_price||0)*Number(report.balances.filter((b:any)=>b.product_id===p.id).reduce((q:number,b:any)=>q+Number(b.quantity_on_hand||0),0)),0);
   const low=products.filter(p=>p.is_active).filter(p=>Number(report.balances.filter((b:any)=>b.product_id===p.id).reduce((q:number,b:any)=>q+Number(b.quantity_on_hand||0),0))<=Number(p.min_stock||0)).length;
@@ -197,8 +196,7 @@ export default function StockOperations({page,companyId,defaultWarehouseId:assig
     const blob=new Blob(["\\ufeff"+csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="rapport-stock-maintenance-"+start+"-"+end+".csv";a.click();URL.revokeObjectURL(url);
   }
   const locationsForWarehouse=locationRows.filter(x=>x.warehouse_id===form.warehouse);
-  const lineEditor=<div className="ops-lines"><div className="ops-lines-head"><b>{t.product}</b><b>{t.qty}</b>{false&&<b>{t.price}</b>}<span/></div>{lines.map((line,i)=><div className="ops-line" key={i}><select value={line.product_id} onChange={e=>updateLine(i,"product_id",e.target.value)} required><option value="">{t.choose} {t.product}</option>{products.filter(p=>p.is_active).map(p=><option key={p.id} value={p.id}>{p.name} · {p.sku} · {categoryName(p.category_id)}</option>)}</select><input type="number" min={page==="inventory"?"0":"0.001"} step="0.001" placeholder={t.qty} value={line.quantity} onChange={e=>updateLine(i,"quantity",e.target.value)} required/>{false&&<input type="number" min="0" step="0.01" placeholder={t.price} value={line.unit_price} onChange={e=>updateLine(i,"unit_price",e.target.value)}/>}<button type="button" className="ops-icon-btn" onClick={()=>removeLine(i)} disabled={lines.length===1}><Trash2 size={15}/></button></div>)}<button type="button" className="ops-add-line" onClick={addLine}><Plus size={14}/>{t.addLine}</button></div>;
-  if(page==="reports")return <section className="ops-wrap" dir={rtl?"rtl":"ltr"}><div className="panel"><div className="panel-head"><div><h3>{label||"Rapports & analyses"}</h3><p>{t.reportHint}</p></div><button type="button" className="secondary-btn" onClick={exportReport}>Exporter CSV</button></div><div className="ops-period"><label>{t.from}<input type="date" value={start} onChange={e=>setStart(e.target.value)}/></label><label>{t.to}<input type="date" value={end} onChange={e=>setEnd(e.target.value)}/></label></div><div className="ops-kpis">{reportCards.map(x=><div className="ops-kpi" key={x.title}><span>{x.title}</span><b>{x.value}</b></div>)}</div><div className="ops-comparison"><h4>{t.comparison}</h4>{reportBars.map(bar=><div className="ops-comparison-row" key={bar.label}><div><span>{bar.label}</span><b>{Number(bar.value).toLocaleString()}</b></div><div className="ops-comparison-track"><i style={{width:(Math.max(0,bar.value)/Math.max(1,...reportBars.map(x=>x.value))*100)+"%"}}/></div></div>)}</div><div className="ops-report-note"><BarChart3 size={18}/>{t.reportHint}</div></div></section>;
+  const lineEditor=<div className="ops-lines"><div className="ops-lines-head"><b>{t.product}</b><b>{t.qty}</b>{false&&<b>{t.price}</b>}<span/></div>{lines.map((line,i)=><div className="ops-line" key={i}><select value={line.product_id} onChange={e=>updateLine(i,"product_id",e.target.value)} required><option value="">{t.choose} {t.product}</option>{products.filter(p=>p.is_active).map(p=><option key={p.id} value={p.id}>{p.name} · {p.sku} · {categoryName(p.category_id)}</option>)}</select><input type="number" min={page==="inventory"?"0":"0.001"} step="0.001" placeholder={t.qty} value={line.quantity} onChange={e=>updateLine(i,"quantity",e.target.value)} required/>{false&&<input type="number" min="0" step="0.01" placeholder={t.price} value={line.unit_price} onChange={e=>updateLine(i,"unit_price",e.target.value)}/>}<button type="button" className="ops-icon-btn" onClick={()=>removeLine(i)} disabled={lines.length===1}><Trash2 size={15}/></button></div>)}<button type="button" className="ops-add-line" onClick={addLine}><Plus size={14}/>{t.addLine}</button></div>;  if(page==="reports")return <section className="ops-wrap" dir={rtl?"rtl":"ltr"}><div className="panel"><div className="panel-head"><div><h3>{label||"Rapports & analyses"}</h3><p>{t.reportHint}</p></div><button type="button" className="secondary-btn" onClick={exportReport}>Exporter CSV</button></div><div className="ops-period"><label>{t.from}<input type="date" value={start} onChange={e=>setStart(e.target.value)}/></label><label>{t.to}<input type="date" value={end} onChange={e=>setEnd(e.target.value)}/></label></div><div className="ops-kpis">{reportCards.map(x=><div className="ops-kpi" key={x.title}><span>{x.title}</span><b>{x.value}</b></div>)}</div><div className="ops-comparison"><h4>{t.comparison}</h4>{reportBars.map(bar=><div className="ops-comparison-row" key={bar.label}><div><span>{bar.label}</span><b>{Number(bar.value).toLocaleString()}</b></div><div className="ops-comparison-track"><i style={{width:(Math.max(0,bar.value)/Math.max(1,...reportBars.map(x=>x.value))*100)+"%"}}/></div></div>)}</div><div className="ops-report-note"><BarChart3 size={18}/>{t.reportHint}</div></div></section>;
   return <section className="ops-wrap" dir={rtl?"rtl":"ltr"}>
     <div className="panel">
       <div className="panel-head"><div><h3>{label}</h3><p>{rows.length} {t.records}</p></div>{canWrite&&<button type="button" className="primary-btn" onClick={()=>{reset();setForm({warehouse:defaultWarehouseId,source:defaultWarehouseId});setFormOpen(true);}}><Plus size={15}/>{t.add}</button>}</div>
