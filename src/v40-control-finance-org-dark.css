@@ -1,0 +1,219 @@
+/* V40 — Complete dark-theme surfaces for control center, organization and finance dialogs.
+   Presentation-only: alerts, assignments, finance records, validation and persistence are unchanged. */
+:root[data-theme="dark"] .control-center-module .cc-hero {
+  border-color: #33415b;
+  background: radial-gradient(circle at 92% 8%,rgba(99,102,241,.18),transparent 34%),linear-gradient(118deg,#151f33 0%,#172640 62%,#1b2940 100%);
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .control-center-module .cc-hero h2,
+:root[data-theme="dark"] .control-center-module .cc-panel .panel-head h3,
+:root[data-theme="dark"] .control-center-module .cc-stat b,
+:root[data-theme="dark"] .control-center-module .cc-notice-copy b,
+:root[data-theme="dark"] .control-center-module .cc-queue-row b {
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .control-center-module .cc-hero p,
+:root[data-theme="dark"] .control-center-module .cc-stat small,
+:root[data-theme="dark"] .control-center-module .cc-panel .panel-head p,
+:root[data-theme="dark"] .control-center-module .cc-notice-copy small,
+:root[data-theme="dark"] .control-center-module .cc-queue-row small,
+:root[data-theme="dark"] .control-center-module .cc-queue-row time {
+  color: #a4b0c5;
+}
+:root[data-theme="dark"] .control-center-module .cc-stat,
+:root[data-theme="dark"] .control-center-module .cc-panel {
+  border-color: #33415b;
+  background: #151f33;
+  color: #e8edf7;
+  box-shadow: none;
+}
+:root[data-theme="dark"] .control-center-module .cc-panel > .panel-head {
+  border-color: #33415b;
+}
+:root[data-theme="dark"] .control-center-module .cc-notice {
+  border-color: #33415b;
+}
+:root[data-theme="dark"] .control-center-module .cc-notice.unread {
+  border-color: #405b87;
+  background: linear-gradient(100deg,#203453,#1b2940);
+}
+:root[data-theme="dark"] .control-center-module .cc-notice-icon {
+  border-color: #40516d;
+  background: #202e45;
+  color: #c8d8f4;
+}
+:root[data-theme="dark"] .control-center-module .cc-read {
+  background: #18382d;
+  color: #b6d7c5;
+}
+:root[data-theme="dark"] .control-center-module .cc-read:hover { background: #204b3b; }
+:root[data-theme="dark"] .control-center-module .cc-queue-row {
+  border-color: #33415b;
+}
+:root[data-theme="dark"] .control-center-module button.cc-queue-row:hover {
+  background: #1b2940;
+}
+:root[data-theme="dark"] .control-center-module .cc-priority {
+  border-color: #40516d;
+  background: #202e45;
+  color: #dce5f3;
+}
+:root[data-theme="dark"] .control-center-module .cc-empty,
+:root[data-theme="dark"] .control-center-module .cc-footnote {
+  border-color: #40516d;
+  background: #1b2940;
+  color: #a4b0c5;
+}
+:root[data-theme="dark"] .control-center-module .cc-error {
+  border-color: #704343;
+  background: #3b2428;
+  color: #f1b7b7;
+}
+:root[data-theme="dark"] .control-center-module .cc-refresh {
+  border-color: #40516d;
+  background: #202e45;
+  color: #dce5f3;
+}
+:root[data-theme="dark"] .control-center-module .cc-refresh:hover:not(:disabled) {
+  border-color: #627fae;
+  background: #263751;
+}
+:root[data-theme="dark"] .org-management-shell .org-tabs,
+:root[data-theme="dark"] .org-management-shell .org-multi-scope-field,
+:root[data-theme="dark"] .org-management-shell .org-management-scope-picker,
+:root[data-theme="dark"] .org-management-shell .org-project-permissions,
+:root[data-theme="dark"] .org-management-shell .org-permissions,
+:root[data-theme="dark"] .org-management-shell .org-assignment-toolbar,
+:root[data-theme="dark"] .org-management-shell .org-management-card {
+  border-color: #33415b;
+  background: #1b2940;
+  color: #dce5f3;
+}
+:root[data-theme="dark"] .org-management-shell .org-tabs button { color: #a4b0c5; }
+:root[data-theme="dark"] .org-management-shell .org-tabs button:hover,
+:root[data-theme="dark"] .org-management-shell .org-tabs button.active {
+  border-color: #536b91;
+  background: #263751;
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .org-management-shell .org-tabs button span {
+  background: #263751;
+  color: #c1cde0;
+}
+:root[data-theme="dark"] .org-management-shell .org-scope-choice,
+:root[data-theme="dark"] .org-management-shell .org-permissions label,
+:root[data-theme="dark"] .org-management-shell .org-project-assignment {
+  border-color: #40516d;
+  background: #202e45;
+  color: #dce5f3;
+}
+:root[data-theme="dark"] .org-management-shell .org-scope-choice b,
+:root[data-theme="dark"] .org-management-shell .org-project-permissions h4,
+:root[data-theme="dark"] .org-management-shell .org-scope-picker-head label {
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .org-management-shell .org-scope-choice small,
+:root[data-theme="dark"] .org-management-shell .org-project-permissions p,
+:root[data-theme="dark"] .org-management-shell .org-assignment-toolbar p,
+:root[data-theme="dark"] .org-management-shell .org-scope-empty {
+  color: #a4b0c5;
+}
+:root[data-theme="dark"] .org-management-shell .org-scope-search,
+:root[data-theme="dark"] .org-management-shell .org-assignment-body :is(input:not([type="checkbox"]),select),
+:root[data-theme="dark"] .org-management-shell .org-project-assignment select {
+  border-color: #40516d;
+  background: #202e45;
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .org-management-shell .org-director-row {
+  border-color: #33415b;
+  color: #dce5f3;
+}
+:root[data-theme="dark"] .org-management-shell .org-director-row:hover {
+  background: #1b2940;
+}
+:root[data-theme="dark"] .org-assignment-modal {
+  border-color: #33415b;
+  background: #151f33;
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .org-assignment-modal > .modal-head {
+  border-color: #33415b;
+  background: #1b2940;
+}
+:root[data-theme="dark"] .org-assignment-modal > .modal-head h3 { color: #e8edf7; }
+:root[data-theme="dark"] .org-assignment-modal > .modal-head p { color: #a4b0c5; }
+:root[data-theme="dark"] .org-assignment-body > label { color: #dce5f3; }
+:root[data-theme="dark"] .org-assignment-body :is(input,select) {
+  border-color: #40516d;
+  background: #202e45;
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .org-assignment-modal .modal-actions {
+  border-color: #33415b;
+  background: #1b2940;
+}
+:root[data-theme="dark"] .ops-form {
+  border-color: #33415b;
+  background: #151f33;
+  color: #e8edf7;
+  box-shadow: 0 28px 90px rgba(0,0,0,.5);
+}
+:root[data-theme="dark"] .ops-form .modal-head {
+  border-color: #33415b;
+  background: linear-gradient(112deg,rgba(49,94,202,.2),rgba(15,157,145,.12));
+}
+:root[data-theme="dark"] .ops-form .modal-head h3 { color: #e8edf7; }
+:root[data-theme="dark"] .ops-form .modal-head .eyebrow {
+  background: rgba(96,133,214,.18);
+  color: #a9c1fa;
+}
+:root[data-theme="dark"] .ops-form .ops-fields label { color: #dce5f3; }
+:root[data-theme="dark"] .ops-form .ops-fields :is(input,select,textarea),
+:root[data-theme="dark"] .ops-form .ops-lines :is(input,select,textarea) {
+  border-color: #40516d;
+  background: #202e45;
+  color: #e8edf7;
+}
+:root[data-theme="dark"] .ops-form .ops-fields :is(input,select,textarea)::placeholder,
+:root[data-theme="dark"] .ops-form .ops-lines :is(input,select,textarea)::placeholder {
+  color: #8998b2;
+}
+:root[data-theme="dark"] .ops-form .ops-lines,
+:root[data-theme="dark"] .ops-form .ops-readonly {
+  border-color: #33415b;
+  background: #1b2940;
+  color: #c1cde0;
+}
+:root[data-theme="dark"] .ops-form .ops-lines-head { color: #a4b0c5; }
+:root[data-theme="dark"] .ops-form .ops-add-line {
+  border-color: #536b91;
+  background: #263751;
+  color: #c8d8f4;
+}
+:root[data-theme="dark"] .ops-form .ops-actions {
+  border-color: #33415b;
+  background: rgba(21,31,51,.96);
+}
+:root[data-theme="dark"] .ops-form .ops-icon-btn {
+  border-color: #40516d;
+  background: #202e45;
+  color: #dce5f3;
+}
+:root[data-theme="dark"] .ops-form .ops-icon-btn:hover {
+  border-color: #627fae;
+  background: #263751;
+}
+:root[data-theme="dark"] .ops-form :is(button,input,select,textarea):focus-visible,
+:root[data-theme="dark"] .org-assignment-modal :is(button,input,select,textarea):focus-visible {
+  outline-color: #9bb8ff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .control-center-module *,
+  .org-management-shell .org-tabs *,
+  .org-assignment-modal *,
+  .ops-form * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
