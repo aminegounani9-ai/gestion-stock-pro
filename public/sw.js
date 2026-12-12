@@ -1,4 +1,4 @@
-const CACHE_NAME = "stock-project-management-shell-v12";
+const CACHE_NAME = "stock-project-management-shell-v13";
 const APP_SHELL = ["/", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
