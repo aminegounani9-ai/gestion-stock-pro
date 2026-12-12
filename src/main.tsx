@@ -50,6 +50,7 @@ import "./v48-catalog-products.css";
 import "./v49-purchases-suppliers.css";
 import "./v50-sales-customers.css";
 import "./v51-lots-expiry.css";
+import "./v52-reports-analytics.css";
 
 const root = document.getElementById("root");
 if (root) {
