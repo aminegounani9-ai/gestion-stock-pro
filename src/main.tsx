@@ -11,6 +11,7 @@ import "./v6-forms-tables.css";
 import "./v7-navigation.css";
 import "./v8-data-surfaces.css";
 import "./v9-operations.css";
+import "./v10-reporting.css";
 
 const root = document.getElementById("root");
 if (root) {
