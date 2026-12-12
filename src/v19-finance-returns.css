@@ -1,0 +1,47 @@
+/* V19 — Finance and returns workflow presentation refinement.
+   CSS-only: amounts, validations, permissions, RPCs and persistence remain unchanged. */
+.ops-wrap>.panel:has(tbody td:nth-child(5):last-child) table tbody td:last-child{font-variant-numeric:tabular-nums;font-weight:700}
+.ops-wrap>.panel table tbody td{line-height:1.5}
+.ops-wrap>.panel table tbody td:first-child{font-weight:680;color:var(--text,#263e5f)}
+.ops-wrap>.panel table tbody td:last-child{white-space:normal}
+.ops-wrap>.panel .panel-head h3{display:flex;align-items:center;gap:9px}
+.ops-wrap>.panel .panel-head p{font-variant-numeric:tabular-nums}
+.ops-form{background:var(--surface,#fff);color:var(--text,#172554)}
+.ops-form .modal-head{background:linear-gradient(112deg,rgba(49,94,202,.075),rgba(15,157,145,.045))}
+.ops-form .modal-head .eyebrow{display:inline-flex;align-items:center;min-height:22px;padding:3px 8px;border-radius:7px;background:rgba(49,94,202,.09);color:#315eca;font-size:.66rem;font-weight:800;letter-spacing:.08em}
+.ops-form .modal-head h3{line-height:1.35}
+.ops-form .ops-fieldset{display:grid;gap:18px}
+.ops-form .ops-fields{align-items:start}
+.ops-form .ops-fields label{min-width:0;line-height:1.45}
+.ops-form .ops-fields label>input,.ops-form .ops-fields label>select{font-variant-numeric:tabular-nums}
+.ops-form .ops-fields label:has(input[placeholder="EXP-0001"]),
+.ops-form .ops-fields label:has(input[placeholder="RET-0001"]){position:relative}
+.ops-form .ops-fields label:has(input[placeholder="EXP-0001"]) input,
+.ops-form .ops-fields label:has(input[placeholder="RET-0001"]) input{font-weight:750;letter-spacing:.025em}
+.ops-form .ops-fields label:has(input[type="number"]) input{font-size:1rem;font-weight:750;font-variant-numeric:tabular-nums}
+.ops-form .ops-fields label:has(select) select{cursor:pointer}
+.ops-form .ops-fields .ops-wide{padding:2px 0}
+.ops-form .ops-lines{margin-top:0}
+.ops-form .ops-actions{position:sticky;bottom:-24px;z-index:2;margin:0 -24px -24px;padding:14px 24px;background:color-mix(in srgb,var(--surface,#fff) 94%,transparent);border-top:1px solid var(--border,#e5e7eb);backdrop-filter:blur(12px)}
+.ops-form .ops-actions .primary-btn{min-width:145px;min-height:43px;justify-content:center;font-weight:750}
+.ops-form .ops-icon-btn{flex:0 0 36px}
+.ops-wrap>.panel .table-wrap{border-radius:0 0 18px 18px}
+.ops-wrap>.panel table tbody td:nth-child(1),
+.ops-wrap>.panel table tbody td:nth-child(2){white-space:nowrap}
+.ops-wrap>.panel table tbody td:last-child{font-variant-numeric:tabular-nums}
+.ops-wrap .ops-empty{gap:8px;background:radial-gradient(ellipse at 50% 0,rgba(49,94,202,.045),transparent 62%)}
+@media(max-width:760px){
+ .ops-form .ops-fieldset{gap:14px}
+ .ops-form .ops-actions{bottom:-17px;margin:0 -17px -17px;padding:12px 17px}
+ .ops-form .ops-actions .primary-btn{width:100%}
+ .ops-wrap>.panel table tbody td{padding:12px 13px}
+ .ops-wrap>.panel table thead th{padding:12px 13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ops-form *,.ops-wrap>.panel *{scroll-behavior:auto!important;transition:none!important}
+}
+.dark .ops-form{background:#111c32;color:#e2e8f0}
+.dark .ops-form .modal-head{background:linear-gradient(112deg,rgba(49,94,202,.2),rgba(15,157,145,.12));border-color:rgba(148,163,184,.18)}
+.dark .ops-form .modal-head .eyebrow{background:rgba(96,133,214,.18);color:#a9c1fa}
+.dark .ops-form .ops-actions{background:rgba(17,28,50,.94);border-color:rgba(148,163,184,.18)}
+.dark .ops-wrap>.panel table tbody td:first-child{color:#e2e8f0}
