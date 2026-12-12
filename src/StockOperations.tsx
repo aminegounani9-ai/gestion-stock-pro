@@ -6,6 +6,7 @@ import { supabase } from "./lib/supabase";
 import { fetchAllRows } from "./lib/fetchAllRows.mjs";
 import { localDateInputValue, getUtcDateRange } from "./lib/reportDateRange.mjs";
 import { validateInventoryLines, validateTransferDraft, validateTransferReceipt, validateReturnLines, validatePositiveAmount, validateOptionalNonNegative, validateLotDraft } from "./lib/stockOperationValidation.mjs";
+import { summarizeStockMovements } from "./lib/stockMovementSummary.mjs";
 
 type Line = { product_id: string; quantity: string; unit_price: string };
 type Props = {
@@ -188,9 +189,10 @@ export default function StockOperations({page,companyId,defaultWarehouseId:assig
   const low=products.filter(p=>p.is_active).filter(p=>Number(report.balances.filter((b:any)=>b.product_id===p.id).reduce((q:number,b:any)=>q+Number(b.quantity_on_hand||0),0))<=Number(p.min_stock||0)).length;
   const stockQuantity=report.balances.reduce((n:number,x:any)=>n+Number(x.quantity_on_hand||0),0);
   const movementRows=report.movements||[];
-  const inbound=movementRows.filter((x:any)=>String(x.movement_type||"").endsWith("_in")||x.movement_type==="opening").reduce((n:number,x:any)=>n+Number(x.quantity||0),0);
-  const outbound=movementRows.filter((x:any)=>String(x.movement_type||"").endsWith("_out")).reduce((n:number,x:any)=>n+Number(x.quantity||0),0);
-  const adjustments=movementRows.filter((x:any)=>!String(x.movement_type||"").endsWith("_in")&&!String(x.movement_type||"").endsWith("_out")&&x.movement_type!=="opening").reduce((n:number,x:any)=>n+Number(x.quantity||0),0);
+  const movementSummary=summarizeStockMovements(movementRows);
+  const inbound=movementSummary.inbound;
+  const outbound=movementSummary.outbound;
+  const adjustments=movementSummary.adjustments;
   const reportCards=[{title:t.references,value:String(products.filter(p=>p.is_active).length)},{title:t.totalQty,value:stockQuantity.toLocaleString()},{title:t.stockValue,value:money(productCost)},{title:t.low,value:String(low)},{title:t.movements,value:String(movementRows.length)},{title:t.transfers,value:String((report.transfers||[]).length)}];
   const reportBars=[{label:t.inbound,value:inbound},{label:t.outbound,value:outbound},{label:t.adjustments,value:adjustments}];
   function exportReport(){
