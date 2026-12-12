@@ -38,6 +38,7 @@ import "./v33-professional-reports.css";
 import "./v34-equipment-dark.css";
 import "./v35-owner-center-dark.css";
 import "./v38-workspace-shell.css";
+import "./v39-auth-onboarding.css";
 
 const root = document.getElementById("root");
 if (root) {
