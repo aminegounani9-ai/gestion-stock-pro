@@ -58,6 +58,7 @@ import "./v59-warehouse-workflows.css";
 import "./v58-finance-operations.css";
 import "./v61-sales-customers.css";
 import "./v62-catalog-products.css";
+import "./v63-rtl-polish.css";
 import "./v60-purchases-suppliers.css";
 
 const root = document.getElementById("root");
