@@ -61,6 +61,7 @@ import "./v62-catalog-products.css";
 import "./v63-rtl-polish.css";
 import "./v60-purchases-suppliers.css";
 import "./v65-floating-navigation-theme.css";
+import "./v67-premium-shell-theme.css";
 
 const root = document.getElementById("root");
 if (root) {
