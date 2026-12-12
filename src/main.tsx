@@ -7,6 +7,7 @@ import "./v2-foundation.css";
 import "./v3-design.css";
 import "./v4-premium-design.css";
 import "./v5-dashboard.css";
+import "./v6-forms-tables.css";
 
 const root = document.getElementById("root");
 if (root) {
