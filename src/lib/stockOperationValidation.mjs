@@ -29,14 +29,26 @@ export function validateTransferDraft(sourceWarehouseId, destinationWarehouseId,
 
 export function validateTransferReceipt(receipts, transferItems) {
   if (!Array.isArray(receipts) || receipts.length === 0) return "Saisissez au moins une quantité réceptionnée.";
-  const byId = new Map((transferItems || []).map((item) => [item.id, item]));
+  if (!Array.isArray(transferItems) || transferItems.length === 0) return "Les lignes du transfert sont indisponibles ou invalides.";
+
+  const byId = new Map();
+  for (const item of transferItems) {
+    if (!item?.id || byId.has(item.id)) return "Les lignes du transfert contiennent une référence invalide ou dupliquée.";
+    if (!finiteNumber(item.quantity) || Number(item.quantity) <= 0) return "Une quantité prévue du transfert est invalide.";
+    const received = item.received_quantity === null || item.received_quantity === undefined || item.received_quantity === "" ? 0 : Number(item.received_quantity);
+    if (!Number.isFinite(received) || received < 0 || received > Number(item.quantity)) {
+      return "Une quantité déjà réceptionnée du transfert est invalide.";
+    }
+    byId.set(item.id, { quantity: Number(item.quantity), received });
+  }
+
   const seen = new Set();
   for (const receipt of receipts) {
     if (!receipt?.item_id || !byId.has(receipt.item_id)) return "Une ligne réceptionnée ne correspond pas à ce transfert.";
     if (seen.has(receipt.item_id)) return "Une ligne de transfert ne peut être réceptionnée qu’une seule fois par opération.";
     seen.add(receipt.item_id);
     const item = byId.get(receipt.item_id);
-    const remaining = Number(item.quantity) - Number(item.received_quantity || 0);
+    const remaining = item.quantity - item.received;
     if (!finiteNumber(receipt.quantity) || Number(receipt.quantity) <= 0) return "La quantité réceptionnée doit être supérieure à zéro.";
     if (Number(receipt.quantity) > remaining) return "La quantité réceptionnée dépasse la quantité restante à recevoir.";
   }
