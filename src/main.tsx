@@ -33,6 +33,7 @@ import "./v28-global-search-import-export.css";
 import "./v29-ai-assistant-polish.css";
 import "./v30-warehouse-floorplan.css";
 import "./v31-spare-parts-dashboard.css";
+import "./v32-project-management-dark.css";
 
 const root = document.getElementById("root");
 if (root) {
