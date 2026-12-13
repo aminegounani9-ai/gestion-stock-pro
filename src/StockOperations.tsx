@@ -201,7 +201,8 @@ export default function StockOperations({page,companyId,defaultWarehouseId:assig
   const reportCards=[{title:t.references,value:String(products.filter(p=>p.is_active).length)},{title:t.totalQty,value:stockQuantity.toLocaleString()},{title:t.stockValue,value:money(productCost)},{title:t.unpricedStock,value:valuation.unpricedQuantity.toLocaleString()},{title:t.low,value:String(low)},{title:t.movements,value:String(movementRows.length)},{title:t.transfers,value:String((report.transfers||[]).length)}];
   const reportBars=[{label:t.inbound,value:inbound},{label:t.outbound,value:outbound},{label:t.adjustments,value:adjustments}];
   function exportReport(){
-    const csv=[["Indicateur","Valeur"],[t.references,products.filter(p=>p.is_active).length],[t.totalQty,stockQuantity],[t.stockValue,productCost],[t.unpricedStock,valuation.unpricedQuantity],[t.low,low],[t.movements,movementRows.length],[t.transfers,(report.transfers||[]).length],[t.inbound,inbound],[t.outbound,outbound],[t.adjustments,adjustments]].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\\r\\n");
+    const csv=[["Indicateur","Valeur"],[t.references,products.filter(p=>p.is_active).length],[t.totalQty,stockQuantity],[t.stockValue,productCost],[t.unpricedStock,valuation.unpricedQuantity],[t.low,low],[t.movements,movementRows.length],[t.transfers,(report.transfers||[]).length],[t.inbound,inbound],[t.outbound,outbound],[t.adjustments,adjustments]].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\\r
+");
     const blob=new Blob(["\\ufeff"+csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="rapport-stock-maintenance-"+start+"-"+end+".csv";a.click();URL.revokeObjectURL(url);
   }
   const locationsForWarehouse=locationRows.filter(x=>x.warehouse_id===form.warehouse);
