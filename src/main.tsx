@@ -66,6 +66,7 @@ import "./v68-light-navigation-header.css";
 import "./v70-premium-sidebar.css";
 import "./v71-mobile-sidebar-redesign.css";
 import "./v78-parts-request-workspace.css";
+import "./v88-mobile-company-switch-compact.css";
 
 const root = document.getElementById("root");
 if (root) {
