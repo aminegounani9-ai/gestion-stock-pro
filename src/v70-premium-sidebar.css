@@ -182,3 +182,12 @@
     width: 252px !important;
   }
 }
+
+
+/* V74 — desktop navigation is permanently visible in the sidebar.
+   Keep the menu trigger only for the mobile drawer. */
+@media (min-width: 761px) {
+  .app-shell .topbar .gsp-menu-trigger {
+    display: none !important;
+  }
+}
