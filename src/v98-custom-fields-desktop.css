@@ -1,0 +1,80 @@
+/* V98 — desktop-only repair for custom-field action buttons. */
+@media (min-width: 901px) {
+  .app-shell .gsp-customization .gsp-custom-field-builder-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+    width: 100%;
+    min-width: 0;
+  }
+  .app-shell .gsp-customization .gsp-custom-field-builder-actions > button {
+    appearance: none;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: auto !important;
+    min-width: 132px;
+    max-width: 100%;
+    min-height: 40px !important;
+    height: 40px !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    border-radius: 9px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    writing-mode: horizontal-tb !important;
+    transform: none;
+  }
+  .app-shell .gsp-customization .gsp-custom-field-builder-actions > button > svg {
+    display: block;
+    flex: 0 0 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+  }
+  .app-shell .gsp-customization .gsp-custom-field-builder-actions > button > span {
+    display: inline-block;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+  .app-shell .gsp-customization .gsp-custom-field-row {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  .app-shell .gsp-customization .gsp-custom-field-row > .gsp-custom-field-action {
+    appearance: none;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 0 0 36px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    writing-mode: horizontal-tb !important;
+  }
+  .app-shell .gsp-customization .gsp-custom-field-row > .gsp-custom-field-action > svg {
+    display: block;
+    flex: 0 0 15px !important;
+    width: 15px !important;
+    height: 15px !important;
+    margin: 0 !important;
+  }
+}
