@@ -123,7 +123,7 @@ export default function OrganizationManagement({ companyId, organizationalUnitsE
           const clearEquipment=await supabase.from("org_equipment").update({site_id:null}).eq("company_id",companyId).in("service_id",previousIds);if(clearEquipment.error)throw clearEquipment.error;
         }
         if(kind==="service"&&previousIds.length){
-          const clearEquipment=await supabase.from("org_equipment").update({service_id:null}).eq("company_id",companyId).in("unit_id",previousIds);if(clearEquipment.error)throw clearEquipment.error;
+          const clearEquipment=await supabase.from("org_equipment").update({service_id:null}).eq("company_id",companyId).in(organizationalUnitsEnabled?"unit_id":"id",previousIds);if(clearEquipment.error)throw clearEquipment.error;
         }
         if(kind==="unit"&&previousIds.length){
           const clearEquipment=await supabase.from("org_equipment").update({service_id:null}).eq("company_id",companyId).in("id",previousIds);if(clearEquipment.error)throw clearEquipment.error;
