@@ -201,3 +201,21 @@
  .mwa-assigned-parts-table tbody tr,.mwa-assigned-parts-table td button{transition:none}
  .mwa-assigned-parts-table td button:hover{transform:none}
 }
+
+/* V79 — assigned-parts panel starts collapsed; heading and toggle remain visible. */
+.mwa-assigned-parts-head-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+.mwa-assigned-parts-collapse{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;
+ padding:7px 12px;border:1px solid #cbdcf0;border-radius:10px;
+ background:#f1f6fd;color:#285b91;font-size:11px;font-weight:850;white-space:nowrap;
+ cursor:pointer;transition:background .15s ease,border-color .15s ease;
+}
+.mwa-assigned-parts-collapse:hover{background:#e4effd;border-color:#a9c5e8}
+.mwa-assigned-parts-collapse:focus-visible{outline:3px solid rgba(49,94,202,.25);outline-offset:2px}
+.mwa-assigned-parts-content[hidden]{display:none!important}
+:root[data-theme="dark"] .mwa-assigned-parts-collapse{border-color:#3b5274;background:#1d3558;color:#c9defc}
+:root[data-theme="dark"] .mwa-assigned-parts-collapse:hover{background:#27466f}
+@media(max-width:640px){
+ .mwa-assigned-parts-head-actions{gap:6px}
+ .mwa-assigned-parts-collapse{min-height:34px;padding:6px 9px;font-size:10px}
+}
