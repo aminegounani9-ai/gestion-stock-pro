@@ -59,9 +59,10 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
  const [selected,setSelected]=useState("spare_parts"),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[errors,setErrors]=useState<string[]>([]);
  const [customFields,setCustomFields]=useState<Field[]>([]),[previewRows,setPreviewRows]=useState<Record<string,any>[]>([]),[pendingFile,setPendingFile]=useState<File|null>(null);
  const ds=datasets.find(x=>x.id===selected)!;
+ const customModuleKey=selected==="spare_parts"?"spareParts":(["management","sites","services","units"].includes(selected)?"organization":selected);
  const importFields=[...ds.fields,...customFields.filter(f=>f.included_in_import!==false&&f.type!=="formula")];
  const exportFields=[...ds.fields,...customFields.filter(f=>f.included_in_export!==false)];
- useEffect(()=>{let active=true;(async()=>{if(!supabase){setCustomFields([]);return;}const {data,error}=await supabase.from("company_custom_fields").select("field_key,field_type,required,included_in_import,included_in_export,is_active").eq("company_id",companyId).eq("module_key",selected).eq("is_active",true).order("sort_order");if(!active)return;if(error){setCustomFields([]);return;}setCustomFields((data||[]).map((x:any)=>({key:x.field_key,required:x.required,type:x.field_type,included_in_import:x.included_in_import,included_in_export:x.included_in_export})));})();return()=>{active=false};},[companyId,selected]);
+ useEffect(()=>{let active=true;(async()=>{if(!supabase){setCustomFields([]);return;}const {data,error}=await supabase.from("company_custom_fields").select("field_key,field_type,required,included_in_import,included_in_export,is_active").eq("company_id",companyId).eq("module_key",customModuleKey).eq("is_active",true).order("sort_order");if(!active)return;if(error){setCustomFields([]);return;}setCustomFields((data||[]).map((x:any)=>({key:x.field_key,required:x.required,type:x.field_type,included_in_import:x.included_in_import,included_in_export:x.included_in_export})));})();return()=>{active=false};},[companyId,selected]);
  const groups=[{id:"Catalogue",label:t.groupCatalogue},{id:"Organisation",label:t.groupOrganisation},{id:"Stock",label:t.groupStock}];
  const getRows=async(table:string)=>{const q=supabase!.from(table).select("*").eq("company_id",companyId).order("id",{ascending:true});const result=await fetchAllRows(q);return result.data||[]};
  const refsFor=async()=>{
@@ -103,7 +104,7 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
    else if(ds.id==="sites")out=rows.map((x:any)=>({...x,management_code:name("org_managements",x.management_id)}));
    else if(["sites","services","units","equipment","warehouses"].includes(ds.id))out=rows.map((x:any)=>({...x,site_code:name("org_sites",x.site_id),unit_code:name("org_units",x.unit_id),service_code:name("org_services",x.service_id),equipment_tag:x.equipment_tag||name("org_equipment",x.equipment_id,"equipment_tag")}));
    else if(ds.id==="locations")out=rows.map((x:any)=>({...x,warehouse_code:name("warehouses",x.warehouse_id),parent_code:name("storage_locations",x.parent_id),note:x.notes}));
-   const customResult=await supabase!.from("company_custom_field_values").select("record_key,values").eq("company_id",companyId).eq("module_key",ds.id);
+   const customResult=await supabase!.from("company_custom_field_values").select("record_key,values").eq("company_id",companyId).eq("module_key",customModuleKey);
    if(customResult.error)throw customResult.error;
    const customMap=new Map((customResult.data||[]).map((x:any)=>[String(x.record_key),x.values||{}]));
    out=out.map(r=>({...r,...(customMap.get(String(r[ds.key]))||{})}));
@@ -187,7 +188,7 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
       p.notes=p.note??null;delete p.note;id=await saveByKey(ds.table,ds.key,p,{field:"warehouse_id",value:p.warehouse_id});
      }
      const customValues=Object.fromEntries(customFields.filter(f=>f.included_in_import!==false&&f.type!=="formula").map(f=>[f.key,value(r,f.key)]).filter((entry:any)=>entry[1]!==null));
-     if(Object.keys(customValues).length){const customSave=await supabase!.from("company_custom_field_values").upsert({company_id:companyId,module_key:ds.id,record_key:String(value(r,ds.key)),values:customValues,updated_at:new Date().toISOString()},{onConflict:"company_id,module_key,record_key"});if(customSave.error)throw customSave.error;}
+     if(Object.keys(customValues).length){const customSave=await supabase!.from("company_custom_field_values").upsert({company_id:companyId,module_key:customModuleKey,record_key:String(value(r,ds.key)),values:customValues,updated_at:new Date().toISOString()},{onConflict:"company_id,module_key,record_key"});if(customSave.error)throw customSave.error;}
      success++;
     }catch(e:any){issues.push(t.line+" "+line+" : "+(e.message||"Erreur inconnue"));}
    }
