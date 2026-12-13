@@ -77,7 +77,7 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
  const customModuleKey=selected==="spare_parts"?"spareParts":(["management","sites","services","units"].includes(selected)?"organization":selected);
  const importFields=[...ds.fields,...customFields.filter(f=>f.included_in_import!==false&&f.type!=="formula")];
  const exportFields=[...ds.fields,...customFields.filter(f=>f.included_in_export!==false)];
- const recordKeyFor=(r:any)=>selected==="lots"?[r.sku,r.warehouse_code,r.lot].join("|"):selected==="payments"?[r.type,r.document_number,r.date,r.amount,r.reference||""].join("|"):String(r[ds.key]??"");
+ const recordKeyFor=(r:any)=>selected==="lots"?[r.sku,r.warehouse_code,r.lot].join("|"):selected==="payments"?[r.type,r.document_number,r.date,r.amount,r.reference||""].join("|"):String(r.id??r[ds.key]??"");
  useEffect(()=>{let active=true;(async()=>{if(!supabase){setCustomFields([]);return;}const {data,error}=await supabase.from("company_custom_fields").select("field_key,field_type,required,included_in_import,included_in_export,is_active").eq("company_id",companyId).eq("module_key",customModuleKey).eq("is_active",true).order("sort_order");if(!active)return;if(error){setCustomFields([]);return;}setCustomFields((data||[]).map((x:any)=>({key:x.field_key,required:x.required,type:x.field_type,included_in_import:x.included_in_import,included_in_export:x.included_in_export})));})();return()=>{active=false};},[companyId,selected]);
  const groups=[{id:"Catalogue",label:t.groupCatalogue},{id:"Organisation",label:t.groupOrganisation},{id:"Stock",label:t.groupStock},{id:"Partenaires",label:t.groupPartners},{id:"Finance",label:t.groupFinance}];
  const getRows=async(table:string)=>{const q=supabase!.from(table).select("*").eq("company_id",companyId).order("id",{ascending:true});const result=await fetchAllRows(q);return result.data||[]};
@@ -112,7 +112,7 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
     const detail=await getRows("spare_part_details"),map=new Map(detail.map((x:any)=>[x.product_id,x]));
     const assignments=await getRows("spare_part_unit_assignments");
     const spareProductIds=new Set(detail.map((x:any)=>x.product_id));
-    out=rows.filter((p:any)=>spareProductIds.has(p.id)).map((p:any)=>{const d:any=map.get(p.id)||{};const unitIds=assignments.filter((a:any)=>a.product_id===p.id).map((a:any)=>a.unit_id);const unitCodes=unitIds.map((id:any)=>name("org_units",id)).filter(Boolean);return {sku:p.sku,name:p.name,unit:p.unit,category_name:name("product_categories",p.category_id,"name"),purchase_price:p.purchase_price,manufacturer:d.manufacturer||"",part_number:d.part_number||d.manufacturer_reference||"",criticality:d.criticality||"medium",site_code:name("org_sites",d.site_id),unit_codes:unitCodes.join("; "),service_code:name("org_services",d.service_id),equipment_tag:d.equipment_tag||"",warehouse_code:name("warehouses",d.warehouse_id),location_code:name("storage_locations",d.storage_location_id),initial_quantity:"",min_stock:p.min_stock??0};});
+    out=rows.filter((p:any)=>spareProductIds.has(p.id)).map((p:any)=>{const d:any=map.get(p.id)||{};const unitIds=assignments.filter((a:any)=>a.product_id===p.id).map((a:any)=>a.unit_id);const unitCodes=unitIds.map((id:any)=>name("org_units",id)).filter(Boolean);return {id:p.id,sku:p.sku,name:p.name,unit:p.unit,category_name:name("product_categories",p.category_id,"name"),purchase_price:p.purchase_price,manufacturer:d.manufacturer||"",part_number:d.part_number||d.manufacturer_reference||"",criticality:d.criticality||"medium",site_code:name("org_sites",d.site_id),unit_codes:unitCodes.join("; "),service_code:name("org_services",d.service_id),equipment_tag:d.equipment_tag||"",warehouse_code:name("warehouses",d.warehouse_id),location_code:name("storage_locations",d.storage_location_id),initial_quantity:"",min_stock:p.min_stock??0};});
    }else if(ds.id==="suppliers"||ds.id==="customers")out=rows;
    else if(ds.id==="management")out=rows;
    else if(ds.id==="products")out=rows.map((p:any)=>({...p,category_name:name("product_categories",p.category_id,"name")}));
@@ -231,7 +231,7 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
       if(result.error)throw result.error;
      }
      const customValues=Object.fromEntries(customFields.filter(f=>f.included_in_import!==false&&f.type!=="formula").map(f=>[f.key,value(r,f.key)]).filter((entry:any)=>entry[1]!==null));
-     if(Object.keys(customValues).length){const customSave=await supabase!.from("company_custom_field_values").upsert({company_id:companyId,module_key:customModuleKey,record_key:recordKeyFor(r),values:customValues,updated_at:new Date().toISOString()},{onConflict:"company_id,module_key,record_key"});if(customSave.error)throw customSave.error;}
+     if(Object.keys(customValues).length){const customSave=await supabase!.from("company_custom_field_values").upsert({company_id:companyId,module_key:customModuleKey,record_key:String(id||recordKeyFor(r)),values:customValues,updated_at:new Date().toISOString()},{onConflict:"company_id,module_key,record_key"});if(customSave.error)throw customSave.error;}
      success++;
     }catch(e:any){issues.push(t.line+" "+line+" : "+(e.message||"Erreur inconnue"));}
    }
