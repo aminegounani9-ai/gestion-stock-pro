@@ -20,7 +20,6 @@ export default function OrganizationManagement({ companyId, organizationalUnitsE
   const t=words[lang];
   const scopeLabels:Record<ScopeType,string>={management:"Management",site:lang==="ar"?"الموقع":lang==="en"?"Site":"Site",unit:lang==="ar"?"الوحدة":lang==="en"?"Unit":"Unité",service:lang==="ar"?"المصلحة":"Service",equipment:lang==="ar"?"المعدة":lang==="en"?"Equipment":"Équipement",warehouse:lang==="ar"?"المخزن":lang==="en"?"Warehouse":"Entrepôt"};
   const [activeTab,setActiveTab] = useState<"structure"|"assignments"|"projects">("structure");
-  useEffect(()=>{if(!organizationalUnitsEnabled&&kind==="unit"){setKind("service");setFormOpen(false);}},[organizationalUnitsEnabled,kind]);
   const [kind,setKind] = useState<ScopeType>("site");
   const [managements,setManagements] = useState<Row[]>([]);
   const [sites,setSites] = useState<Row[]>([]);
@@ -48,6 +47,7 @@ export default function OrganizationManagement({ companyId, organizationalUnitsE
   const [assignmentMemberFilter,setAssignmentMemberFilter]=useState("");
   const [busy,setBusy] = useState(false);
   const [formOpen,setFormOpen]=useState(false);
+  useEffect(()=>{if(!organizationalUnitsEnabled&&kind==="unit"){setKind("service");setFormOpen(false);}},[organizationalUnitsEnabled,kind]);
   const [assignmentModalOpen,setAssignmentModalOpen]=useState(false);
   const refresh = useCallback(async () => {
     if(!supabase) return;
