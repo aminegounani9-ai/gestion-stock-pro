@@ -256,6 +256,9 @@ export default function App() {
   const [importExportOpen,setImportExportOpen]=useState(false);
   const [modal, setModal] = useState<"product"|"warehouse"|"supplier"|"customer"|"movement"|"purchase"|"sale"|null>(null);
   const nativeFields=useNativeFieldVisibility(company?.id||"",modal?customModuleForModal(modal):"");
+  const pageNativeFields=useNativeFieldVisibility(company?.id||"",page);
+  const pageTableRows=page==="suppliers"?suppliers:page==="customers"?customers:page==="purchases"?purchases:page==="sales"?sales:page==="stock"?movements:[];
+  const pageCustomTable=useCustomFieldTable(company?.id||"",page,pageTableRows.map((r:any)=>String(r.id)),lang);
   const [editingId,setEditingId]=useState<string|null>(null);
   useEffect(()=>{let active=true;(async()=>{setCustomFormValues({});if(!supabase||!company?.id||!modal||!editingId)return;const {data,error}=await supabase.from("company_custom_field_values").select("values").eq("company_id",company.id).eq("module_key",customModuleForModal(modal)).eq("record_key",String(editingId)).maybeSingle();if(active&&!error)setCustomFormValues(data?.values||{});})();return()=>{active=false};},[company?.id,modal,editingId]);
   const [form, setForm] = useState<Record<string,string>>({});
