@@ -138,8 +138,8 @@ export default function OrganizationManagement({ companyId, organizationalUnitsE
           if(kind==="service"){
             const siteId=(result.data as any).site_id||form.site_id;
             if(!siteId)throw new Error("Le Service doit être rattaché à un Site.");
-            const syncUnits=await supabase.from("org_units").update({site_id:siteId}).eq("company_id",companyId).in("id",selectedChildIds);if(syncUnits.error)throw syncUnits.error;
-            const syncEquipment=await supabase.from("org_equipment").update({site_id:siteId,service_id:parentId}).eq("company_id",companyId).in("unit_id",selectedChildIds);if(syncEquipment.error)throw syncEquipment.error;
+            if(organizationalUnitsEnabled){const syncUnits=await supabase.from("org_units").update({site_id:siteId}).eq("company_id",companyId).in("id",selectedChildIds);if(syncUnits.error)throw syncUnits.error;}
+            const syncEquipment=await supabase.from("org_equipment").update({site_id:siteId,service_id:parentId}).eq("company_id",companyId).in(organizationalUnitsEnabled?"unit_id":"id",selectedChildIds);if(syncEquipment.error)throw syncEquipment.error;
           }
           if(kind==="unit"){
             const syncEquipment=await supabase.from("org_equipment").update({site_id:form.site_id||null,service_id:form.service_id||null}).eq("company_id",companyId).in("id",selectedChildIds);if(syncEquipment.error)throw syncEquipment.error;
