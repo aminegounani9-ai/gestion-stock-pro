@@ -204,7 +204,6 @@ export default function App() {
   const [companyRoles, setCompanyRoles] = useState<Record<string,string>>({});
   const [currentRole, setCurrentRole] = useState("viewer");
   const customModuleForModal=(value:string)=>({product:"products",warehouse:"warehouses",supplier:"suppliers",customer:"customers",movement:"stock",purchase:"purchases",sale:"sales"} as Record<string,string>)[value]||value;
-  useEffect(()=>{let active=true;(async()=>{setCustomFormValues({});if(!supabase||!company?.id||!modal||!editingId)return;const {data,error}=await supabase.from("company_custom_field_values").select("values").eq("company_id",company.id).eq("module_key",customModuleForModal(modal)).eq("record_key",String(editingId)).maybeSingle();if(active&&!error)setCustomFormValues(data?.values||{});})();return()=>{active=false};},[company?.id,modal,editingId]);
   const refreshCompanyModuleSettings=async(companyIdValue=company?.id)=>{
     if(!supabase||!companyIdValue){setCompanyModuleSettings({});return;}
     const {data,error}=await supabase.from("company_module_settings").select("module_key,settings").eq("company_id",companyIdValue);
@@ -254,6 +253,7 @@ export default function App() {
   const [importExportOpen,setImportExportOpen]=useState(false);
   const [modal, setModal] = useState<"product"|"warehouse"|"supplier"|"customer"|"movement"|"purchase"|"sale"|null>(null);
   const [editingId,setEditingId]=useState<string|null>(null);
+  useEffect(()=>{let active=true;(async()=>{setCustomFormValues({});if(!supabase||!company?.id||!modal||!editingId)return;const {data,error}=await supabase.from("company_custom_field_values").select("values").eq("company_id",company.id).eq("module_key",customModuleForModal(modal)).eq("record_key",String(editingId)).maybeSingle();if(active&&!error)setCustomFormValues(data?.values||{});})();return()=>{active=false};},[company?.id,modal,editingId]);
   const [form, setForm] = useState<Record<string,string>>({});
   const [warehouseServiceIds,setWarehouseServiceIds]=useState<string[]>([]);
   const [warehouseUnitIds,setWarehouseUnitIds]=useState<string[]>([]);
@@ -942,7 +942,7 @@ export default function App() {
         const {error}=await supabase.rpc("create_stock_sale",{p_company_id:company.id,p_customer_id:form.customer_id||null,p_warehouse_id:form.warehouse_id,p_invoice_number:form.order_number||`VTE-${Date.now()}`,p_lines:documentLines.filter(line=>line.product_id&&Number(line.quantity)>0).map(line=>({product_id:line.product_id,quantity:Number(line.quantity),unit_price:Number(line.unit_price),discount:Number(line.discount||0)})),p_discount:Number(form.discount||0),p_notes:form.note||null});
         if(error) throw error;
       }
-      if (table) { const query=editingId?supabase.from(table).update(payload).eq("id",editingId).eq("company_id",company.id).select("id").single():supabase.from(table).insert(payload).select("id").single(); const {data,error}=await query;if(error)throw error; if(modal==="warehouse"){const {error:configError}=await supabase.rpc("save_warehouse_configuration",{p_company_id:company.id,p_warehouse_id:data.id,p_service_ids:warehouseServiceIds,p_unit_ids:organizationalUnitsEnabledFor("warehouses")?warehouseUnitIds:[],p_user_ids:warehouseUserIds});if(configError)throw configError;} if(Object.keys(customFormValues).length){const {error:customError}=await supabase.from("company_custom_field_values").upsert({company_id:company.id,module_key:customModuleForModal(modal),record_key:String(data.id),values:customFormValues,updated_by:session?.user?.id,updated_at:new Date().toISOString()},{onConflict:"company_id,module_key,record_key"});if(customError)throw customError;} }
+      if (table) { const query=editingId?supabase.from(table).update(payload).eq("id",editingId).eq("company_id",company.id).select("id").single():supabase.from(table).insert(payload).select("id").single(); const {data,error}=await query;if(error)throw error; if(modal==="warehouse"){const {error:configError}=await supabase.rpc("save_warehouse_configuration",{p_company_id:company.id,p_warehouse_id:data.id,p_service_ids:warehouseServiceIds,p_unit_ids:organizationalUnitsEnabledFor("warehouses")?warehouseUnitIds:[],p_user_ids:warehouseUserIds});if(configError)throw configError;} if(Object.keys(customFormValues).length){const {error:customError}=await supabase.from("company_custom_field_values").upsert({company_id:company.id,module_key:customModuleForModal(modal||""),record_key:String(data.id),values:customFormValues,updated_by:session?.user?.id,updated_at:new Date().toISOString()},{onConflict:"company_id,module_key,record_key"});if(customError)throw customError;} }
       await loadWorkspace(company.id);
       setModal(null); setForm({}); setEditingId(null); setCustomFormValues({});
       flash("success",modal==="product"?t.productSaved:t.save+" ✓");
