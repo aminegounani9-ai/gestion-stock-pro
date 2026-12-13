@@ -16,10 +16,11 @@ const words={
 };
 
 
-export default function OrganizationManagement({ companyId, members, currentUserId, onNotice, lang="fr" }: { companyId:string; members:Member[]; currentUserId:string; onNotice:(type:"success"|"error",message:string)=>void; lang?:"fr"|"en"|"ar" }) {
+export default function OrganizationManagement({ companyId, organizationalUnitsEnabled=true, members, currentUserId, onNotice, lang="fr" }: { companyId:string; organizationalUnitsEnabled?:boolean; members:Member[]; currentUserId:string; onNotice:(type:"success"|"error",message:string)=>void; lang?:"fr"|"en"|"ar" }) {
   const t=words[lang];
   const scopeLabels:Record<ScopeType,string>={management:"Management",site:lang==="ar"?"الموقع":lang==="en"?"Site":"Site",unit:lang==="ar"?"الوحدة":lang==="en"?"Unit":"Unité",service:lang==="ar"?"المصلحة":"Service",equipment:lang==="ar"?"المعدة":lang==="en"?"Equipment":"Équipement",warehouse:lang==="ar"?"المخزن":lang==="en"?"Warehouse":"Entrepôt"};
   const [activeTab,setActiveTab] = useState<"structure"|"assignments"|"projects">("structure");
+  useEffect(()=>{if(!organizationalUnitsEnabled&&kind==="unit"){setKind("service");setFormOpen(false);}},[organizationalUnitsEnabled,kind]);
   const [kind,setKind] = useState<ScopeType>("site");
   const [managements,setManagements] = useState<Row[]>([]);
   const [sites,setSites] = useState<Row[]>([]);
@@ -91,13 +92,13 @@ export default function OrganizationManagement({ companyId, members, currentUser
     const payload:any={company_id:companyId,code:form.code?.trim(),name:form.name?.trim()};
     if(kind==="service"||kind==="unit"||kind==="equipment") payload.site_id=form.site_id;
     if(kind==="unit") payload.service_id=form.service_id||null;
-    if(kind==="equipment"){payload.unit_id=form.unit_id||null;const parentUnit=units.find(x=>x.id===form.unit_id);payload.service_id=parentUnit?.service_id||null;payload.site_id=parentUnit?.site_id||form.site_id;}
+    if(kind==="equipment"){const parentUnit=organizationalUnitsEnabled?units.find(x=>x.id===form.unit_id):null;payload.unit_id=organizationalUnitsEnabled?(form.unit_id||null):null;payload.service_id=parentUnit?.service_id||form.service_id||null;payload.site_id=parentUnit?.site_id||form.site_id;}
     if(kind==="equipment"){payload.equipment_tag=form.equipment_tag?.trim();payload.manufacturer=form.manufacturer?.trim()||null;payload.model=form.model?.trim()||null;payload.serial_number=form.serial_number?.trim()||null;payload.location=form.location?.trim()||null;}
     if(kind==="site")payload.address=form.address?.trim()||null;
     if(kind==="management")payload.description=form.description?.trim()||null;
     if(kind!=="equipment" && !payload.code){onNotice("error","Le code est obligatoire.");return;}
     if((kind==="service"||kind==="unit"||kind==="equipment")&&!form.site_id){onNotice("error","Sélectionnez un Site avant de continuer.");return;}
-    if(kind==="service"&&selectedChildIds.some(id=>!units.some(u=>u.id===id))){onNotice("error","Sélection d’unités invalide.");return;}
+    if(kind==="service"&&selectedChildIds.some(id=>!(organizationalUnitsEnabled?units:equipment).some(u=>u.id===id))){onNotice("error","Sélection d’unités invalide.");return;}
     if(kind==="equipment"){delete payload.code;if(!payload.equipment_tag){onNotice("error","Le tag équipement est obligatoire.");return;}}
     setBusy(true);
     try{
@@ -110,11 +111,11 @@ export default function OrganizationManagement({ companyId, members, currentUser
             : await supabase.from(tables[kind]).insert(payload).select("id").single());
       if(result.error)throw result.error;
       const parentId=result.data.id;
-      const relationConfig:any={management:{table:"org_sites",column:"management_id"},site:{table:"org_services",column:"site_id"},service:{table:"org_units",column:"service_id"},unit:{table:"org_equipment",column:"unit_id"}};
+      const relationConfig:any={management:{table:"org_sites",column:"management_id"},site:{table:"org_services",column:"site_id"},service:organizationalUnitsEnabled?{table:"org_units",column:"service_id"}:{table:"org_equipment",column:"service_id"},unit:{table:"org_equipment",column:"unit_id"}};
       const relation=relationConfig[kind];
       const db:any=supabase;
       if(relation){
-        const previousIds=kind==="site"?services.filter(x=>x.site_id===parentId).map(x=>x.id):kind==="service"?units.filter(x=>x.service_id===parentId).map(x=>x.id):kind==="unit"?equipment.filter(x=>x.unit_id===parentId).map(x=>x.id):[];
+        const previousIds=kind==="site"?services.filter(x=>x.site_id===parentId).map(x=>x.id):kind==="service"?(organizationalUnitsEnabled?units.filter(x=>x.service_id===parentId):equipment.filter(x=>x.service_id===parentId)).map(x=>x.id):kind==="unit"?equipment.filter(x=>x.unit_id===parentId).map(x=>x.id):[];
         const clear=await db.from(relation.table).update({[relation.column]:null}).eq("company_id",companyId).eq(relation.column,parentId);
         if(clear.error)throw clear.error;
         if(kind==="site"&&previousIds.length){
@@ -259,9 +260,9 @@ export default function OrganizationManagement({ companyId, members, currentUser
     setProjectResponsibleId(p?.responsible_user_id||"");
     setProjectTeamIds(projectTeamRows.filter(x=>x.project_id===id&&x.assignment_role==="team_member").map(x=>x.user_id));
   }
-  const tabs:[ScopeType,string][]=[["management","Management"],["site",lang==="ar"?"المواقع":lang==="en"?"Sites":"Sites"],["service",lang==="ar"?"المصالح":lang==="en"?"Services":"Services"],["unit",lang==="ar"?"الوحدات":lang==="en"?"Units":"Unités"],["equipment",lang==="ar"?"المعدات":lang==="en"?"Equipment":"Équipements"]];
+  const tabs:[ScopeType,string][]=[["management","Management"],["site",lang==="ar"?"المواقع":lang==="en"?"Sites":"Sites"],["service",lang==="ar"?"المصالح":lang==="en"?"Services":"Services"],...(organizationalUnitsEnabled?[["unit",lang==="ar"?"الوحدات":lang==="en"?"Units":"Unités"] as [ScopeType,string]]:[]),["equipment",lang==="ar"?"المعدات":lang==="en"?"Equipment":"Équipements"]];
   const parentOptions = kind==="service"||kind==="equipment"||kind==="unit";
-  const childType=kind==="management"?"site":kind==="site"?"service":kind==="service"?"unit":kind==="unit"?"equipment":null;
+  const childType=kind==="management"?"site":kind==="site"?"service":kind==="service"?(organizationalUnitsEnabled?"unit":"equipment"):kind==="unit"?"equipment":null;
   const childOptions:Row[]=childType==="site"?sites:childType==="service"?services:childType==="unit"?units:childType==="equipment"?equipment:[];
   const childTitle=childType==="site"?"Sites à rattacher":childType==="service"?"Services à rattacher":childType==="unit"?"Unités à rattacher":"Équipements à rattacher";
   return <div className="ops-wrap org-management-shell" dir={lang==="ar"?"rtl":"ltr"}>
@@ -271,10 +272,10 @@ export default function OrganizationManagement({ companyId, members, currentUser
       {formOpen&&<ModalPortal><div className="modal-backdrop org-form-backdrop"><form className="modal-card form-grid org-form" onSubmit={createStructure}><div className="modal-head span-2"><div><span className="eyebrow">{editingId?t.edit:t.add}</span><h3>{editingId?scopeLabels[kind]+" · "+t.edit:scopeLabels[kind]+" · "+t.add}</h3></div><button type="button" className="ops-icon-btn" onClick={()=>{setFormOpen(false);setEditingId(null);setForm({});setSelectedChildIds([]);setSelectedManagementServiceIds([]);}}><X size={16}/></button></div>
         <label>{kind==="equipment"?t.tag:t.code}<input value={kind==="equipment"?(form.equipment_tag||""):(form.code||"")} onChange={e=>setField(kind==="equipment"?"equipment_tag":"code",e.target.value)} required/></label>
         <label>{kind==="equipment"?t.designation:t.name}<input value={form.name||""} onChange={e=>setField("name",e.target.value)} required/></label>
-         {parentOptions&&<><label>{t.site} *<select required value={form.site_id||""} onChange={e=>setForm(v=>({...v,site_id:e.target.value,service_id:"",unit_id:""}))}><option value="">{t.chooseSite}</option>{sites.filter(x=>x.is_active!==false).map(x=><option key={x.id} value={x.id}>{x.code} · {x.name}</option>)}</select></label>{kind==="unit"&&<label>{t.service} *<select required value={form.service_id||""} onChange={e=>setField("service_id",e.target.value)}><option value="">—</option>{services.filter(x=>x.is_active!==false&&(!form.site_id||x.site_id===form.site_id)).map(x=><option key={x.id} value={x.id}>{x.code} · {x.name}</option>)}</select></label>}</>}
+         {parentOptions&&<><label>{t.site} *<select required value={form.site_id||""} onChange={e=>setForm(v=>({...v,site_id:e.target.value,service_id:"",unit_id:""}))}><option value="">{t.chooseSite}</option>{sites.filter(x=>x.is_active!==false).map(x=><option key={x.id} value={x.id}>{x.code} · {x.name}</option>)}</select></label>{(kind==="unit"||(kind==="equipment"&&!organizationalUnitsEnabled))&&<label>{t.service} *<select required value={form.service_id||""} onChange={e=>setField("service_id",e.target.value)}><option value="">—</option>{services.filter(x=>x.is_active!==false&&(!form.site_id||x.site_id===form.site_id)).map(x=><option key={x.id} value={x.id}>{x.code} · {x.name}</option>)}</select></label>}</>}
          {kind==="management"&&<><label>Description<input value={form.description||""} onChange={e=>setField("description",e.target.value)}/></label><div className="span-2 org-multi-scope-field"><div className="org-scope-picker-head"><label>Services à rattacher au Management</label><span>{selectedManagementServiceIds.length} sélectionné(s)</span></div><div className="org-scope-picker-list">{services.filter(x=>x.is_active!==false).map(x=><label className="org-scope-choice" key={x.id}><input type="checkbox" checked={selectedManagementServiceIds.includes(x.id)} onChange={e=>setSelectedManagementServiceIds(old=>e.target.checked?[...old,x.id]:old.filter(id=>id!==x.id))}/><span><b>{x.code||"—"} · {x.name}</b><small>{sites.find(st=>st.id===x.site_id)?.name||"Service sans site"}</small></span></label>)}</div><small>Vous pouvez sélectionner plusieurs services, indépendamment des sites, pour ce Management.</small></div></>}
          {childType&&<div className="span-2 org-multi-scope-field"><div className="org-scope-picker-head"><label>{childTitle}</label><span>{selectedChildIds.length} sélectionné(s)</span></div><div className="org-scope-picker-list">{childOptions.filter(x=>x.is_active!==false&&(kind!=="service"||!form.site_id||x.site_id===form.site_id)).map(x=><label className="org-scope-choice" key={x.id}><input type="checkbox" checked={selectedChildIds.includes(x.id)} onChange={e=>setSelectedChildIds(old=>e.target.checked?[...old,x.id]:old.filter(id=>id!==x.id))}/><span><b>{x.code||x.equipment_tag||"—"} · {x.name}</b></span></label>)}</div><small>Vous pouvez rattacher plusieurs éléments à ce niveau.</small></div>}
-        {kind==="equipment"&&<label>{t.unit} *<select required value={form.unit_id||""} onChange={e=>setField("unit_id",e.target.value)}><option value="">{t.noUnit}</option>{units.filter(x=>x.is_active&&(!form.site_id||x.site_id===form.site_id)).map(x=><option key={x.id} value={x.id}>{x.code} · {x.name}</option>)}</select></label>}
+        {kind==="equipment"&&organizationalUnitsEnabled&&<label>{t.unit} *<select required value={form.unit_id||""} onChange={e=>setField("unit_id",e.target.value)}><option value="">{t.noUnit}</option>{units.filter(x=>x.is_active&&(!form.site_id||x.site_id===form.site_id)).map(x=><option key={x.id} value={x.id}>{x.code} · {x.name}</option>)}</select></label>}
 
         {kind==="site"&&<label>{t.address}<input value={form.address||""} onChange={e=>setField("address",e.target.value)}/></label>}
         {kind==="equipment"&&<><label>{t.manufacturer}<input value={form.manufacturer||""} onChange={e=>setField("manufacturer",e.target.value)}/></label><label>{t.model}<input value={form.model||""} onChange={e=>setField("model",e.target.value)}/></label><label>{t.serial}<input value={form.serial_number||""} onChange={e=>setField("serial_number",e.target.value)}/></label><label>{t.location}<input value={form.location||""} onChange={e=>setField("location",e.target.value)}/></label></>}
