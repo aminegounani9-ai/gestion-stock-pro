@@ -444,7 +444,10 @@ export default function SpareParts({companyId,warehouses,suppliers,categories,my
     </div>
    </section>}
    <section className="mwa-assigned-parts-panel">
-    <div className="mwa-assigned-parts-head"><div><h3>Pièces de rechange affectées</h3><small>{lang==="ar"?"قائمة قطع الغيار المخصصة حسب نطاق الوحدات والمعدات":lang==="en"?"Spare parts assigned to your authorized units and equipment":"Catalogue des pièces affectées à vos unités et équipements autorisés"}</small></div><div className="mwa-assigned-parts-head-actions"><span>{filteredMobileWarehouseParts.length} / {mobileWarehouseParts.length}</span><button type="button" className="mwa-assigned-parts-collapse" aria-expanded={!assignedPartsCollapsed} aria-controls="mwa-assigned-parts-content" onClick={()=>setAssignedPartsCollapsed(v=>!v)}>{assignedPartsCollapsed?(lang==="ar"?"عرض":lang==="en"?"Expand":"Afficher"):(lang==="ar"?"تقليص":lang==="en"?"Collapse":"Réduire")} {assignedPartsCollapsed?<ChevronDown size={16}/>:<ChevronUp size={16}/>}</button></div></div>
+    <div className="mwa-assigned-parts-head">
+     <div className="mwa-assigned-parts-title"><h3>Pièces de rechange affectées</h3><small>{lang==="ar"?"قائمة قطع الغيار المخصصة حسب نطاق الوحدات والمعدات":lang==="en"?"Spare parts assigned to your authorized units and equipment":"Catalogue des pièces affectées à vos unités et équipements autorisés"}</small></div>
+     <div className="mwa-assigned-parts-head-actions"><span className="mwa-assigned-parts-count">{filteredMobileWarehouseParts.length} / {mobileWarehouseParts.length}</span><button type="button" className="mwa-assigned-parts-collapse" aria-label={assignedPartsCollapsed?(lang==="ar"?"عرض جدول القطع":lang==="en"?"Show parts table":"Afficher le tableau des pièces"):(lang==="ar"?"إخفاء جدول القطع":lang==="en"?"Hide parts table":"Réduire le tableau des pièces")} aria-expanded={!assignedPartsCollapsed} aria-controls="mwa-assigned-parts-content" onClick={()=>setAssignedPartsCollapsed(v=>!v)}><span>{assignedPartsCollapsed?(lang==="ar"?"Afficher":lang==="en"?"Show":"Afficher"):(lang==="ar"?"Réduire":lang==="en"?"Collapse":"Réduire")}</span>{assignedPartsCollapsed?<ChevronDown size={16}/>:<ChevronUp size={16}/>}</button></div>
+    </div>
     <div id="mwa-assigned-parts-content" className="mwa-assigned-parts-content" hidden={assignedPartsCollapsed}>
     <div className="mwa-assigned-parts-filters">
      <label>{lang==="ar"?"الوحدة":lang==="en"?"Unit":"Unité"}<select value={mobilePartUnitFilter} onChange={e=>{setMobilePartUnitFilter(e.target.value);setMobilePartEquipmentFilter("all");}}><option value="all">{lang==="ar"?"كل الوحدات":lang==="en"?"All units":"Toutes les unités"}</option>{permittedUnits.map((u:any)=><option key={u.id} value={u.id}>{u.code?u.code+" · ":""}{u.name}</option>)}</select></label>
@@ -457,39 +460,28 @@ export default function SpareParts({companyId,warehouses,suppliers,categories,my
      <span><b>{filteredMobileWarehouseParts.filter((d:any)=>stockFor(d.product_id)-reservedFor(d.product_id)>0).length}</b> {lang==="ar"?"متوفرة":lang==="en"?"in stock":"disponible(s)"}</span>
      <span><b>{filteredMobileWarehouseParts.filter((d:any)=>stockFor(d.product_id)-reservedFor(d.product_id)<=0).length}</b> {lang==="ar"?"نفذت":lang==="en"?"out of stock":"en rupture"}</span>
     </div>
-    {filteredMobileWarehouseParts.length?<div className="table-wrap mwa-assigned-parts-table"><table><thead><tr>
-     <th>{lang==="ar"?"المرجع":lang==="en"?"Reference":"Référence"}</th>
-     <th>{lang==="ar"?"التسمية":lang==="en"?"Description":"Désignation"}</th>
-     <th>{lang==="ar"?"الفئة":lang==="en"?"Category":"Catégorie"}</th>
-     <th>{lang==="ar"?"الوحدة":lang==="en"?"Unit":"Unité"}</th>
-     <th>{lang==="ar"?"المعدة المتوافقة":lang==="en"?"Compatible equipment":"Équipement compatible"}</th>
-     <th>{lang==="ar"?"المخزون":lang==="en"?"Physical stock":"Stock physique"}</th>
-     <th>{lang==="ar"?"محجوز":lang==="en"?"Reserved":"Réservé"}</th>
-     <th>{lang==="ar"?"المتاح":lang==="en"?"Available":"Disponible"}</th>
-     <th>{lang==="ar"?"مخزون الأمان":lang==="en"?"Safety stock":"Stock sécurité"}</th>
-     <th>{lang==="ar"?"المخزن":lang==="en"?"Warehouse":"Magasin"}</th>
-     <th>{lang==="ar"?"الحالة":lang==="en"?"Status":"État"}</th>
-     <th>{lang==="ar"?"طلب":lang==="en"?"Request":"Demande"}</th>
-    </tr></thead><tbody>{filteredMobileWarehouseParts.map((d:any)=>{
+    {filteredMobileWarehouseParts.length?<div className="mwa-assigned-parts-list">{filteredMobileWarehouseParts.map((d:any)=>{
       const assignments=sparePartUnitAssignments.filter((a:any)=>a.product_id===d.product_id&&permittedUnitIds.includes(a.unit_id));
       const unitNames=assignments.map((a:any)=>orgUnits.find((u:any)=>u.id===a.unit_id)).filter(Boolean);
       const compatible=compat.filter((x:any)=>x.product_id===d.product_id);
       const physical=stockFor(d.product_id),reserved=reservedFor(d.product_id),available=Math.max(0,physical-reserved);
       const safety=Number(d.safety_stock??d.products?.min_stock??0);
       const status=available<=0?"out":available<=safety&&safety>0?"low":"available";
-      return <tr key={d.product_id}>
-       <td><b>{d.products?.sku||d.part_number||"—"}</b><small className="cell-sub">{d.part_number||d.manufacturer_reference||"—"}</small></td>
-       <td><b>{d.products?.name||"—"}</b><small className="cell-sub">{d.manufacturer||"—"}{d.part_type?" · "+d.part_type:""}</small></td>
-       <td>{categoryName(d.products?.category_id)}</td>
-       <td>{unitNames.map((u:any)=>u.code||u.name).join(", ")||"—"}</td>
-       <td>{compatible.length?compatible.map((x:any)=><div key={x.id}><b>{x.equipment_tag||"—"}</b><small className="cell-sub">{x.equipment_name||"—"}{x.equipment_model?" · "+x.equipment_model:""}</small></div>):<span className="cell-sub">{d.equipment_tag||"Pièce commune à l'unité"}</span>}</td>
-       <td>{physical.toLocaleString()}</td><td>{reserved.toLocaleString()}</td><td><b>{available.toLocaleString()} {d.products?.unit||"pcs"}</b></td>
-       <td>{safety.toLocaleString()}</td>
-       <td><b>{warehouses.find((w:any)=>w.id===d.warehouse_id)?.name||"—"}</b><small className="cell-sub">{storageLocations.find((l:any)=>l.id===d.storage_location_id)?.code||""}</small></td>
-       <td><span className={"status-pill "+(status==="out"?"negative":status==="low"?"warning":"positive")}>{status==="out"?(lang==="ar"?"نفد المخزون":lang==="en"?"Out of stock":"Rupture"):status==="low"?(lang==="ar"?"مخزون منخفض":lang==="en"?"Low stock":"Stock faible"):(lang==="ar"?"متوفر":lang==="en"?"Available":"Disponible")}</span>{d.criticality==="critical"&&<small className="cell-sub">Critique</small>}</td>
-       <td><button type="button" disabled={!canRequest} onClick={()=>openMobilePartRequest(d)}>{lang==="ar"?"طلب":lang==="en"?"Request":"Demander"}</button></td>
-      </tr>;
-    })}</tbody></table></div>:<p className="ops-empty">{mobileWarehouseParts.length? (lang==="ar"?"لا توجد نتائج بهذه الفلاتر.":lang==="en"?"No parts match these filters.":"Aucune pièce ne correspond à ces filtres.") : (lang==="ar"?"لا توجد قطع غيار مخصصة لنطاقك.":lang==="en"?"No spare parts are assigned to your scope.":"Aucune pièce affectée à votre périmètre.")}</p>}
+      return <article className="mwa-assigned-part-card" key={d.product_id}>
+       <div className="mwa-assigned-part-card-head"><div><span className="mwa-assigned-part-reference">{d.products?.sku||d.part_number||"—"}</span><h4>{d.products?.name||"—"}</h4><small>{d.manufacturer||"—"}{d.part_type?" · "+d.part_type:""}</small></div><button type="button" disabled={!canRequest} onClick={()=>openMobilePartRequest(d)}>{lang==="ar"?"طلب":lang==="en"?"Request":"Demander"}</button></div>
+       <div className="mwa-assigned-part-grid">
+        <div><small>{lang==="ar"?"الفئة":lang==="en"?"Category":"Catégorie"}</small><b>{categoryName(d.products?.category_id)}</b></div>
+        <div><small>{lang==="ar"?"الوحدة":lang==="en"?"Unit":"Unité"}</small><b>{unitNames.map((u:any)=>u.code||u.name).join(", ")||"—"}</b></div>
+        <div className="mwa-assigned-part-wide"><small>{lang==="ar"?"المعدة المتوافقة":lang==="en"?"Compatible equipment":"Équipement compatible"}</small><b>{compatible.length?compatible.map((x:any)=>x.equipment_tag||"—").join(", "):(d.equipment_tag||"Pièce commune à l'unité")}</b>{compatible.length>0&&<span>{compatible.map((x:any)=>x.equipment_name||x.equipment_model||"").filter(Boolean).join(" · ")}</span>}</div>
+        <div><small>{lang==="ar"?"المخزون":lang==="en"?"Physical stock":"Stock physique"}</small><b>{physical.toLocaleString()}</b></div>
+        <div><small>{lang==="ar"?"محجوز":lang==="en"?"Reserved":"Réservé"}</small><b>{reserved.toLocaleString()}</b></div>
+        <div><small>{lang==="ar"?"المتاح":lang==="en"?"Available":"Disponible"}</small><b>{available.toLocaleString()} {d.products?.unit||"pcs"}</b></div>
+        <div><small>{lang==="ar"?"مخزون الأمان":lang==="en"?"Safety stock":"Stock sécurité"}</small><b>{safety.toLocaleString()}</b></div>
+        <div className="mwa-assigned-part-wide"><small>{lang==="ar"?"المخزن / الموقع":lang==="en"?"Warehouse / location":"Magasin / emplacement"}</small><b>{warehouses.find((w:any)=>w.id===d.warehouse_id)?.name||"—"}</b><span>{storageLocations.find((l:any)=>l.id===d.storage_location_id)?.code||"—"}</span></div>
+        <div><small>{lang==="ar"?"الحالة":lang==="en"?"Status":"État"}</small><b><span className={"status-pill "+(status==="out"?"negative":status==="low"?"warning":"positive")}>{status==="out"?(lang==="ar"?"نفد المخزون":lang==="en"?"Out of stock":"Rupture"):status==="low"?(lang==="ar"?"مخزون منخفض":lang==="en"?"Low stock":"Stock faible"):(lang==="ar"?"متوفر":lang==="en"?"Available":"Disponible")}</span>{d.criticality==="critical"&&<span className="mwa-assigned-part-critical"> · Critique</span>}</b></div>
+       </div>
+      </article>;
+    })}</div>:<p className="ops-empty">{mobileWarehouseParts.length? (lang==="ar"?"لا توجد نتائج بهذه الفلاتر.":lang==="en"?"No parts match these filters.":"Aucune pièce ne correspond à ces filtres.") : (lang==="ar"?"لا توجد قطع غيار مخصصة لنطاقك.":lang==="en"?"No spare parts are assigned to your scope.":"Aucune pièce affectée à votre périmètre.")}</p>}
     </div>
    </section>
    {canRequest&&<><button type="button" className="primary-btn sp-open-form" onClick={()=>{setRequestForm({requester_id:currentUserId,...assignedContext.values,priority:"normal",warehouse_id:assignedContext.values.warehouse_id||(warehouses.length===1?warehouses[0].id:"")});setRequestLines([{product_id:"",warehouse_id:"",quantity:"1",notes:""}]);setShowRequestForm(true);}}><ClipboardList size={16}/>{lang==="ar"?"طلب قطع غيار":lang==="en"?"New parts request":"Nouvelle demande de pièces"}</button>{showRequestForm&&<ModalPortal><div className="gsp-spare-form-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setShowRequestForm(false);}}><div className="gsp-spare-form-dialog"><div className="panel ops-panel"><div className="panel-head"><div><h3>{lang==='ar'?'طلب صرف قطع الغيار':lang==='en'?'New spare-part issue request':'Nouvelle demande de sortie de pièces'}</h3><p>{lang==='ar'?'يحدد الطالب القطع؛ المدير العام ومدير النظام والمدير والمشرف يعتمدون الطلب، وأمين المخزن يصرف القطع بعد الاعتماد فقط.':lang==='en'?'The requester selects parts; Admin, Director, Manager and Supervisor approve or reject. Warehouse clerks issue parts only after approval.':'Le demandeur saisit les pièces ; l’approbation est réservée à l’Admin, Directeur, Manager et Superviseur. Le Magasinier effectue la sortie après approbation.'}</p></div><button type="button" className="sp-modal-close" aria-label="Fermer" onClick={()=>setShowRequestForm(false)}><X size={18}/></button></div><form onSubmit={createRequest}>
