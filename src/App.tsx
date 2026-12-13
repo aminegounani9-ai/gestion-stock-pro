@@ -206,7 +206,6 @@ export default function App() {
   const [companyRoles, setCompanyRoles] = useState<Record<string,string>>({});
   const [currentRole, setCurrentRole] = useState("viewer");
   const customModuleForModal=(value:string)=>({product:"products",warehouse:"warehouses",supplier:"suppliers",customer:"customers",movement:"stock",purchase:"purchases",sale:"sales"} as Record<string,string>)[value]||value;
-  const nativeFields=useNativeFieldVisibility(company?.id||"",modal?customModuleForModal(modal):"");
   const productCustomTable=useCustomFieldTable(company?.id||"","products",products.map(p=>p.id),lang);
   const refreshCompanyModuleSettings=async(companyIdValue=company?.id)=>{
     if(!supabase||!companyIdValue){setCompanyModuleSettings({});return;}
@@ -256,6 +255,7 @@ export default function App() {
   const [installPrompt,setInstallPrompt]=useState<any>(null);
   const [importExportOpen,setImportExportOpen]=useState(false);
   const [modal, setModal] = useState<"product"|"warehouse"|"supplier"|"customer"|"movement"|"purchase"|"sale"|null>(null);
+  const nativeFields=useNativeFieldVisibility(company?.id||"",modal?customModuleForModal(modal):"");
   const [editingId,setEditingId]=useState<string|null>(null);
   useEffect(()=>{let active=true;(async()=>{setCustomFormValues({});if(!supabase||!company?.id||!modal||!editingId)return;const {data,error}=await supabase.from("company_custom_field_values").select("values").eq("company_id",company.id).eq("module_key",customModuleForModal(modal)).eq("record_key",String(editingId)).maybeSingle();if(active&&!error)setCustomFormValues(data?.values||{});})();return()=>{active=false};},[company?.id,modal,editingId]);
   const [form, setForm] = useState<Record<string,string>>({});
