@@ -1,0 +1,45 @@
+/* V90 — company-scoped form customization workspace. */
+.app-shell .gsp-customization{display:grid;gap:18px}
+.app-shell .gsp-customization .panel-head .eyebrow{display:flex;align-items:center;gap:7px}
+.app-shell .gsp-customization-layout{display:grid;grid-template-columns:minmax(190px,245px) minmax(0,1fr);gap:18px;align-items:start}
+.app-shell .gsp-customization-modules{display:grid;gap:5px;max-height:680px;overflow:auto;padding:8px;border:1px solid var(--border,#e2e8f0);border-radius:14px;background:var(--surface-soft,#f8fafc)}
+.app-shell .gsp-customization-modules>label{font-size:11px;font-weight:800;color:var(--muted,#64748b);padding:8px 10px;text-transform:uppercase;letter-spacing:.04em}
+.app-shell .gsp-customization-modules>button{display:flex;align-items:center;min-height:38px;width:100%;text-align:start;padding:8px 11px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--text,#172b4d);font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.app-shell .gsp-customization-modules>button:hover{background:var(--surface,#fff);border-color:var(--border,#e2e8f0)}
+.app-shell .gsp-customization-modules>button.active{background:var(--surface,#fff);border-color:var(--primary,#315fae);color:var(--primary,#315fae);box-shadow:0 2px 8px #1e3a5f12}
+.app-shell .gsp-customization-content{display:grid;gap:14px;min-width:0}
+.app-shell .gsp-customization-section{display:grid;gap:13px;padding:16px;border:1px solid var(--border,#e2e8f0);border-radius:14px;background:var(--surface,#fff)}
+.app-shell .gsp-customization-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.app-shell .gsp-customization-section-head>div{display:flex;align-items:center;gap:9px;color:var(--primary,#315fae)}
+.app-shell .gsp-customization-section-head h4{margin:0;color:var(--text,#172b4d);font-size:14px}
+.app-shell .gsp-customization .gsp-customization-switch,.app-shell .gsp-customization .gsp-inherit{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border-radius:10px;background:var(--surface-soft,#f8fafc);font-size:12px;font-weight:700}
+.app-shell .gsp-customization .gsp-inherit{justify-content:flex-start}
+.app-shell .gsp-customization input[type=checkbox]{accent-color:var(--primary,#315fae)}
+.app-shell .gsp-customization-label{display:grid;gap:7px;font-size:12px;font-weight:750}
+.app-shell .gsp-customization-label textarea,.app-shell .gsp-custom-field-builder input,.app-shell .gsp-custom-field-builder select{width:100%;min-width:0;border:1px solid var(--border,#dbe3ee);border-radius:9px;padding:10px 11px;background:var(--surface,#fff);color:var(--text,#172b4d);font:inherit;font-size:12px;box-sizing:border-box}
+.app-shell .gsp-customization-label small{font-size:11px;color:var(--muted,#64748b);font-weight:500}
+.app-shell .gsp-customization-empty{margin:0;padding:14px;border:1px dashed var(--border,#dbe3ee);border-radius:10px;color:var(--muted,#64748b);font-size:12px;text-align:center}
+.app-shell .gsp-custom-field-list{display:grid;gap:8px}
+.app-shell .gsp-custom-field-row{display:flex;align-items:center;gap:10px;min-width:0;padding:11px;border:1px solid var(--border,#e2e8f0);border-radius:11px;background:var(--surface-soft,#f8fafc)}
+.app-shell .gsp-custom-field-row>svg{flex:0 0 auto;color:var(--muted,#64748b)}
+.app-shell .gsp-custom-field-main{display:grid;gap:4px;min-width:0;flex:1}
+.app-shell .gsp-custom-field-main>b{font-size:12px;color:var(--text,#172b4d);overflow-wrap:anywhere}
+.app-shell .gsp-custom-field-main>small{font-size:10px;color:var(--muted,#64748b);overflow-wrap:anywhere}
+.app-shell .gsp-custom-field-flags{display:flex;flex-wrap:wrap;gap:5px}
+.app-shell .gsp-custom-field-flags>span{padding:3px 7px;border-radius:20px;background:var(--surface,#fff);border:1px solid var(--border,#e2e8f0);font-size:9px;color:var(--muted,#64748b);font-weight:700}
+.app-shell .gsp-custom-field-builder{display:grid;gap:12px;padding:13px;border:1px dashed var(--border,#cbd5e1);border-radius:12px}
+.app-shell .gsp-custom-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.app-shell .gsp-custom-field-grid>label{display:grid;gap:6px;min-width:0;font-size:11px;font-weight:750}
+.app-shell .gsp-custom-field-grid>label.span-2{grid-column:1/-1}
+.app-shell .gsp-custom-field-toggles{display:flex;flex-wrap:wrap;gap:9px 14px}
+.app-shell .gsp-custom-field-toggles>label{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:650;color:var(--muted,#64748b)}
+.app-shell .gsp-customization-hint,.app-shell .gsp-customization-notice{margin:0;padding:11px 13px;border-radius:10px;background:var(--surface-soft,#f8fafc);font-size:11px;color:var(--muted,#64748b)}
+.app-shell .gsp-customization-notice{color:var(--primary,#315fae);font-weight:750}
+.app-shell .gsp-customization button:focus-visible,.app-shell .gsp-customization input:focus-visible,.app-shell .gsp-customization select:focus-visible,.app-shell .gsp-customization textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--primary,#315fae) 30%,transparent);outline-offset:2px}
+@media(prefers-color-scheme:dark){
+ .app-shell .gsp-customization-modules,.app-shell .gsp-customization-hint,.app-shell .gsp-customization-notice,.app-shell .gsp-customization-switch,.app-shell .gsp-customization .gsp-inherit,.app-shell .gsp-custom-field-row{background:var(--surface-soft,#111c2e)}
+ .app-shell .gsp-customization-section,.app-shell .gsp-customization-modules>button.active{background:var(--surface,#0f172a)}
+}
+.app-shell[data-theme=dark] .gsp-customization-modules,.app-shell[data-theme=dark] .gsp-customization-hint,.app-shell[data-theme=dark] .gsp-customization-notice,.app-shell[data-theme=dark] .gsp-customization-switch,.app-shell[data-theme=dark] .gsp-customization .gsp-inherit,.app-shell[data-theme=dark] .gsp-custom-field-row{background:var(--surface-soft,#111c2e)}
+@media(max-width:900px){.app-shell .gsp-customization-layout{grid-template-columns:minmax(0,1fr)}.app-shell .gsp-customization-modules{grid-template-columns:repeat(2,minmax(0,1fr));max-height:230px}.app-shell .gsp-customization-modules>label{grid-column:1/-1}}
+@media(max-width:560px){.app-shell .gsp-customization-section{padding:12px}.app-shell .gsp-custom-field-grid{grid-template-columns:minmax(0,1fr)}.app-shell .gsp-custom-field-grid>label.span-2{grid-column:auto}.app-shell .gsp-customization-modules{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px}.app-shell .gsp-customization-modules>button{font-size:11px;min-height:42px;padding:7px}.app-shell .gsp-custom-field-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
