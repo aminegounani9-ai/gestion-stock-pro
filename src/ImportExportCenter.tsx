@@ -72,13 +72,13 @@ const normalize=(v:any)=>String(v??"").trim().toLowerCase().normalize("NFD").rep
 export default function ImportExportCenter({companyId,lang,canImport,onClose,onDone}:{companyId:string;lang:Lang;canImport:boolean;onClose:()=>void;onDone:()=>Promise<void>}){
  const t=words[lang],rtl=lang==="ar",fileRef=useRef<HTMLInputElement>(null);
  const [selected,setSelected]=useState("spare_parts"),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[errors,setErrors]=useState<string[]>([]);
- const [customFields,setCustomFields]=useState<Field[]>([]),[previewRows,setPreviewRows]=useState<Record<string,any>[]>([]),[pendingFile,setPendingFile]=useState<File|null>(null);
+ const [customFields,setCustomFields]=useState<Field[]>([]),[nativeFieldSettings,setNativeFieldSettings]=useState<Record<string,any>>({}),[previewRows,setPreviewRows]=useState<Record<string,any>[]>([]),[pendingFile,setPendingFile]=useState<File|null>(null);
  const ds=datasets.find(x=>x.id===selected)!;
  const customModuleKey=selected==="spare_parts"?"spareParts":(["management","sites","services","units"].includes(selected)?"organization":selected);
- const importFields=[...ds.fields,...customFields.filter(f=>f.included_in_import!==false&&f.type!=="formula")];
- const exportFields=[...ds.fields,...customFields.filter(f=>f.included_in_export!==false)];
+ const importFields=[...ds.fields.filter(f=>nativeFieldSettings[f.key]?.included_in_import!==false),...customFields.filter(f=>f.included_in_import!==false&&f.type!=="formula")];
+ const exportFields=[...ds.fields.filter(f=>nativeFieldSettings[f.key]?.included_in_export!==false),...customFields.filter(f=>f.included_in_export!==false)];
  const recordKeyFor=(r:any)=>selected==="lots"?[r.sku,r.warehouse_code,r.lot].join("|"):selected==="payments"?[r.type,r.document_number,r.date,r.amount,r.reference||""].join("|"):String(r.id??r[ds.key]??"");
- useEffect(()=>{let active=true;(async()=>{if(!supabase){setCustomFields([]);return;}const {data,error}=await supabase.from("company_custom_fields").select("field_key,field_type,required,included_in_import,included_in_export,is_active").eq("company_id",companyId).eq("module_key",customModuleKey).eq("is_active",true).order("sort_order");if(!active)return;if(error){setCustomFields([]);return;}setCustomFields((data||[]).map((x:any)=>({key:x.field_key,required:x.required,type:x.field_type,included_in_import:x.included_in_import,included_in_export:x.included_in_export})));})();return()=>{active=false};},[companyId,selected]);
+ useEffect(()=>{let active=true;(async()=>{if(!supabase){setCustomFields([]);return;}const [fieldsResult,settingsResult]=await Promise.all([supabase.from("company_custom_fields").select("field_key,field_type,required,included_in_import,included_in_export,is_active").eq("company_id",companyId).eq("module_key",customModuleKey).eq("is_active",true).order("sort_order"),supabase.from("company_module_settings").select("settings").eq("company_id",companyId).eq("module_key",customModuleKey).maybeSingle()]);if(!active)return;if(fieldsResult.error){setCustomFields([]);return;}setCustomFields((fieldsResult.data||[]).map((x:any)=>({key:x.field_key,required:x.required,type:x.field_type,included_in_import:x.included_in_import,included_in_export:x.included_in_export})));setNativeFieldSettings(settingsResult.error?{}:(settingsResult.data?.settings?.nativeFields||{}));})();return()=>{active=false};},[companyId,selected]);
  const groups=[{id:"Catalogue",label:t.groupCatalogue},{id:"Organisation",label:t.groupOrganisation},{id:"Stock",label:t.groupStock},{id:"Partenaires",label:t.groupPartners},{id:"Finance",label:t.groupFinance}];
  const getRows=async(table:string)=>{const q=supabase!.from(table).select("*").eq("company_id",companyId).order("id",{ascending:true});const result=await fetchAllRows(q);return result.data||[]};
  const refsFor=async()=>{
@@ -121,9 +121,9 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
    else if(ds.id==="sites")out=rows.map((x:any)=>({...x,management_code:name("org_managements",x.management_id)}));
    else if(["sites","services","units","equipment","warehouses"].includes(ds.id))out=rows.map((x:any)=>({...x,site_code:name("org_sites",x.site_id),unit_code:name("org_units",x.unit_id),service_code:name("org_services",x.service_id),equipment_tag:x.equipment_tag||name("org_equipment",x.equipment_id,"equipment_tag")}));
    else if(ds.id==="locations")out=rows.map((x:any)=>({...x,warehouse_code:name("warehouses",x.warehouse_id),parent_code:name("storage_locations",x.parent_id),note:x.notes}));
-   else if(ds.id==="lots")out=rows.map((x:any)=>({sku:name("products",x.product_id,"sku"),warehouse_code:name("warehouses",x.warehouse_id),location_code:name("storage_locations",x.location_id,"code"),lot:x.lot_number,quantity:x.quantity,unit_cost:x.unit_cost,manufacture:x.manufacture_date,expiry:x.expiry_date,supplier_name:name("suppliers",x.supplier_id,"name"),note:x.notes}));
-   else if(ds.id==="expenses")out=rows.map((x:any)=>({number:x.expense_number,category:x.category,description:x.description,amount:x.amount,date:x.expense_date,method:x.payment_method,note:x.notes}));
-   else if(ds.id==="payments")out=rows.map((x:any)=>({type:x.transaction_type,document_number:x.sale_id?refs.sales?.find((z:any)=>z.id===x.sale_id)?.invoice_number:refs.purchase_orders?.find((z:any)=>z.id===x.purchase_order_id)?.order_number,amount:x.amount,method:x.payment_method,date:x.transaction_date,reference:x.reference,note:x.notes}));
+   else if(ds.id==="lots")out=rows.map((x:any)=>({id:x.id,sku:name("products",x.product_id,"sku"),warehouse_code:name("warehouses",x.warehouse_id),location_code:name("storage_locations",x.location_id,"code"),lot:x.lot_number,quantity:x.quantity,unit_cost:x.unit_cost,manufacture:x.manufacture_date,expiry:x.expiry_date,supplier_name:name("suppliers",x.supplier_id,"name"),note:x.notes}));
+   else if(ds.id==="expenses")out=rows.map((x:any)=>({id:x.id,number:x.expense_number,category:x.category,description:x.description,amount:x.amount,date:x.expense_date,method:x.payment_method,note:x.notes}));
+   else if(ds.id==="payments")out=rows.map((x:any)=>({id:x.id,type:x.transaction_type,document_number:x.sale_id?refs.sales?.find((z:any)=>z.id===x.sale_id)?.invoice_number:refs.purchase_orders?.find((z:any)=>z.id===x.purchase_order_id)?.order_number,amount:x.amount,method:x.payment_method,date:x.transaction_date,reference:x.reference,note:x.notes}));
    const customResult=await supabase!.from("company_custom_field_values").select("record_key,values").eq("company_id",companyId).eq("module_key",customModuleKey);
    if(customResult.error)throw customResult.error;
    const customMap=new Map((customResult.data||[]).map((x:any)=>[String(x.record_key),x.values||{}]));
@@ -160,8 +160,8 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
    const saveByKey=async(table:string,key:string,payload:any,extra?:{field?:string;value?:any})=>{
     let q=supabase!.from(table).select("id").eq("company_id",companyId).eq(key,payload[key]);if(extra?.field&&extra.value)q=q.eq(extra.field,extra.value);
     const found=await q.maybeSingle();if(found.error)throw found.error;
-    const saved=found.data?await supabase!.from(table).update(payload).eq("company_id",companyId).eq("id",found.data.id):await supabase!.from(table).insert(payload);
-    if(saved.error)throw saved.error;return found.data?.id||null;
+    const saved=found.data?await supabase!.from(table).update(payload).eq("company_id",companyId).eq("id",found.data.id).select("id").single():await supabase!.from(table).insert(payload).select("id").single();
+    if(saved.error)throw saved.error;return saved.data?.id||found.data?.id||null;
    };
    for(let i=0;i<rows.length;i++){
     const r=rows[i],line=i+2;try{
@@ -218,7 +218,7 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
       const locationId=value(r,"location_code")?lookup("storage_locations","code",value(r,"location_code"),"warehouse_id",warehouseId):null;
       const supplierId=value(r,"supplier_name")?lookup("suppliers","name",value(r,"supplier_name")):null;
       const result=await supabase!.rpc("register_stock_lot",{p_company_id:companyId,p_product_id:productId,p_warehouse_id:warehouseId,p_location_id:locationId,p_lot_number:String(value(r,"lot")).trim(),p_quantity:Number(value(r,"quantity")),p_unit_cost:Number(value(r,"unit_cost")||0),p_manufacture_date:value(r,"manufacture")||null,p_expiry_date:value(r,"expiry")||null,p_supplier_id:supplierId,p_notes:value(r,"note")||null});
-      if(result.error)throw result.error;
+      if(result.error)throw result.error;const lotRow=await supabase!.from("stock_lots").select("id").eq("company_id",companyId).eq("product_id",productId).eq("warehouse_id",warehouseId).eq("lot_number",String(value(r,"lot")).trim()).maybeSingle();if(lotRow.error)throw lotRow.error;id=lotRow.data?.id||null;
      }else if(ds.id==="payments"){
       const type=value(r,"type");if(!["customer_receipt","supplier_payment"].includes(String(type)))throw new Error("Type de règlement invalide.");
       const isReceipt=type==="customer_receipt",documentNumber=value(r,"document_number");
