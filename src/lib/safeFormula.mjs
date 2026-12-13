@@ -15,6 +15,7 @@ export function evaluateSafeFormula(expression, values = {}) {
   const pattern = /\s*(?:(\d+(?:\.\d+)?)|([a-zA-Z_][a-zA-Z0-9_]*)|([()+\-*/%^,]))/gy;
   let cursor = 0;
   while (cursor < source.length) {
+    if (source.slice(cursor).trim() === "") break;
     pattern.lastIndex = cursor;
     const match = pattern.exec(source);
     if (!match) throw new Error("Invalid formula token at position " + cursor + ".");
