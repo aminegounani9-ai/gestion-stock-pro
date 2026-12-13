@@ -219,3 +219,54 @@
  .mwa-assigned-parts-head-actions{gap:6px}
  .mwa-assigned-parts-collapse{min-height:34px;padding:6px 9px;font-size:10px}
 }
+
+
+/* V80 — persistent assigned-parts controls and no-horizontal-scroll segmented cards. */
+.mwa-assigned-parts-head{align-items:center;flex-wrap:wrap}
+.mwa-assigned-parts-title{flex:1 1 260px;min-width:0}
+.mwa-assigned-parts-head-actions{display:flex!important;align-items:center;justify-content:flex-end;gap:9px;flex:0 0 auto;min-width:max-content}
+.mwa-assigned-parts-count{display:inline-flex;align-items:center;justify-content:center;padding:7px 11px;border:1px solid #dce8f8;border-radius:999px;background:#eff6ff;color:#245b98;font-size:12px;font-weight:850;font-variant-numeric:tabular-nums}
+.mwa-assigned-parts-collapse{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 13px;border:1px solid #cbdcf0;border-radius:10px;background:#f1f6fd;color:#285b91;font-size:11px;font-weight:850;white-space:nowrap;cursor:pointer}
+.mwa-assigned-parts-collapse span{display:inline!important}
+.mwa-assigned-parts-content{min-width:0;width:100%}
+.mwa-assigned-parts-content[hidden]{display:none!important}
+.mwa-assigned-parts-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;min-width:0}
+.mwa-assigned-part-card{min-width:0;overflow:hidden;border:1px solid #e0e8f2;border-radius:13px;background:#fff;padding:13px;box-shadow:0 4px 14px rgba(24,54,87,.045)}
+.mwa-assigned-part-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:11px;border-bottom:1px solid #edf1f6}
+.mwa-assigned-part-card-head>div{min-width:0;overflow-wrap:anywhere}
+.mwa-assigned-part-reference{display:inline-flex;padding:3px 7px;border-radius:6px;background:#edf5ff;color:#245b98;font-size:10px;font-weight:900;letter-spacing:.02em}
+.mwa-assigned-part-card h4{margin:7px 0 3px;color:#203b5d;font-size:13px;font-weight:900;line-height:1.4;overflow-wrap:anywhere}
+.mwa-assigned-part-card-head small{color:#8290a4;font-size:10px;overflow-wrap:anywhere}
+.mwa-assigned-part-card-head button{flex:0 0 auto;min-height:34px;padding:7px 11px;border:1px solid #cbdcf4;border-radius:9px;background:#edf5ff;color:#245d9c;font-size:10px;font-weight:850;white-space:nowrap}
+.mwa-assigned-part-card-head button:disabled{opacity:.5;cursor:not-allowed}
+.mwa-assigned-part-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:11px}
+.mwa-assigned-part-grid>div{min-width:0;padding:8px 9px;border:1px solid #edf1f6;border-radius:9px;background:#f9fbfe;overflow-wrap:anywhere}
+.mwa-assigned-part-grid>div>small{display:block;margin-bottom:4px;color:#8492a6;font-size:9px;font-weight:800}
+.mwa-assigned-part-grid>div>b{display:block;color:#40536b;font-size:11px;font-weight:850;line-height:1.45;overflow-wrap:anywhere}
+.mwa-assigned-part-grid>div>span{display:block;margin-top:3px;color:#8492a6;font-size:9px;line-height:1.4;overflow-wrap:anywhere}
+.mwa-assigned-part-grid .mwa-assigned-part-wide{grid-column:span 2}
+.mwa-assigned-part-critical{color:#a54a35;font-size:9px}
+:root[data-theme="dark"] .mwa-assigned-parts-count{border-color:#3b5274;background:#1d3558;color:#c9defc}
+:root[data-theme="dark"] .mwa-assigned-parts-collapse{border-color:#3b5274;background:#1d3558;color:#c9defc}
+:root[data-theme="dark"] .mwa-assigned-part-card{border-color:#34445c;background:#172338;box-shadow:none}
+:root[data-theme="dark"] .mwa-assigned-part-card-head{border-color:#34445c}
+:root[data-theme="dark"] .mwa-assigned-part-card h4{color:#e3ecfa}
+:root[data-theme="dark"] .mwa-assigned-part-card-head small{color:#a3b1c5}
+:root[data-theme="dark"] .mwa-assigned-part-reference{background:#203a60;color:#c5ddff}
+:root[data-theme="dark"] .mwa-assigned-part-grid>div{border-color:#34445c;background:#1a2940}
+:root[data-theme="dark"] .mwa-assigned-part-grid>div>b{color:#d1dceb}
+:root[data-theme="dark"] .mwa-assigned-part-grid>div>small,:root[data-theme="dark"] .mwa-assigned-part-grid>div>span{color:#9cabc0}
+@media(max-width:760px){
+ .mwa-assigned-parts-head{align-items:flex-start}
+ .mwa-assigned-parts-head-actions{width:100%;justify-content:space-between;min-width:0}
+ .mwa-assigned-parts-list{grid-template-columns:minmax(0,1fr)}
+ .mwa-assigned-part-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mwa-assigned-part-grid .mwa-assigned-part-wide{grid-column:span 2}
+}
+@media(max-width:380px){
+ .mwa-assigned-parts-head-actions{gap:6px}
+ .mwa-assigned-parts-collapse{min-height:36px;padding:7px 10px}
+ .mwa-assigned-part-card{padding:10px}
+ .mwa-assigned-part-grid{gap:6px}
+ .mwa-assigned-part-grid>div{padding:7px}
+}
