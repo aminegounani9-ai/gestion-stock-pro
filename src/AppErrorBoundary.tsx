@@ -1,4 +1,5 @@
 import React from "react";
+import { reportPlatformError } from "./lib/platformTelemetry";
 
 type State = { error: Error | null };
 
@@ -13,12 +14,21 @@ export default class AppErrorBoundary extends React.Component<
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
-    // Keep technical details in developer diagnostics, not in the customer UI.
+    // Keep technical details out of the customer UI while sending the same
+    // best-effort diagnostic used by module-level error boundaries.
     console.error(
       "[Gestion Stock Pro] Application crash:",
       error,
       info.componentStack
     );
+    void reportPlatformError({
+      error_type: "react_app_shell_crash",
+      module: "app-shell",
+      message: [error.message || "Application render error", info.componentStack || ""]
+        .filter(Boolean)
+        .join("\n")
+        .slice(0, 4000)
+    });
   }
 
   private retry = () => {
