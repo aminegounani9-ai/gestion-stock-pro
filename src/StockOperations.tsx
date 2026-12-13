@@ -149,7 +149,7 @@ export default function StockOperations({page,companyId,defaultWarehouseId:assig
   const removeLine=(i:number)=>setLines(a=>a.filter((_,n)=>n!==i));
   const reset=()=>{setForm({});setEditingId(null);setCustomValues({});setLines([{product_id:"",quantity:"",unit_price:""}])};
   async function submit(e:FormEvent){
-    e.preventDefault();if(!supabase||submitLock.current)return;submitLock.current=true;setBusy(true);
+    e.preventDefault();if(!supabase||submitLock.current)return;submitLock.current=true;setBusy(true);let customRecordId:string|null=editingId;
     try{
       if(page==="locations"){
         const capacityError=validateOptionalNonNegative(form.capacity,"La capacité");if(capacityError)throw new Error(capacityError);const payload={warehouse_id:form.warehouse,parent_id:form.parent||null,code:form.code.trim(),name:form.name.trim(),location_type:form.location_type||"bin",capacity:form.capacity?Number(form.capacity):null,capacity_unit:form.capacity_unit||null,notes:form.note||null};
