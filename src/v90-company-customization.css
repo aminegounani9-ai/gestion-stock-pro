@@ -214,3 +214,61 @@
 @media(prefers-reduced-motion:reduce){
   .app-shell .gsp-customization *{transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* V97 — clear, consistent custom-field editor actions. */
+.app-shell .gsp-customization .gsp-custom-field-builder-actions{
+  display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;
+}
+.app-shell .gsp-customization .gsp-custom-field-save,
+.app-shell .gsp-customization .gsp-custom-field-cancel{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:42px;padding:9px 16px;border-radius:10px;
+  font:inherit;font-size:12px;font-weight:800;line-height:1.2;
+  cursor:pointer;transition:background .16s,border-color .16s,box-shadow .16s,transform .16s;
+}
+.app-shell .gsp-customization .gsp-custom-field-save{
+  border:1px solid #1f559d;background:linear-gradient(135deg,#2864b5,#174b91);
+  color:#fff;box-shadow:0 4px 11px rgba(31,85,157,.18);
+}
+.app-shell .gsp-customization .gsp-custom-field-save:hover:not(:disabled){
+  background:linear-gradient(135deg,#1f559d,#123e7c);
+  box-shadow:0 6px 15px rgba(31,85,157,.24);transform:translateY(-1px);
+}
+.app-shell .gsp-customization .gsp-custom-field-cancel{
+  border:1px solid #d8e1ec;background:#fff;color:#52647b;
+}
+.app-shell .gsp-customization .gsp-custom-field-cancel:hover{
+  border-color:#b9c9dc;background:#f3f6fa;color:#263f5e;
+}
+.app-shell .gsp-customization .gsp-custom-field-save:disabled{
+  opacity:.48;cursor:not-allowed;box-shadow:none;transform:none;
+}
+.app-shell .gsp-customization .gsp-custom-field-action{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;
+  width:36px;height:36px;padding:0;border:1px solid transparent;border-radius:10px;
+  background:#fff;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .15s;
+}
+.app-shell .gsp-customization .gsp-custom-field-action-edit{
+  color:#2457a6;border-color:#d8e5f5;background:#edf4fd;
+}
+.app-shell .gsp-customization .gsp-custom-field-action-edit:hover{
+  color:#174681;border-color:#a9c5e8;background:#e1edfb;transform:translateY(-1px);
+}
+.app-shell .gsp-customization .gsp-custom-field-action-remove{
+  color:#b43d4b;border-color:#f0d9dd;background:#fff3f4;
+}
+.app-shell .gsp-customization .gsp-custom-field-action-remove:hover{
+  color:#922b38;border-color:#e7b8c0;background:#fde8eb;transform:translateY(-1px);
+}
+@media(max-width:560px){
+  .app-shell .gsp-customization .gsp-custom-field-builder-actions{display:grid;grid-template-columns:1fr}
+  .app-shell .gsp-customization .gsp-custom-field-save,
+  .app-shell .gsp-customization .gsp-custom-field-cancel{width:100%;min-height:44px}
+  .app-shell .gsp-customization .gsp-custom-field-action{flex-basis:34px;width:34px;height:34px}
+}
+@media(prefers-reduced-motion:reduce){
+  .app-shell .gsp-customization .gsp-custom-field-save,
+  .app-shell .gsp-customization .gsp-custom-field-cancel,
+  .app-shell .gsp-customization .gsp-custom-field-action{transition:none}
+}
