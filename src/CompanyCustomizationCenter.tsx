@@ -56,11 +56,10 @@ export default function CompanyCustomizationCenter({companyId,lang,canManage,use
  const currentSettings=settings.find(x=>x.module_key===selected)?.settings||{};
  const globalSettings=settings.find(x=>x.module_key==="global")?.settings||{};
  const unitConfig=selected==="global"?currentSettings.units||{}:currentSettings.units||{};
- const inherited=selected!=="global"&&unitConfig.enabled===null;
+ const inherited=selected!=="global"&&(unitConfig.enabled===null||unitConfig.enabled===undefined);
  const unitsEnabled=selected==="global"?(unitConfig.enabled??true):(unitConfig.enabled===null||unitConfig.enabled===undefined?(globalSettings.units?.enabled??true):unitConfig.enabled);
  const unitValues=selected==="global"?(unitConfig.values||defaultUnits):(unitConfig.values||globalSettings.units?.values||defaultUnits);
  const moduleFields=useMemo(()=>fields.filter(f=>f.module_key===selected&&f.is_active).sort((a,b)=>a.sort_order-b.sort_order),[fields,selected]);
- useEffect(()=>{let active=true;async()=>{};},[]);
  useEffect(()=>{let active=true;(async()=>{setLoading(true);const [s,f]=await Promise.all([
    supabase!.from("company_module_settings").select("id,module_key,settings").eq("company_id",companyId),
    supabase!.from("company_custom_fields").select("*").eq("company_id",companyId).order("sort_order")
