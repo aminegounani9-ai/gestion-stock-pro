@@ -66,7 +66,7 @@ const clean=(v:any)=>v===undefined||v===null||String(v).trim()===""?null:v;
 const fileName=(s:string)=>s.toLowerCase().replace(/[^a-z0-9_-]+/g,"_");
 const boolFields=new Set(["is_active","is_default","track_lots","track_serial_numbers","is_repairable","shelf_life_control"]);
 
-const numericFields=new Set(["purchase_price","sale_price","min_stock","max_stock","reorder_quantity","lead_time_days","weight","volume","shelf_life_months","safety_stock","reorder_point","purchase_pack_quantity","warranty_months" ,"capacity"]);
+const numericFields=new Set(["purchase_price","sale_price","min_stock","max_stock","reorder_quantity","lead_time_days","weight","volume","shelf_life_months","safety_stock","reorder_point","purchase_pack_quantity","warranty_months" ,"capacity","quantity","unit_cost","amount"]);
 const normalize=(v:any)=>String(v??"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\s-]+/g,"_");
 
 export default function ImportExportCenter({companyId,lang,canImport,onClose,onDone}:{companyId:string;lang:Lang;canImport:boolean;onClose:()=>void;onDone:()=>Promise<void>}){
@@ -89,7 +89,7 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
  const refSheets=(refs:any)=>{
    const rows:any[][]=[["Type","Code / Nom","Désignation","Parent"]];
    const add=(type:string,items:any[],code:string,parent="")=>(items||[]).forEach(x=>rows.push([type,x[code]||x.name||"",x.name||"",parent?x[parent]||"": ""]));
-   add("Management",refs.org_managements,"code");add("Site",refs.org_sites,"code");add("Service",refs.org_services,"code");add("Unité",refs.org_units,"code");add("Équipement",refs.org_equipment,"equipment_tag");add("Entrepôt",refs.warehouses,"code");add("Emplacement",refs.storage_locations,"code");add("Catégorie",refs.product_categories,"name");add("Article",refs.products,"sku");add("Fournisseur",refs.suppliers,"name");
+   add("Management",refs.org_managements,"code");add("Site",refs.org_sites,"code");add("Service",refs.org_services,"code");add("Unité",refs.org_units,"code");add("Équipement",refs.org_equipment,"equipment_tag");add("Entrepôt",refs.warehouses,"code");add("Emplacement",refs.storage_locations,"code");add("Catégorie",refs.product_categories,"name");add("Article",refs.products,"sku");add("Fournisseur",refs.suppliers,"name");add("Facture vente",refs.sales,"invoice_number");add("Commande achat",refs.purchase_orders,"order_number");
    return rows;
  };
  const template=async()=>{
