@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Plus, Save, Trash2, Settings2, Layers3, SlidersHorizontal, GripVertical, Pencil, X } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { validateSafeFormula } from "./lib/safeFormula.mjs";
-import "./v98-custom-fields-desktop.css";
+import "./v99-custom-fields-button-labels.css";
 
 type Lang = "fr" | "en" | "ar";
 type FieldType = "text" | "number" | "date" | "select" | "multi" | "boolean" | "formula";
