@@ -53,7 +53,8 @@ export default function CompanyCustomizationCenter({companyId,lang,canManage,use
  const t=copy[lang],rtl=lang==="ar";
  const [selected,setSelected]=useState("global"),[settings,setSettings]=useState<ModuleSettings[]>([]),[fields,setFields]=useState<CustomField[]>([]);
  const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[notice,setNotice]=useState("");
- const [draft,setDraft]=useState({field_key:"",label:"",field_type:"text" as FieldType,options:"",formula:"",required:false,visible_in_form:true,visible_in_table:true,included_in_import:true,included_in_export:true});\n const [editingFieldId,setEditingFieldId]=useState<string|null>(null);
+ const [draft,setDraft]=useState({field_key:"",label:"",field_type:"text" as FieldType,options:"",formula:"",required:false,visible_in_form:true,visible_in_table:true,included_in_import:true,included_in_export:true});
+ const [editingFieldId,setEditingFieldId]=useState<string|null>(null);
  const currentSettings=settings.find(x=>x.module_key===selected)?.settings||{};
  const globalSettings=settings.find(x=>x.module_key==="global")?.settings||{};
  const orgUnitConfig=currentSettings.organizationalUnits||{};
