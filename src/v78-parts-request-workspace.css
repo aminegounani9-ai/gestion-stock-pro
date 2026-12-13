@@ -201,3 +201,43 @@
  .mwa-assigned-parts-table tbody tr,.mwa-assigned-parts-table td button{transition:none}
  .mwa-assigned-parts-table td button:hover{transform:none}
 }
+
+/* V79 — Assigned spare-parts section starts collapsed and can be expanded on demand. */
+.mwa-assigned-parts-collapsible{gap:0}
+.mwa-assigned-parts-details{min-width:0}
+.mwa-assigned-parts-summary-toggle{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin:0;padding:2px 0 0;border:0;list-style:none;cursor:pointer;
+}
+.mwa-assigned-parts-summary-toggle::-webkit-details-marker{display:none}
+.mwa-assigned-parts-summary-toggle::marker{content:""}
+.mwa-assigned-parts-summary-toggle:focus-visible{
+  outline:3px solid rgba(46,119,205,.35);outline-offset:5px;border-radius:8px;
+}
+.mwa-assigned-parts-head-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.mwa-assigned-parts-count{
+  padding:7px 11px;border:1px solid #dce8f8;border-radius:999px;
+  background:#eff6ff;color:#245b98;font-size:12px;font-weight:850;
+  font-variant-numeric:tabular-nums;
+}
+.mwa-assigned-parts-toggle-label{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:38px;padding:7px 12px;border:1px solid #d8e3f0;border-radius:10px;
+  background:#fff;color:#315a83;font-size:11px;font-weight:850;white-space:nowrap;
+}
+.mwa-assigned-parts-toggle-label svg{transition:transform .18s ease}
+.mwa-assigned-parts-details[open] .mwa-assigned-parts-toggle-label svg{transform:rotate(180deg)}
+.mwa-label-collapse{display:none}
+.mwa-assigned-parts-details[open] .mwa-label-expand{display:none}
+.mwa-assigned-parts-details[open] .mwa-label-collapse{display:inline}
+.mwa-assigned-parts-content{display:grid;gap:16px;padding-top:18px}
+@media(max-width:760px){
+ .mwa-assigned-parts-collapsible{padding:15px}
+ .mwa-assigned-parts-summary-toggle{align-items:flex-start}
+ .mwa-assigned-parts-head-actions{gap:7px}
+ .mwa-assigned-parts-count{padding:6px 8px;font-size:10px}
+ .mwa-assigned-parts-toggle-label{min-height:35px;padding:6px 9px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mwa-assigned-parts-toggle-label svg{transition:none}
+}
