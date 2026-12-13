@@ -53,3 +53,26 @@
 .app-shell .excel-preview-table th,.app-shell .excel-preview-table td{padding:7px 9px;border-bottom:1px solid var(--border,#e2e8f0);white-space:nowrap;text-align:start}
 .app-shell .excel-preview-table th{background:var(--surface,#fff);font-weight:800}
 .app-shell .excel-preview-actions{justify-content:flex-end}
+
+/* V93 — refined customization workspace and editor actions. */
+.app-shell .gsp-customization{gap:20px}
+.app-shell .gsp-customization>.panel-head{align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--border,#e2e8f0)}
+.app-shell .gsp-customization>.panel-head>div{min-width:0}
+.app-shell .gsp-customization>.panel-head h3{font-size:clamp(19px,2vw,25px);letter-spacing:-.025em;margin:7px 0 5px}
+.app-shell .gsp-customization>.panel-head p{max-width:720px;line-height:1.65;margin:0;color:var(--muted,#64748b);font-size:12px}
+.app-shell .gsp-customization-modules{position:sticky;top:14px;max-height:min(72vh,760px);box-shadow:0 8px 24px #0f172a08}
+.app-shell .gsp-customization-section{box-shadow:0 5px 18px #0f172a08}
+.app-shell .gsp-customization-section-head{padding-bottom:9px;border-bottom:1px solid var(--border,#e2e8f0)}
+.app-shell .gsp-customization-section-head>div{min-width:0}
+.app-shell .gsp-customization-section-head h4{font-size:14px;letter-spacing:-.01em}
+.app-shell .gsp-customization-label textarea{min-height:82px;resize:vertical;line-height:1.7}
+.app-shell .gsp-customization-label textarea:disabled{opacity:.55;cursor:not-allowed}
+.app-shell .gsp-custom-field-row{transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+.app-shell .gsp-custom-field-row:hover{border-color:color-mix(in srgb,var(--primary,#315fae) 35%,var(--border,#e2e8f0));box-shadow:0 4px 12px #0f172a08}
+.app-shell .gsp-custom-field-builder{background:var(--surface-soft,#f8fafc)}
+.app-shell .gsp-custom-field-builder-actions{display:flex;gap:8px;flex-wrap:wrap}
+.app-shell .gsp-custom-field-builder-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px}
+.app-shell .gsp-custom-field-toggles>label{padding:7px 9px;border:1px solid var(--border,#e2e8f0);border-radius:8px;background:var(--surface,#fff)}
+.app-shell .gsp-customization-notice{border:1px solid color-mix(in srgb,var(--primary,#315fae) 22%,var(--border,#e2e8f0));background:color-mix(in srgb,var(--primary,#315fae) 5%,var(--surface,#fff))}
+@media(max-width:900px){.app-shell .gsp-customization-modules{position:static;max-height:260px}}
+@media(max-width:560px){.app-shell .gsp-customization>.panel-head{gap:8px}.app-shell .gsp-customization-section-head{align-items:flex-start}.app-shell .gsp-customization-section-head>.secondary-btn{min-height:36px;padding:7px 9px}.app-shell .gsp-custom-field-builder-actions>button{flex:1}}
