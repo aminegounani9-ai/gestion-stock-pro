@@ -100,3 +100,61 @@ select,textarea){
   :where(.table-wrap,.table-container,.table-responsive,.data-table-wrap) table{min-width:0!important;width:100%!important}
   :where(.panel,.card,.report-card){break-inside:avoid;box-shadow:none!important}
 }
+
+
+/* V75 — shared data-surface reliability and responsive interaction polish. */
+:where(.table-wrap,.table-container,.table-responsive,.data-table-wrap) {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+:where(.table-wrap,.table-container,.table-responsive,.data-table-wrap) table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+:where(.table-wrap,.table-container,.table-responsive,.data-table-wrap) th {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+:where(.table-wrap,.table-container,.table-responsive,.data-table-wrap) td {
+  vertical-align: middle;
+}
+:where(.row-actions,.member-actions,.toolbar-actions,.form-actions) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+:where(button,.primary-btn,.secondary-btn,.icon-btn,.ops-icon-btn):focus-visible {
+  outline: 2px solid var(--gsp-focus-outline, #315ECA);
+  outline-offset: 2px;
+}
+:where(button,.primary-btn,.secondary-btn,.icon-btn,.ops-icon-btn):disabled {
+  cursor: not-allowed;
+  opacity: .58;
+}
+:where(.primary-btn,.secondary-btn,.icon-btn,.ops-icon-btn) {
+  touch-action: manipulation;
+}
+@media (max-width: 760px) {
+  :where(.table-wrap,.table-container,.table-responsive,.data-table-wrap) {
+    width: 100%;
+    margin-inline: 0;
+  }
+  :where(.table-wrap,.table-container,.table-responsive,.data-table-wrap) table {
+    min-width: 620px;
+  }
+  :where(.row-actions,.member-actions,.toolbar-actions,.form-actions) {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(button,.primary-btn,.secondary-btn,.icon-btn,.ops-icon-btn,.table-wrap tbody tr) {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
