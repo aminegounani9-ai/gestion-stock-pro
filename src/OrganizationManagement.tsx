@@ -3,6 +3,7 @@ import ModalPortal from "./ModalPortal";
 import type { FormEvent } from "react";
 import { Plus, RefreshCw, ShieldCheck, Building2, X, Check, Pencil } from "lucide-react";
 import { supabase } from "./lib/supabase";
+import CustomFieldsPanel from "./CustomFieldsPanel";
 
 type ScopeType = "management" | "site" | "unit" | "service" | "equipment" | "warehouse";
 type Row = { id: string; code?: string; name?: string; site_id?: string; unit_id?: string | null; service_id?: string | null; equipment_tag?: string; is_active?: boolean; [key: string]: any };
@@ -111,6 +112,7 @@ export default function OrganizationManagement({ companyId, organizationalUnitsE
             : await supabase.from(tables[kind]).insert(payload).select("id").single());
       if(result.error)throw result.error;
       const parentId=result.data.id;
+      if(Object.keys(customValues).length){const savedCustom=await supabase.from("company_custom_field_values").upsert({company_id:companyId,module_key:"organization",record_key:parentId,values:customValues,updated_at:new Date().toISOString()},{onConflict:"company_id,module_key,record_key"});if(savedCustom.error)throw savedCustom.error;}
       const relationConfig:any={management:{table:"org_sites",column:"management_id"},site:{table:"org_services",column:"site_id"},service:organizationalUnitsEnabled?{table:"org_units",column:"service_id"}:{table:"org_equipment",column:"service_id"},unit:{table:"org_equipment",column:"unit_id"}};
       const relation=relationConfig[kind];
       const db:any=supabase;
@@ -154,12 +156,12 @@ export default function OrganizationManagement({ companyId, organizationalUnitsE
           if(attachServices.error)throw attachServices.error;
         }
       }
-      setForm({});setEditingId(null);setFormOpen(false);setSelectedChildIds([]);setSelectedManagementServiceIds([]);await refresh();onNotice("success",labels[kind]+(editingId?" modifié(e).":" ajouté(e)."));
+      setForm({});setCustomValues({});setEditingId(null);setFormOpen(false);setSelectedChildIds([]);setSelectedManagementServiceIds([]);await refresh();onNotice("success",labels[kind]+(editingId?" modifié(e).":" ajouté(e)."));
     }
     catch(e:any){await refresh().catch(()=>undefined);onNotice("error",e?.message||"Erreur lors de l’enregistrement. Vérifiez les champs et les rattachements.")}finally{setBusy(false)}
   }
   function startEdit(type:ScopeType,row:Row){
-    setKind(type);setEditingId(row.id);
+    setKind(type);setCustomValues({});setEditingId(row.id);
     setForm({code:row.code||"",name:row.name||"",description:row.description||"",address:row.address||"",site_id:row.site_id||"",unit_id:row.unit_id||"",service_id:row.service_id||"",equipment_tag:row.equipment_tag||"",manufacturer:row.manufacturer||"",model:row.model||"",serial_number:row.serial_number||"",location:row.location||""});
     const childRows:any={management:sites.filter(x=>x.management_id===row.id),site:services.filter(x=>x.site_id===row.id),service:units.filter(x=>x.service_id===row.id),unit:equipment.filter(x=>x.unit_id===row.id)};
     setSelectedChildIds((childRows[type]||[]).map((x:Row)=>x.id));
@@ -279,7 +281,7 @@ export default function OrganizationManagement({ companyId, organizationalUnitsE
 
         {kind==="site"&&<label>{t.address}<input value={form.address||""} onChange={e=>setField("address",e.target.value)}/></label>}
         {kind==="equipment"&&<><label>{t.manufacturer}<input value={form.manufacturer||""} onChange={e=>setField("manufacturer",e.target.value)}/></label><label>{t.model}<input value={form.model||""} onChange={e=>setField("model",e.target.value)}/></label><label>{t.serial}<input value={form.serial_number||""} onChange={e=>setField("serial_number",e.target.value)}/></label><label>{t.location}<input value={form.location||""} onChange={e=>setField("location",e.target.value)}/></label></>}
-        <div className="span-2 modal-actions"><button className="primary-btn" disabled={busy}>{editingId?<Pencil size={15}/>:<Plus size={15}/>} {editingId?t.save:t.add+" "+scopeLabels[kind].toLowerCase()}</button>{editingId&&<button type="button" className="secondary-btn" onClick={()=>{setEditingId(null);setForm({});setFormOpen(false)}}>{t.cancel}</button>}</div>
+        <CustomFieldsPanel companyId={companyId} moduleKey="organization" lang={lang} values={customValues} onChange={setCustomValues} recordId={editingId}/><div className="span-2 modal-actions"><button className="primary-btn" disabled={busy}>{editingId?<Pencil size={15}/>:<Plus size={15}/>} {editingId?t.save:t.add+" "+scopeLabels[kind].toLowerCase()}</button>{editingId&&<button type="button" className="secondary-btn" onClick={()=>{setEditingId(null);setForm({});setFormOpen(false)}}>{t.cancel}</button>}</div>
       </form></div></ModalPortal>}
       <div className="table-wrap"><table><thead><tr><th>{t.codeTag}</th><th>{t.name}</th><th>{t.attachment}</th><th>{t.status}</th><th>{t.action}</th></tr></thead><tbody>{scopeRows[kind].map(row=><tr key={row.id}><td><b>{row.code||row.equipment_tag}</b></td><td>{row.name}</td><td>{kind==="management"?"Entreprise":scopeContext(row)||"—"}</td><td><span className={"status-pill "+(row.is_active?"positive":"warning")}>{row.is_active?t.active:t.inactive}</span></td><td><div className="row-actions"><button className="ops-icon-btn" type="button" title={t.edit} onClick={()=>startEdit(kind,row)}><Pencil size={14}/></button><button className="ops-icon-btn danger-action" type="button" title={t.delete} onClick={()=>void deleteStructure(kind,row)}><X size={14}/></button><button className="secondary-btn" type="button" onClick={()=>void toggleActive(kind,row)}>{row.is_active?t.disable:t.enable}</button></div></td></tr>)}</tbody></table></div>
       {!scopeRows[kind].length&&<div className="empty-state compact"><div className="empty-icon"><Building2 size={22}/></div><b>{t.empty}</b><span>{t.emptyHint}</span></div>}
