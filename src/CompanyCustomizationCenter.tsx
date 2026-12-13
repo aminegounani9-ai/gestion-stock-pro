@@ -1,0 +1,102 @@
+import { useEffect, useMemo, useState } from "react";
+import { Plus, Save, Trash2, Settings2, Layers3, Ruler, SlidersHorizontal, GripVertical } from "lucide-react";
+import { supabase } from "./lib/supabase";
+
+type Lang = "fr" | "en" | "ar";
+type FieldType = "text" | "number" | "date" | "select" | "multi" | "boolean" | "formula";
+type CustomField = {
+  id: string;
+  module_key: string;
+  field_key: string;
+  label: Record<string,string>;
+  field_type: FieldType;
+  options: string[];
+  formula: string | null;
+  required: boolean;
+  visible_in_form: boolean;
+  visible_in_table: boolean;
+  included_in_import: boolean;
+  included_in_export: boolean;
+  sort_order: number;
+  is_active: boolean;
+};
+type ModuleSettings = { id?:string; module_key:string; settings:Record<string,any> };
+const modules = [
+  ["global","Paramètres généraux","General settings","الإعدادات العامة"],
+  ["products","Articles","Products","المنتجات"],["categories","Catégories","Categories","الفئات"],
+  ["stock","Mouvements de stock","Stock movements","حركات المخزون"],["warehouses","Entrepôts","Warehouses","المخازن"],
+  ["suppliers","Fournisseurs","Suppliers","الموردون"],["customers","Clients","Customers","العملاء"],
+  ["purchases","Achats","Purchases","المشتريات"],["sales","Ventes","Sales","المبيعات"],
+  ["transfers","Transferts","Transfers","التحويلات"],["inventory","Inventaires","Inventory","الجرد"],
+  ["locations","Emplacements","Locations","المواقع"],["lots","Lots & péremption","Lots & expiry","الدفعات والصلاحية"],
+  ["spareParts","Pièces de rechange","Spare parts","قطع الغيار"],["requests","Demandes de pièces","Part requests","طلبات القطع"],
+  ["returns","Retours","Returns","المرتجعات"],["expenses","Dépenses","Expenses","المصاريف"],
+  ["payments","Paiements","Payments","المدفوعات"],["reports","Rapports","Reports","التقارير"],
+  ["projects","Projets","Projects","المشاريع"],["equipment","Équipements","Equipment","المعدات"],
+  ["organization","Organisation","Organization","التنظيم"],["users","Utilisateurs","Users","المستخدمون"],
+  ["warehouseMap","Cartographie des magasins","Warehouse map","خريطة المخازن"],
+  ["mobileAssistant","Assistant magasin mobile","Mobile warehouse assistant","مساعد المخزن للهاتف"]
+] as const;
+const defaultUnits = ["piece","kg","g","l","m","box"];
+const typeNames:Record<Lang,Record<FieldType,string>> = {
+  fr:{text:"Texte libre",number:"Nombre / décimal",date:"Date",select:"Liste déroulante",multi:"Sélection multiple",boolean:"Oui / Non",formula:"Formule calculée"},
+  en:{text:"Free text",number:"Number / decimal",date:"Date",select:"Dropdown",multi:"Multiple choice",boolean:"Yes / No",formula:"Calculated formula"},
+  ar:{text:"نص حر",number:"رقم / عشري",date:"تاريخ",select:"قائمة منسدلة",multi:"اختيار متعدد",boolean:"نعم / لا",formula:"صيغة حسابية"}
+};
+const copy = {
+ fr:{title:"Personnalisation des formulaires",intro:"Configurez les unités, les champs libres et leur présence dans les formulaires, tableaux et fichiers Excel.",module:"Module",units:"Gestion des unités",enableUnits:"Activer les unités",unitList:"Unités disponibles",unitHint:"Séparez les unités par des virgules.",inherit:"Hériter du réglage général",fields:"Champs personnalisés",add:"Ajouter un champ",key:"Identifiant technique",label:"Libellé",type:"Type de champ",options:"Options (séparées par des virgules)",formula:"Formule",required:"Obligatoire",form:"Formulaire",table:"Tableau",import:"Import Excel",export:"Export Excel",save:"Enregistrer",remove:"Désactiver",loading:"Chargement…",saved:"Paramètres enregistrés.",empty:"Aucun champ personnalisé pour ce module.",hint:"Les champs métier natifs restent inchangés. Les champs calculés ne modifient jamais le stock ou les montants comptables.",error:"Impossible d’enregistrer les paramètres."},
+ en:{title:"Form customization",intro:"Configure units, free fields and their visibility in forms, tables and Excel files.",module:"Module",units:"Unit management",enableUnits:"Enable units",unitList:"Available units",unitHint:"Separate units with commas.",inherit:"Inherit general setting",fields:"Custom fields",add:"Add field",key:"Technical key",label:"Label",type:"Field type",options:"Options (comma-separated)",formula:"Formula",required:"Required",form:"Form",table:"Table",import:"Excel import",export:"Excel export",save:"Save",remove:"Disable",loading:"Loading…",saved:"Settings saved.",empty:"No custom fields for this module.",hint:"Native business fields remain unchanged. Calculated fields never alter stock or accounting amounts.",error:"Could not save settings."},
+ ar:{title:"تخصيص النماذج",intro:"تحكم في الوحدات والحقول الحرة ومكان ظهورها في النماذج والجداول وملفات Excel.",module:"الموديول",units:"إدارة الوحدات",enableUnits:"تفعيل الوحدات",unitList:"الوحدات المتاحة",unitHint:"افصل بين الوحدات بفواصل.",inherit:"اتباع الإعداد العام",fields:"الحقول المخصصة",add:"إضافة حقل",key:"المعرّف التقني",label:"اسم الحقل",type:"نوع الحقل",options:"الخيارات (افصل بينها بفواصل)",formula:"الصيغة",required:"إجباري",form:"الفورم",table:"الجدول",import:"استيراد Excel",export:"تصدير Excel",save:"حفظ",remove:"تعطيل",loading:"جار التحميل…",saved:"تم حفظ الإعدادات.",empty:"لا توجد حقول مخصصة في هذا الموديول.",hint:"الحقول الأصلية لا تتغير. الحقول المحسوبة لا تعدّل المخزون أو المبالغ المحاسبية.",error:"تعذر حفظ الإعدادات."}
+};
+export default function CompanyCustomizationCenter({companyId,lang,canManage,userId}:{companyId:string;lang:Lang;canManage:boolean;userId:string}){
+ const t=copy[lang],rtl=lang==="ar";
+ const [selected,setSelected]=useState("global"),[settings,setSettings]=useState<ModuleSettings[]>([]),[fields,setFields]=useState<CustomField[]>([]);
+ const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[notice,setNotice]=useState("");
+ const [draft,setDraft]=useState({field_key:"",label:"",field_type:"text" as FieldType,options:"",formula:"",required:false,visible_in_form:true,visible_in_table:true,included_in_import:true,included_in_export:true});
+ const currentSettings=settings.find(x=>x.module_key===selected)?.settings||{};
+ const globalSettings=settings.find(x=>x.module_key==="global")?.settings||{};
+ const unitConfig=selected==="global"?currentSettings.units||{}:currentSettings.units||{};
+ const inherited=selected!=="global"&&unitConfig.enabled===null;
+ const unitsEnabled=selected==="global"?(unitConfig.enabled??true):(unitConfig.enabled===null||unitConfig.enabled===undefined?(globalSettings.units?.enabled??true):unitConfig.enabled);
+ const unitValues=selected==="global"?(unitConfig.values||defaultUnits):(unitConfig.values||globalSettings.units?.values||defaultUnits);
+ const moduleFields=useMemo(()=>fields.filter(f=>f.module_key===selected&&f.is_active).sort((a,b)=>a.sort_order-b.sort_order),[fields,selected]);
+ useEffect(()=>{let active=true;async()=>{};},[]);
+ useEffect(()=>{let active=true;(async()=>{setLoading(true);const [s,f]=await Promise.all([
+   supabase!.from("company_module_settings").select("id,module_key,settings").eq("company_id",companyId),
+   supabase!.from("company_custom_fields").select("*").eq("company_id",companyId).order("sort_order")
+  ]);if(!active)return;if(!s.error)setSettings((s.data||[]) as ModuleSettings[]);if(!f.error)setFields((f.data||[]) as CustomField[]);if(s.error||f.error)setNotice(t.error);setLoading(false);})();return()=>{active=false};},[companyId]);
+ const patchSettings=(patch:Record<string,any>)=>setSettings(old=>{const found=old.find(x=>x.module_key===selected);const next={...(found?.settings||{}),...patch};return found?old.map(x=>x.module_key===selected?{...x,settings:next}:x):[...old,{module_key:selected,settings:next}];});
+ const saveSettings=async()=>{if(!canManage||!supabase)return;setBusy(true);setNotice("");try{const row=settings.find(x=>x.module_key===selected);const payload={company_id:companyId,module_key:selected,settings:row?.settings||{},updated_by:userId,updated_at:new Date().toISOString()};const {error}=await supabase.from("company_module_settings").upsert(payload,{onConflict:"company_id,module_key"});if(error)throw error;setNotice(t.saved);}catch(e){setNotice(t.error);}finally{setBusy(false);}};
+ const saveField=async()=>{if(!canManage||!supabase)return;const key=draft.field_key.trim().toLowerCase().replace(/[^a-z0-9_]+/g,"_").replace(/^[^a-z]+/,"");if(!key||!draft.label.trim())return;setBusy(true);setNotice("");try{const existing=fields.find(f=>f.module_key===selected&&f.field_key===key);const payload={company_id:companyId,module_key:selected,field_key:key,label:{fr:draft.label.trim(),en:draft.label.trim(),ar:draft.label.trim()},field_type:draft.field_type,options:["select","multi"].includes(draft.field_type)?draft.options.split(",").map(x=>x.trim()).filter(Boolean):[],formula:draft.field_type==="formula"?draft.formula.trim():null,required:draft.required,visible_in_form:draft.visible_in_form,visible_in_table:draft.visible_in_table,included_in_import:draft.included_in_import,included_in_export:draft.included_in_export,sort_order:existing?.sort_order??moduleFields.length,is_active:true,created_by:userId,updated_at:new Date().toISOString()};const result=existing?await supabase.from("company_custom_fields").update(payload).eq("id",existing.id).eq("company_id",companyId).select("*").single():await supabase.from("company_custom_fields").insert(payload).select("*").single();if(result.error)throw result.error;setFields(old=>existing?old.map(x=>x.id===existing.id?result.data as CustomField:x):[...old,result.data as CustomField]);setDraft({field_key:"",label:"",field_type:"text",options:"",formula:"",required:false,visible_in_form:true,visible_in_table:true,included_in_import:true,included_in_export:true});setNotice(t.saved);}catch(e){setNotice(t.error);}finally{setBusy(false);}};
+ const disableField=async(field:CustomField)=>{if(!canManage||!supabase)return;const {error}=await supabase.from("company_custom_fields").update({is_active:false,updated_at:new Date().toISOString()}).eq("id",field.id).eq("company_id",companyId);if(error){setNotice(t.error);return;}setFields(old=>old.map(x=>x.id===field.id?{...x,is_active:false}:x));};
+ if(loading)return <section className="panel gsp-customization"><p>{t.loading}</p></section>;
+ return <section className="panel gsp-customization" dir={rtl?"rtl":"ltr"}>
+  <div className="panel-head"><div><span className="eyebrow"><Settings2 size={14}/> {lang==="ar"?"إعدادات المؤسسة":lang==="en"?"COMPANY WORKSPACE":"ESPACE ENTREPRISE"}</span><h3>{t.title}</h3><p>{t.intro}</p></div><Layers3 size={22}/></div>
+  <div className="gsp-customization-layout">
+   <aside className="gsp-customization-modules"><label>{t.module}</label>{modules.map(([key,fr,en,ar])=><button type="button" key={key} className={selected===key?"active":""} onClick={()=>{setSelected(key);setNotice("");}}>{lang==="ar"?ar:lang==="en"?en:fr}</button>)}</aside>
+   <div className="gsp-customization-content">
+    <section className="gsp-customization-section"><div className="gsp-customization-section-head"><div><Ruler size={17}/><h4>{t.units}</h4></div><button type="button" className="secondary-btn" onClick={saveSettings} disabled={!canManage||busy}><Save size={15}/>{t.save}</button></div>
+     {selected!=="global"&&<label className="gsp-inherit"><input type="checkbox" checked={inherited} disabled={!canManage} onChange={e=>patchSettings({units:{...unitConfig,enabled:e.target.checked?null:true}})}/>{t.inherit}</label>}
+     <label className="gsp-customization-switch"><span>{t.enableUnits}</span><input type="checkbox" checked={!!unitsEnabled} disabled={!canManage||inherited} onChange={e=>patchSettings({units:{...unitConfig,enabled:e.target.checked}})}/></label>
+     <label className="gsp-customization-label">{t.unitList}<textarea rows={2} value={unitValues.join(", ")} disabled={!canManage||!unitsEnabled} onChange={e=>patchSettings({units:{...unitConfig,enabled:selected==="global"?unitsEnabled:(unitConfig.enabled??null),values:e.target.value.split(",").map(x=>x.trim()).filter(Boolean)}})}/><small>{t.unitHint}</small></label>
+    </section>
+    <section className="gsp-customization-section"><div className="gsp-customization-section-head"><div><SlidersHorizontal size={17}/><h4>{t.fields}</h4></div></div>
+     {moduleFields.length===0?<p className="gsp-customization-empty">{t.empty}</p>:<div className="gsp-custom-field-list">{moduleFields.map(field=><article className="gsp-custom-field-row" key={field.id}><GripVertical size={16}/><div className="gsp-custom-field-main"><b>{field.label?.[lang]||field.label?.fr||field.field_key}</b><small>{field.field_key} · {typeNames[lang][field.field_type]}{field.required?" · *":""}</small><div className="gsp-custom-field-flags">{field.visible_in_form&&<span>{t.form}</span>}{field.visible_in_table&&<span>{t.table}</span>}{field.included_in_import&&<span>{t.import}</span>}{field.included_in_export&&<span>{t.export}</span>}</div></div>{canManage&&<button type="button" className="ops-icon-btn" title={t.remove} onClick={()=>void disableField(field)}><Trash2 size={15}/></button>}</article>)}</div>}
+     <div className="gsp-custom-field-builder"><div className="gsp-custom-field-grid">
+      <label>{t.key}<input value={draft.field_key} disabled={!canManage} onChange={e=>setDraft(x=>({...x,field_key:e.target.value}))} placeholder="custom_reference"/></label>
+      <label>{t.label}<input value={draft.label} disabled={!canManage} onChange={e=>setDraft(x=>({...x,label:e.target.value}))}/></label>
+      <label>{t.type}<select value={draft.field_type} disabled={!canManage} onChange={e=>setDraft(x=>({...x,field_type:e.target.value as FieldType}))}>{(["text","number","date","select","multi","boolean","formula"] as FieldType[]).map(type=><option key={type} value={type}>{typeNames[lang][type]}</option>)}</select></label>
+      {["select","multi"].includes(draft.field_type)&&<label className="span-2">{t.options}<input value={draft.options} disabled={!canManage} onChange={e=>setDraft(x=>({...x,options:e.target.value}))}/></label>}
+      {draft.field_type==="formula"&&<label className="span-2">{t.formula}<input value={draft.formula} disabled={!canManage} onChange={e=>setDraft(x=>({...x,formula:e.target.value}))} placeholder="quantity * unit_price"/></label>}
+     </div>
+     <div className="gsp-custom-field-toggles">
+      {([[ "required",t.required],["visible_in_form",t.form],["visible_in_table",t.table],["included_in_import",t.import],["included_in_export",t.export]] as const).map(([key,label])=><label key={key}><input type="checkbox" checked={draft[key]} disabled={!canManage} onChange={e=>setDraft(x=>({...x,[key]:e.target.checked}))}/>{label}</label>)}
+     </div>
+     <button type="button" className="primary-btn" onClick={()=>void saveField()} disabled={!canManage||busy||!draft.field_key.trim()||!draft.label.trim()}><Plus size={16}/>{t.add}</button></div>
+    </section>
+    <p className="gsp-customization-hint">{t.hint}</p>
+    {notice&&<p className="gsp-customization-notice" role="status">{notice}</p>}
+   </div>
+  </div>
+ </section>;
+}
