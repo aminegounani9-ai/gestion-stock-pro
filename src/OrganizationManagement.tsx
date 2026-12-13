@@ -4,6 +4,7 @@ import type { FormEvent } from "react";
 import { Plus, RefreshCw, ShieldCheck, Building2, X, Check, Pencil } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import CustomFieldsPanel from "./CustomFieldsPanel";
+import { useCustomFieldTable } from "./lib/useCustomFieldTable";
 
 type ScopeType = "management" | "site" | "unit" | "service" | "equipment" | "warehouse";
 type Row = { id: string; code?: string; name?: string; site_id?: string; unit_id?: string | null; service_id?: string | null; equipment_tag?: string; is_active?: boolean; [key: string]: any };
@@ -80,6 +81,7 @@ export default function OrganizationManagement({ companyId, organizationalUnitsE
     const haystack=[memberData?.email,memberData?.role,memberData?.name,memberData?.full_name,memberData?.first_name,memberData?.last_name,a.job_title,a.user_id].filter(Boolean).join(" ").toLowerCase();
     return haystack.includes(term);
   }),[assignments,members,assignmentMemberFilter]);
+  const customOrganizationTable=useCustomFieldTable(companyId,"organization",(scopeRows[kind]||[]).map((x:Row)=>String(x.id)),lang);
   function scopeContext(row:Row){
     const unit=units.find(x=>x.id===row.unit_id);
     const service=services.find(x=>x.id===(row.service_id||unit?.service_id));
@@ -283,7 +285,7 @@ export default function OrganizationManagement({ companyId, organizationalUnitsE
         {kind==="equipment"&&<><label>{t.manufacturer}<input value={form.manufacturer||""} onChange={e=>setField("manufacturer",e.target.value)}/></label><label>{t.model}<input value={form.model||""} onChange={e=>setField("model",e.target.value)}/></label><label>{t.serial}<input value={form.serial_number||""} onChange={e=>setField("serial_number",e.target.value)}/></label><label>{t.location}<input value={form.location||""} onChange={e=>setField("location",e.target.value)}/></label></>}
         <CustomFieldsPanel companyId={companyId} moduleKey="organization" lang={lang} values={customValues} onChange={setCustomValues} recordId={editingId}/><div className="span-2 modal-actions"><button className="primary-btn" disabled={busy}>{editingId?<Pencil size={15}/>:<Plus size={15}/>} {editingId?t.save:t.add+" "+scopeLabels[kind].toLowerCase()}</button>{editingId&&<button type="button" className="secondary-btn" onClick={()=>{setEditingId(null);setForm({});setFormOpen(false)}}>{t.cancel}</button>}</div>
       </form></div></ModalPortal>}
-      <div className="table-wrap"><table><thead><tr><th>{t.codeTag}</th><th>{t.name}</th><th>{t.attachment}</th><th>{t.status}</th><th>{t.action}</th></tr></thead><tbody>{scopeRows[kind].map(row=><tr key={row.id}><td><b>{row.code||row.equipment_tag}</b></td><td>{row.name}</td><td>{kind==="management"?"Entreprise":scopeContext(row)||"—"}</td><td><span className={"status-pill "+(row.is_active?"positive":"warning")}>{row.is_active?t.active:t.inactive}</span></td><td><div className="row-actions"><button className="ops-icon-btn" type="button" title={t.edit} onClick={()=>startEdit(kind,row)}><Pencil size={14}/></button><button className="ops-icon-btn danger-action" type="button" title={t.delete} onClick={()=>void deleteStructure(kind,row)}><X size={14}/></button><button className="secondary-btn" type="button" onClick={()=>void toggleActive(kind,row)}>{row.is_active?t.disable:t.enable}</button></div></td></tr>)}</tbody></table></div>
+      <div className="table-wrap"><table><thead><tr><th>{t.codeTag}</th><th>{t.name}</th><th>{t.attachment}</th><th>{t.status}</th><th>{t.action}</th>{customOrganizationTable.fields.map(f=><th key={f.field_key}>{customOrganizationTable.label(f)}</th>)}</tr></thead><tbody>{scopeRows[kind].map(row=><tr key={row.id}><td><b>{row.code||row.equipment_tag}</b></td><td>{row.name}</td><td>{kind==="management"?"Entreprise":scopeContext(row)||"—"}</td><td><span className={"status-pill "+(row.is_active?"positive":"warning")}>{row.is_active?t.active:t.inactive}</span></td><td><div className="row-actions"><button className="ops-icon-btn" type="button" title={t.edit} onClick={()=>startEdit(kind,row)}><Pencil size={14}/></button><button className="ops-icon-btn danger-action" type="button" title={t.delete} onClick={()=>void deleteStructure(kind,row)}><X size={14}/></button><button className="secondary-btn" type="button" onClick={()=>void toggleActive(kind,row)}>{row.is_active?t.disable:t.enable}</button></div></td>{customOrganizationTable.fields.map(f=><td key={f.field_key}>{customOrganizationTable.display(String(row.id),f)}</td>)}</tr>)}</tbody></table></div>
       {!scopeRows[kind].length&&<div className="empty-state compact"><div className="empty-icon"><Building2 size={22}/></div><b>{t.empty}</b><span>{t.emptyHint}</span></div>}
     </section>
     <section className="panel">
