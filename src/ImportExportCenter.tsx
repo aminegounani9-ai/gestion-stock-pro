@@ -179,6 +179,8 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
        if(unitCodes.length){const desired=[...unitIds];let remove=supabase!.from("spare_part_unit_assignments").delete().eq("company_id",companyId).eq("product_id",id);if(desired.length)remove=remove.not("unit_id","in",`(${desired.join(",")})`);const removed=await remove;if(removed.error)throw removed.error;const assigned=await supabase!.from("spare_part_unit_assignments").upsert(desired.map((unit_id:string)=>({company_id:companyId,product_id:id,unit_id})),{onConflict:"company_id,product_id,unit_id"});if(assigned.error)throw assigned.error;}
        const initialQuantity=Number(value(r,"initial_quantity")||0);if(initialQuantity>0&&!product.data){if(!d.warehouse_id||!d.storage_location_id)throw new Error("Entrepôt et emplacement précis obligatoires pour la quantité initiale.");const opening=await supabase!.rpc("register_opening_stock",{p_company_id:companyId,p_product_id:id,p_warehouse_id:d.warehouse_id,p_location_id:d.storage_location_id,p_quantity:initialQuantity,p_unit_cost:Number(p.purchase_price||0),p_note:"Stock initial importé avec la fiche pièce"});if(opening.error)throw opening.error;}
       }
+      }else if(ds.id==="suppliers"||ds.id==="customers"){
+       id=await saveByKey(ds.table,ds.key,p);
       }else if(ds.id==="management"){
        id=await saveByKey(ds.table,ds.key,p);
       }else if(["sites","services","units","equipment","warehouses"].includes(ds.id)){
