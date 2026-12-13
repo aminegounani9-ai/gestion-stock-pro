@@ -158,3 +158,28 @@ select,textarea){
     animation-duration: .01ms !important;
   }
 }
+
+
+/* Permission matrix uses its own scroll container rather than .table-wrap. */
+.app-shell .users-permission-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.app-shell .users-permission-scroll .users-permission-table {
+  min-width: 680px;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.app-shell .users-permission-scroll th,
+.app-shell .users-permission-scroll td {
+  vertical-align: middle;
+}
+@media (max-width: 760px) {
+  .app-shell .users-permission-scroll .users-permission-table {
+    min-width: 620px;
+  }
+}
