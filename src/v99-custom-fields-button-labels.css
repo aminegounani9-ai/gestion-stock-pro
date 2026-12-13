@@ -1,0 +1,73 @@
+/* V99 — target the actual custom-field builder markup and prevent label clipping. */
+@media (min-width: 901px) {
+  .app-shell .panel.gsp-customization .gsp-custom-field-builder {
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  .app-shell .panel.gsp-customization .gsp-custom-field-builder-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  .app-shell .panel.gsp-customization .gsp-custom-field-builder-actions > button.gsp-custom-field-save,
+  .app-shell .panel.gsp-customization .gsp-custom-field-builder-actions > button.gsp-custom-field-cancel {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 0 1 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: auto !important;
+    min-width: 150px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 10px 16px !important;
+    border-radius: 10px !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    letter-spacing: normal !important;
+    text-align: center !important;
+    text-indent: 0 !important;
+    text-transform: none !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    word-break: normal !important;
+    overflow-wrap: anywhere !important;
+    writing-mode: horizontal-tb !important;
+    transform: none;
+  }
+  .app-shell .panel.gsp-customization .gsp-custom-field-builder-actions > button.gsp-custom-field-save > svg,
+  .app-shell .panel.gsp-customization .gsp-custom-field-builder-actions > button.gsp-custom-field-cancel > svg {
+    display: block !important;
+    flex: 0 0 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+  }
+  .app-shell .panel.gsp-customization .gsp-custom-field-builder-actions > button.gsp-custom-field-save > span,
+  .app-shell .panel.gsp-customization .gsp-custom-field-builder-actions > button.gsp-custom-field-cancel > span {
+    display: block !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+    line-height: 1.35 !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+  }
+}
