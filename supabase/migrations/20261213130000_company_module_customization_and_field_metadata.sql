@@ -4,7 +4,7 @@
 create table if not exists public.company_module_settings (
   id uuid primary key default gen_random_uuid(),
   company_id uuid not null references public.companies(id) on delete cascade,
-  module_key text not null check (module_key ~ '^[a-z][a-z0-9_-]{0,63}$'),
+  module_key text not null check (module_key ~ '^[a-z][A-Za-z0-9_-]{0,63}$'),
   settings jsonb not null default '{}'::jsonb check (jsonb_typeof(settings) = 'object'),
   updated_by uuid references auth.users(id) on delete set null,
   created_at timestamptz not null default now(),
@@ -15,7 +15,7 @@ create table if not exists public.company_module_settings (
 create table if not exists public.company_custom_fields (
   id uuid primary key default gen_random_uuid(),
   company_id uuid not null references public.companies(id) on delete cascade,
-  module_key text not null check (module_key ~ '^[a-z][a-z0-9_-]{0,63}$'),
+  module_key text not null check (module_key ~ '^[a-z][A-Za-z0-9_-]{0,63}$'),
   field_key text not null check (field_key ~ '^[a-z][a-z0-9_]{0,63}$'),
   label jsonb not null default '{}'::jsonb check (jsonb_typeof(label) = 'object'),
   field_type text not null check (field_type in ('text','number','date','select','multi','boolean','formula')),
@@ -38,7 +38,7 @@ create table if not exists public.company_custom_fields (
 create table if not exists public.company_custom_field_values (
   id uuid primary key default gen_random_uuid(),
   company_id uuid not null references public.companies(id) on delete cascade,
-  module_key text not null check (module_key ~ '^[a-z][a-z0-9_-]{0,63}$'),
+  module_key text not null check (module_key ~ '^[a-z][A-Za-z0-9_-]{0,63}$'),
   record_key text not null check (length(trim(record_key)) between 1 and 200),
   values jsonb not null default '{}'::jsonb check (jsonb_typeof(values) = 'object'),
   updated_by uuid references auth.users(id) on delete set null,
