@@ -217,8 +217,8 @@ export default function ImportExportCenter({companyId,lang,canImport,onClose,onD
       const warehouseId=lookup("warehouses","code",value(r,"warehouse_code"));if(!warehouseId)throw new Error("Entrepôt introuvable: "+value(r,"warehouse_code"));
       const locationId=value(r,"location_code")?lookup("storage_locations","code",value(r,"location_code"),"warehouse_id",warehouseId):null;
       const supplierId=value(r,"supplier_name")?lookup("suppliers","name",value(r,"supplier_name")):null;
-      const result=await supabase!.rpc("register_stock_lot",{p_company_id:companyId,p_product_id:productId,p_warehouse_id:warehouseId,p_location_id:locationId,p_lot_number:String(value(r,"lot")).trim(),p_quantity:Number(value(r,"quantity")),p_unit_cost:Number(value(r,"unit_cost")||0),p_manufacture_date:value(r,"manufacture")||null,p_expiry_date:value(r,"expiry")||null,p_supplier_id:supplierId,p_notes:value(r,"note")||null}).select("id").single();
-      if(result.error)throw result.error;id=result.data?.id||null;id=typeof result.data==="string"?result.data:result.data?.id||null;
+      const result=await supabase!.rpc("register_stock_lot",{p_company_id:companyId,p_product_id:productId,p_warehouse_id:warehouseId,p_location_id:locationId,p_lot_number:String(value(r,"lot")).trim(),p_quantity:Number(value(r,"quantity")),p_unit_cost:Number(value(r,"unit_cost")||0),p_manufacture_date:value(r,"manufacture")||null,p_expiry_date:value(r,"expiry")||null,p_supplier_id:supplierId,p_notes:value(r,"note")||null});
+      if(result.error)throw result.error;const lotRow=await supabase!.from("stock_lots").select("id").eq("company_id",companyId).eq("product_id",productId).eq("warehouse_id",warehouseId).eq("lot_number",String(value(r,"lot")).trim()).maybeSingle();if(lotRow.error)throw lotRow.error;id=lotRow.data?.id||null;
      }else if(ds.id==="payments"){
       const type=value(r,"type");if(!["customer_receipt","supplier_payment"].includes(String(type)))throw new Error("Type de règlement invalide.");
       const isReceipt=type==="customer_receipt",documentNumber=value(r,"document_number");
