@@ -68,6 +68,7 @@ import "./v71-mobile-sidebar-redesign.css";
 import "./v78-parts-request-workspace.css";
 import "./v88-mobile-company-switch-compact.css";
 import "./v89-mobile-company-selector-click-area.css";
+import "./v90-company-customization.css";
 
 const root = document.getElementById("root");
 if (root) {
