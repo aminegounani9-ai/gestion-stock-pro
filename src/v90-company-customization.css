@@ -43,3 +43,13 @@
 .app-shell[data-theme=dark] .gsp-customization-modules,.app-shell[data-theme=dark] .gsp-customization-hint,.app-shell[data-theme=dark] .gsp-customization-notice,.app-shell[data-theme=dark] .gsp-customization-switch,.app-shell[data-theme=dark] .gsp-customization .gsp-inherit,.app-shell[data-theme=dark] .gsp-custom-field-row{background:var(--surface-soft,#111c2e)}
 @media(max-width:900px){.app-shell .gsp-customization-layout{grid-template-columns:minmax(0,1fr)}.app-shell .gsp-customization-modules{grid-template-columns:repeat(2,minmax(0,1fr));max-height:230px}.app-shell .gsp-customization-modules>label{grid-column:1/-1}}
 @media(max-width:560px){.app-shell .gsp-customization-section{padding:12px}.app-shell .gsp-custom-field-grid{grid-template-columns:minmax(0,1fr)}.app-shell .gsp-custom-field-grid>label.span-2{grid-column:auto}.app-shell .gsp-customization-modules{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px}.app-shell .gsp-customization-modules>button{font-size:11px;min-height:42px;padding:7px}.app-shell .gsp-custom-field-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Excel import preview before committing rows. */
+.app-shell .excel-preview{display:grid;gap:10px;margin-top:14px;padding:13px;border:1px solid var(--border,#dbe3ee);border-radius:12px;background:var(--surface-soft,#f8fafc)}
+.app-shell .excel-preview-head,.app-shell .excel-preview-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.app-shell .excel-preview-head b{font-size:13px}.app-shell .excel-preview-head span{font-size:10px;color:var(--muted,#64748b)}
+.app-shell .excel-preview-table{max-width:100%;overflow:auto;border:1px solid var(--border,#dbe3ee);border-radius:8px}
+.app-shell .excel-preview-table table{width:max-content;min-width:100%;border-collapse:collapse;font-size:10px}
+.app-shell .excel-preview-table th,.app-shell .excel-preview-table td{padding:7px 9px;border-bottom:1px solid var(--border,#e2e8f0);white-space:nowrap;text-align:start}
+.app-shell .excel-preview-table th{background:var(--surface,#fff);font-weight:800}
+.app-shell .excel-preview-actions{justify-content:flex-end}
