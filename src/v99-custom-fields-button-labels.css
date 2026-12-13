@@ -71,3 +71,38 @@
     overflow-wrap: anywhere !important;
   }
 }
+
+/* V100 — give checkbox option chips enough horizontal room for one-line labels. */
+@media (min-width: 901px) {
+  .app-shell .panel.gsp-customization .gsp-custom-field-toggles {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .app-shell .panel.gsp-customization .gsp-custom-field-toggles > label {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    width: auto !important;
+    min-width: 142px !important;
+    min-height: 42px !important;
+    padding: 9px 14px !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    line-height: 1.25 !important;
+  }
+  .app-shell .panel.gsp-customization .gsp-custom-field-toggles > label > input[type="checkbox"] {
+    flex: 0 0 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    margin: 0 !important;
+  }
+}
