@@ -128,3 +128,57 @@
   .app-shell>.sidebar .sidebar-navigation .nav-item{min-height:44px!important;height:44px!important}
 }
 @media(prefers-reduced-motion:reduce){.app-shell>.sidebar *{transition:none!important}}
+
+
+/* V73 — restore the desktop application shell as a real two-column layout.
+   Earlier shell polish switched .app-shell to block while the sidebar was
+   returned to normal sticky flow, pushing .main-area below the viewport.
+   The sidebar drawer translation is mobile-only and must not apply to desktop. */
+@media (min-width: 761px) {
+  .app-shell {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    overflow: hidden !important;
+  }
+
+  .app-shell > .sidebar {
+    position: sticky !important;
+    inset: 0 !important;
+    top: 0 !important;
+    align-self: stretch !important;
+    flex: 0 0 282px !important;
+    width: 282px !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    max-height: 100vh !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+
+  .app-shell .main-area {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 100vh !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  .app-shell .page-content {
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .app-shell > .sidebar {
+    flex-basis: 252px !important;
+    width: 252px !important;
+  }
+}
