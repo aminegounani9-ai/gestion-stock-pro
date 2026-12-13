@@ -270,3 +270,42 @@
  .mwa-assigned-part-grid{gap:6px}
  .mwa-assigned-part-grid>div{padding:7px}
 }
+
+
+/* V81 — premium spare-parts catalogue cards: no horizontal scrolling at any viewport. */
+.spare-parts-mobile .sp-catalogue-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;max-width:100%;min-width:0;margin-top:14px}
+.spare-parts-mobile .sp-catalogue-card{display:flex;flex-direction:column;gap:13px;min-width:0;overflow:hidden;padding:15px;border:1px solid #e1e9f3;border-radius:16px;background:linear-gradient(155deg,#fff 0%,#f9fbff 100%);box-shadow:0 7px 22px rgba(28,53,84,.055);transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.spare-parts-mobile .sp-catalogue-card:hover{border-color:#c4d7ee;box-shadow:0 12px 28px rgba(28,53,84,.09);transform:translateY(-1px)}
+.spare-parts-mobile .sp-catalogue-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.spare-parts-mobile .sp-catalogue-select{display:inline-flex;align-items:center;gap:7px;min-width:0;color:#728198;font-size:10px;font-weight:750}
+.spare-parts-mobile .sp-catalogue-select input{width:16px;height:16px;accent-color:#3268b5}
+.spare-parts-mobile .sp-catalogue-critical{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#eef3f8;color:#60738b;font-size:9px;font-weight:900;text-transform:uppercase}
+.spare-parts-mobile .sp-catalogue-critical.is-high{background:#fff4e6;color:#ad6b22}
+.spare-parts-mobile .sp-catalogue-critical.is-critical{background:#fff0ee;color:#c04d48}
+.spare-parts-mobile .sp-catalogue-identity{min-width:0}
+.spare-parts-mobile .sp-catalogue-sku{display:inline-flex;max-width:100%;padding:5px 8px;border:1px solid #dce9fa;border-radius:7px;background:#edf5ff;color:#2e619e;font-size:10px;font-weight:900;overflow-wrap:anywhere}
+.spare-parts-mobile .sp-catalogue-identity h4{margin:8px 0 3px;color:#263d5b;font-size:14px;font-weight:900;line-height:1.45;overflow-wrap:anywhere}
+.spare-parts-mobile .sp-catalogue-identity p{margin:0;color:#8290a4;font-size:10px;line-height:1.4}
+.spare-parts-mobile .sp-catalogue-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.spare-parts-mobile .sp-catalogue-metrics>div{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0;padding:9px 8px;border:1px solid #e8eef6;border-radius:10px;background:#f5f8fc}
+.spare-parts-mobile .sp-catalogue-metrics small,.spare-parts-mobile .sp-catalogue-details small{color:#8291a6;font-size:9px;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
+.spare-parts-mobile .sp-catalogue-metrics b{color:#304966;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.spare-parts-mobile .sp-catalogue-metrics b.is-empty-stock{color:#c34e4b}
+.spare-parts-mobile .sp-catalogue-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.spare-parts-mobile .sp-catalogue-details>div{display:flex;flex-direction:column;gap:4px;min-width:0;padding:9px;border:1px solid #edf1f6;border-radius:10px;background:rgba(247,249,252,.8)}
+.spare-parts-mobile .sp-catalogue-details>div:last-child{grid-column:1/-1}
+.spare-parts-mobile .sp-catalogue-details b{color:#455a74;font-size:10px;font-weight:850;line-height:1.4;overflow-wrap:anywhere}
+.spare-parts-mobile .sp-catalogue-details span{color:#8492a5;font-size:9px;line-height:1.45;overflow-wrap:anywhere}
+.spare-parts-mobile .sp-catalogue-card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:11px;border-top:1px solid #eaf0f6}
+.spare-parts-mobile .sp-catalogue-card .qr-part{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;min-width:0;padding:5px 9px!important;border:1px solid #e1eaf5!important;border-radius:10px!important;background:#fff!important;color:#3d5d82}
+.spare-parts-mobile .sp-catalogue-card .qr-part img{width:48px!important;height:48px!important;max-width:48px!important}
+.spare-parts-mobile .sp-catalogue-card .qr-part small{font-size:9px!important}
+.spare-parts-mobile .sp-catalogue-card .row-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+:root[data-theme="dark"] .spare-parts-mobile .sp-catalogue-card{border-color:#34465e;background:linear-gradient(155deg,#19283d,#152237);box-shadow:none}
+:root[data-theme="dark"] .spare-parts-mobile .sp-catalogue-identity h4,:root[data-theme="dark"] .spare-parts-mobile .sp-catalogue-metrics b,:root[data-theme="dark"] .spare-parts-mobile .sp-catalogue-details b{color:#e0e9f6}
+:root[data-theme="dark"] .spare-parts-mobile .sp-catalogue-metrics>div,:root[data-theme="dark"] .spare-parts-mobile .sp-catalogue-details>div{border-color:#34465e;background:#1d2d44}
+:root[data-theme="dark"] .spare-parts-mobile .sp-catalogue-card-footer{border-color:#34465e}
+:root[data-theme="dark"] .spare-parts-mobile .sp-catalogue-card .qr-part{border-color:#40536c!important;background:#fff!important}
+@media(max-width:760px){.spare-parts-mobile .sp-catalogue-cards{grid-template-columns:minmax(0,1fr);gap:10px}.spare-parts-mobile .sp-catalogue-card{padding:12px;border-radius:13px}.spare-parts-mobile .sp-catalogue-identity h4{font-size:13px}}
+@media(max-width:380px){.spare-parts-mobile .sp-catalogue-metrics{gap:5px}.spare-parts-mobile .sp-catalogue-metrics>div{padding:8px 6px}.spare-parts-mobile .sp-catalogue-metrics small{font-size:8px}.spare-parts-mobile .sp-catalogue-details{gap:6px}}
+@media(prefers-reduced-motion:reduce){.spare-parts-mobile .sp-catalogue-card{transition:none}.spare-parts-mobile .sp-catalogue-card:hover{transform:none}}
