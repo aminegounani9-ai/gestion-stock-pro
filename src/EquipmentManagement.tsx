@@ -3,6 +3,7 @@ import ModalPortal from "./ModalPortal";
 import type { FormEvent } from "react";
 import { supabase } from "./lib/supabase";
 import CustomFieldsPanel from "./CustomFieldsPanel";
+import { useCustomFieldTable } from "./lib/useCustomFieldTable";
 import { fetchAllRows } from "./lib/fetchAllRows.mjs";
 import { resolveAssignedContext, applyAssignedScopeFilter } from "./lib/assignmentScope";
 import { Search, Wrench, Package, History, Plus, X, Printer, Pencil, Trash2, RefreshCw, ClipboardList, FileDown, ChevronLeft, ChevronRight } from "lucide-react";
@@ -89,6 +90,7 @@ export default function EquipmentManagement({companyId,organizationalUnitsEnable
  useEffect(()=>{void load();},[companyId]);
  useEffect(()=>{if(equipmentSeed&&equipment.some(e=>e.id===equipmentSeed))setSelected(equipmentSeed);},[equipmentSeed,equipment]);
  useEffect(()=>{if(current&&equipment.length)void loadDetail(current.id);},[current?.id,equipment,products]);
+ const customEquipmentFields=useCustomFieldTable(companyId,"equipment",current?.id?[current.id]:[],lang);
  const consumed=history.reduce((n:number,r:any)=>n+(r.spare_part_request_items||[]).reduce((s:number,i:any)=>s+Number(i.issued_quantity||0),0),0);
  const qrUrl=current?.equipment_tag||selected;
  const qrImage="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=1&ecc=M&data="+encodeURIComponent(qrUrl);
@@ -195,7 +197,7 @@ export default function EquipmentManagement({companyId,organizationalUnitsEnable
      <div><small>{t.site}</small><b>{orgNames[current.site_id]||"—"}</b></div><div><small>{t.unit}</small><b>{current.unit_id?orgNames[current.unit_id]||"—":"—"}</b></div><div><small>{t.service}</small><b>{current.service_id?orgNames[current.service_id]||"—":"—"}</b></div>
      <div><small>{t.manufacturer}</small><b>{current.manufacturer||"—"}</b></div><div><small>{t.model}</small><b>{current.model||"—"}</b></div><div><small>{t.serial}</small><b>{current.serial_number||"—"}</b></div><div><small>{t.status}</small><b>{current.status||"—"}</b></div>
      <div><small>{t.location}</small><b>{current.location||"—"}</b></div><div><small>{t.created}</small><b>{current.created_at?new Date(current.created_at).toLocaleDateString():"—"}</b></div>
-     <div className="equipment-info-notes"><small>{t.notes}</small><b>{current.notes||"—"}</b></div>
+     <div className="equipment-info-notes"><small>{t.notes}</small><b>{current.notes||"—"}</b></div>{customEquipmentFields.fields.map(field=><div key={field.field_key}><small>{customEquipmentFields.label(field)}</small><b>{customEquipmentFields.display(current.id,field)}</b></div>)}
     </div></section>
     <div className="equipment-kpis"><div className="equipment-kpi"><Package/><span>{t.parts}</span><b>{parts.length}</b></div><div className="equipment-kpi"><Wrench/><span>{t.stock}</span><b>{parts.reduce((n:number,p:any)=>n+p.available,0).toLocaleString()}</b></div><div className="equipment-kpi"><History/><span>{t.consumption}</span><b>{consumed.toLocaleString()}</b></div></div>
     <section className="panel"><div className="panel-head"><div><h3>{t.parts}</h3><p>{current.equipment_tag}</p></div><button className="primary-btn" onClick={()=>setModal(true)}><Plus size={15}/>{t.add}</button></div>
